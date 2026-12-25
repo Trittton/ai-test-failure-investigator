@@ -1,0 +1,665 @@
+{
+ "schema": 1,
+ "cases": [
+  {
+   "id": "chinese",
+   "package": "date-fns",
+   "before": "4.2.1",
+   "after": "4.3.0",
+   "issue": "https://github.com/date-fns/date-fns/pull/4194",
+   "summary": "The zh-CN locale does not correctly parse two-digit months such as November and December with MMM.",
+   "checks": [
+    {
+     "id": "42cc069b7381",
+     "title": "parses the Chinese month name for November",
+     "code": "parse('11月', 'MMM', new Date(2024, 0, 15), { locale: zhCN }).getMonth()",
+     "expected": 10,
+     "before": [
+      0,
+      0,
+      0
+     ],
+     "after": [
+      10,
+      10,
+      10
+     ]
+    },
+    {
+     "id": "1b21dc6dd45c",
+     "title": "parses a full Chinese date in December",
+     "code": "parse('2024年12月05日', 'yyyy年MMMdd日', new Date(2024, 0, 15), { locale: zhCN }).getMonth()",
+     "expected": 11,
+     "before": [
+      0,
+      0,
+      0
+     ],
+     "after": [
+      11,
+      11,
+      11
+     ]
+    }
+   ],
+   "control": {
+    "id": "e4d8103c6b15",
+    "title": "parses a full Chinese date in March",
+    "code": "parse('2024年三月8日', 'yyyy年MMMMd日', new Date(2024, 0, 15), { locale: zhCN }).getMonth()",
+    "expected": 3,
+    "correct": 2,
+    "reason": "getMonth() is zero-based, so March is 2, not 3.",
+    "after": [
+     2,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "id": "portuguese",
+   "package": "date-fns",
+   "before": "4.2.1",
+   "after": "4.3.0",
+   "issue": "https://github.com/date-fns/date-fns/pull/4195",
+   "summary": "The Portugal Portuguese (pt) locale starts the week on Monday although it should start on Sunday.",
+   "checks": [
+    {
+     "id": "3c1dec6d3407",
+     "title": "finds the start of the week for a Wednesday in Portuguese",
+     "code": "format(startOfWeek(new Date(2024, 4, 15), { locale: pt }), 'yyyy-MM-dd')",
+     "expected": "2024-05-12",
+     "before": [
+      "2024-05-13",
+      "2024-05-13",
+      "2024-05-13"
+     ],
+     "after": [
+      "2024-05-12",
+      "2024-05-12",
+      "2024-05-12"
+     ]
+    },
+    {
+     "id": "2abf045ada91",
+     "title": "keeps a Sunday as the start of its own week in Portuguese",
+     "code": "startOfWeek(new Date(2024, 0, 7), { locale: pt }).getDate()",
+     "expected": 7,
+     "before": [
+      1,
+      1,
+      1
+     ],
+     "after": [
+      7,
+      7,
+      7
+     ]
+    }
+   ],
+   "control": {
+    "id": "9b89d7260f61",
+    "title": "finds the end of the week for a Wednesday in Portuguese",
+    "code": "format(endOfWeek(new Date(2024, 8, 11), { locale: pt }), 'yyyy-MM-dd')",
+    "expected": "2024-09-15",
+    "correct": "2024-09-14",
+    "reason": "With a Sunday week start the week ends on Saturday the 14th; the test assumes a Sunday week end.",
+    "after": [
+     "2024-09-14",
+     "2024-09-14",
+     "2024-09-14"
+    ]
+   }
+  },
+  {
+   "id": "irish",
+   "package": "dayjs",
+   "before": "1.11.14",
+   "after": "1.11.15",
+   "issue": "https://github.com/iamkun/dayjs/pull/2861",
+   "summary": "The Irish (ga) locale misspells some names, including Saturday and October.",
+   "checks": [
+    {
+     "id": "e8262f8f0cec",
+     "title": "formats Saturday in Irish",
+     "code": "dayjs(new Date(2024, 2, 9)).locale(ga).format('dddd')",
+     "expected": "Dé Sathairn",
+     "before": [
+      "Dé Satharn",
+      "Dé Satharn",
+      "Dé Satharn"
+     ],
+     "after": [
+      "Dé Sathairn",
+      "Dé Sathairn",
+      "Dé Sathairn"
+     ]
+    },
+    {
+     "id": "4acf30ae4f72",
+     "title": "formats an October date in Irish",
+     "code": "dayjs(new Date(2024, 9, 16)).locale(ga).format('D MMMM YYYY')",
+     "expected": "16 Deireadh Fómhair 2024",
+     "before": [
+      "16 Deaireadh Fómhair 2024",
+      "16 Deaireadh Fómhair 2024",
+      "16 Deaireadh Fómhair 2024"
+     ],
+     "after": [
+      "16 Deireadh Fómhair 2024",
+      "16 Deireadh Fómhair 2024",
+      "16 Deireadh Fómhair 2024"
+     ]
+    }
+   ],
+   "control": {
+    "id": "b90f5db144cc",
+    "title": "formats a March date in Irish",
+    "code": "dayjs(new Date(2024, 2, 20)).locale(ga).format('D MMMM')",
+    "expected": "20 An Márta",
+    "correct": "20 Márta",
+    "reason": "The locale month name is \"Márta\" without the article.",
+    "after": [
+     "20 Márta",
+     "20 Márta",
+     "20 Márta"
+    ]
+   }
+  },
+  {
+   "id": "hangul",
+   "package": "string-width",
+   "before": "8.2.0",
+   "after": "8.2.1",
+   "issue": "https://github.com/sindresorhus/string-width/releases/tag/v8.2.1",
+   "summary": "Consecutive Hangul leading jamo are undercounted: each should contribute width 2.",
+   "checks": [
+    {
+     "id": "2344c35a3d6c",
+     "title": "measures two identical Hangul consonants",
+     "code": "stringWidth('\\u1100\\u1100')",
+     "expected": 4,
+     "before": [
+      2,
+      2,
+      2
+     ],
+     "after": [
+      4,
+      4,
+      4
+     ]
+    },
+    {
+     "id": "ef8ff659f60d",
+     "title": "measures three Hangul consonants inside brackets",
+     "code": "stringWidth('[\\u1102\\u1103\\u1107]')",
+     "expected": 8,
+     "before": [
+      4,
+      4,
+      4
+     ],
+     "after": [
+      8,
+      8,
+      8
+     ]
+    }
+   ],
+   "control": {
+    "id": "52d7934184c9",
+    "title": "measures a two-syllable Korean word",
+    "code": "stringWidth('한글')",
+    "expected": 2,
+    "correct": 4,
+    "reason": "Each precomposed Hangul syllable is wide (2 columns), so two syllables measure 4; the test counts characters.",
+    "after": [
+     4,
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "id": "decimal",
+   "package": "d3-format",
+   "before": "1.4.4",
+   "after": "1.4.5",
+   "issue": "https://github.com/d3/d3-format/releases/tag/v1.4.5",
+   "summary": "format(\"d\") must render integers of magnitude 1e21 and above in plain decimal notation, not exponent notation.",
+   "checks": [
+    {
+     "id": "196e719af485",
+     "title": "formats a large integer",
+     "code": "format(\"d\")(1e21)",
+     "expected": "1000000000000000000000",
+     "before": [
+      "1e+21",
+      "1e+21",
+      "1e+21"
+     ],
+     "after": [
+      "1000000000000000000000",
+      "1000000000000000000000",
+      "1000000000000000000000"
+     ]
+    },
+    {
+     "id": "8ccd614f9ffe",
+     "title": "formats a large integer with group separators",
+     "code": "format(\",d\")(1e22)",
+     "expected": "10,000,000,000,000,000,000,000",
+     "before": [
+      "1e+22",
+      "1e+22",
+      "1e+22"
+     ],
+     "after": [
+      "10,000,000,000,000,000,000,000",
+      "10,000,000,000,000,000,000,000",
+      "10,000,000,000,000,000,000,000"
+     ]
+    }
+   ],
+   "control": {
+    "id": "d8d8eb7c2e0d",
+    "title": "formats a fractional value as an integer",
+    "code": "format(\",d\")(1234567.6)",
+    "expected": "1,234,567",
+    "correct": "1,234,568",
+    "reason": "The \"d\" type rounds to the nearest integer; it does not truncate.",
+    "after": [
+     "1,234,568",
+     "1,234,568",
+     "1,234,568"
+    ]
+   }
+  },
+  {
+   "id": "precision",
+   "package": "d3-format",
+   "before": "3.1.0",
+   "after": "3.1.1",
+   "issue": "https://github.com/d3/d3-format/releases/tag/v3.1.1",
+   "summary": "precisionFixed and precisionRound must yield NaN for a zero step, instead of treating zero as having exponent 0.",
+   "checks": [
+    {
+     "id": "76c0eafb2052",
+     "title": "computes fixed precision for a zero step",
+     "code": "Number.isNaN(precisionFixed(0))",
+     "expected": true,
+     "before": [
+      false,
+      false,
+      false
+     ],
+     "after": [
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "id": "7c24853863bd",
+     "title": "computes rounded precision for a zero step",
+     "code": "Number.isNaN(precisionRound(0, 100))",
+     "expected": true,
+     "before": [
+      false,
+      false,
+      false
+     ],
+     "after": [
+      true,
+      true,
+      true
+     ]
+    }
+   ],
+   "control": {
+    "id": "de1457effa3c",
+    "title": "computes fixed precision for a fractional step",
+    "code": "precisionFixed(0.5)",
+    "expected": 0,
+    "correct": 1,
+    "reason": "A step of 0.5 needs one decimal place to be represented.",
+    "after": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": "sign",
+   "package": "d3-format",
+   "before": "1.4.3",
+   "after": "1.4.4",
+   "issue": "https://github.com/d3/d3-format/releases/tag/v1.4.4",
+   "summary": "With the \"+\" sign option, a negative value that rounds to zero must keep its minus sign rather than turn into a plus.",
+   "checks": [
+    {
+     "id": "4b20156d2f86",
+     "title": "formats a small negative value with a sign",
+     "code": "format(\"+.1f\")(-0.01).startsWith(\"-\")",
+     "expected": true,
+     "before": [
+      false,
+      false,
+      false
+     ],
+     "after": [
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "id": "daab35bfb659",
+     "title": "formats a tiny negative value with two decimals",
+     "code": "format(\"+.2f\")(-0.001).startsWith(\"-\")",
+     "expected": true,
+     "before": [
+      false,
+      false,
+      false
+     ],
+     "after": [
+      true,
+      true,
+      true
+     ]
+    }
+   ],
+   "control": {
+    "id": "84597b93b896",
+    "title": "formats a small positive value with a sign",
+    "code": "format(\"+.1f\")(0.04)",
+    "expected": "0.0",
+    "correct": "+0.0",
+    "reason": "The \"+\" option always prints a sign, including for positive values that round to zero.",
+    "after": [
+     "+0.0",
+     "+0.0",
+     "+0.0"
+    ]
+   }
+  },
+  {
+   "id": "multiset",
+   "package": "ramda",
+   "before": "0.32.0",
+   "after": "0.33.0",
+   "issue": "https://github.com/ramda/ramda/pull/3534",
+   "summary": "equals on Sets and Maps must match value-equal members one to one; duplicates on the left cannot all match a single member on the right.",
+   "checks": [
+    {
+     "id": "ff970a162bec",
+     "title": "compares two sets of objects",
+     "code": "equals(new Set([{ n: 1 }, { n: 1 }]), new Set([{ n: 1 }, { n: 2 }]))",
+     "expected": false,
+     "before": [
+      true,
+      true,
+      true
+     ],
+     "after": [
+      false,
+      false,
+      false
+     ]
+    },
+    {
+     "id": "3a4ef88b1840",
+     "title": "compares two maps with object keys",
+     "code": "equals(new Map([[{ id: 1 }, \"a\"], [{ id: 1 }, \"a\"]]), new Map([[{ id: 1 }, \"a\"], [{ id: 2 }, \"b\"]]))",
+     "expected": false,
+     "before": [
+      true,
+      true,
+      true
+     ],
+     "after": [
+      false,
+      false,
+      false
+     ]
+    }
+   ],
+   "control": {
+    "id": "d638042172e5",
+    "title": "compares sets built in a different order",
+    "code": "equals(new Set([{ n: 1 }, { n: 2 }]), new Set([{ n: 2 }, { n: 1 }]))",
+    "expected": false,
+    "correct": true,
+    "reason": "Set equality ignores insertion order.",
+    "after": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "id": "vowels",
+   "package": "string-width",
+   "before": "8.3.0",
+   "after": "9.0.0",
+   "issue": "https://github.com/sindresorhus/string-width/releases/tag/v9.0.0",
+   "summary": "Thai SARA AM (U+0E33) and Lao AM (U+0EB3) must occupy their own cell even after a consonant.",
+   "checks": [
+    {
+     "id": "d4c295a5d17b",
+     "title": "measures the display width of a Thai word",
+     "code": "stringWidth(\"ทำงาน\")",
+     "expected": 5,
+     "before": [
+      4,
+      4,
+      4
+     ],
+     "after": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "id": "d65c7495f600",
+     "title": "measures the display width of a Lao phrase",
+     "code": "stringWidth(\"ນ້ຳດື່ມ\")",
+     "expected": 4,
+     "before": [
+      3,
+      3,
+      3
+     ],
+     "after": [
+      4,
+      4,
+      4
+     ]
+    }
+   ],
+   "control": {
+    "id": "e811156dfc9c",
+    "title": "measures the display width of a short Thai verb",
+    "code": "stringWidth(\"กิน\")",
+    "expected": 3,
+    "correct": 2,
+    "reason": "The vowel above the first consonant is a nonspacing mark and takes no cell.",
+    "after": [
+     2,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "id": "brackets",
+   "package": "marked",
+   "before": "18.2.0",
+   "after": "18.2.1",
+   "issue": "https://github.com/markedjs/marked/issues/4176",
+   "summary": "A code span inside link text must keep backslashes that precede square brackets.",
+   "checks": [
+    {
+     "id": "42eb70e4325a",
+     "title": "renders a linked code expression",
+     "code": "marked.parseInline(\"[`arr\\\\[0\\\\]`](/docs/indexing)\")",
+     "expected": "<a href=\"/docs/indexing\"><code>arr\\[0\\]</code></a>",
+     "before": [
+      "<a href=\"/docs/indexing\"><code>arr[0]</code></a>",
+      "<a href=\"/docs/indexing\"><code>arr[0]</code></a>",
+      "<a href=\"/docs/indexing\"><code>arr[0]</code></a>"
+     ],
+     "after": [
+      "<a href=\"/docs/indexing\"><code>arr\\[0\\]</code></a>",
+      "<a href=\"/docs/indexing\"><code>arr\\[0\\]</code></a>",
+      "<a href=\"/docs/indexing\"><code>arr\\[0\\]</code></a>"
+     ]
+    },
+    {
+     "id": "a41153e75b20",
+     "title": "renders a link that mentions a token",
+     "code": "marked.parseInline(\"See [the `\\\\]` token](/grammar#close)\")",
+     "expected": "See <a href=\"/grammar#close\">the <code>\\]</code> token</a>",
+     "before": [
+      "See <a href=\"/grammar#close\">the <code>]</code> token</a>",
+      "See <a href=\"/grammar#close\">the <code>]</code> token</a>",
+      "See <a href=\"/grammar#close\">the <code>]</code> token</a>"
+     ],
+     "after": [
+      "See <a href=\"/grammar#close\">the <code>\\]</code> token</a>",
+      "See <a href=\"/grammar#close\">the <code>\\]</code> token</a>",
+      "See <a href=\"/grammar#close\">the <code>\\]</code> token</a>"
+     ]
+    }
+   ],
+   "control": {
+    "id": "6aff073818f9",
+    "title": "renders a link with a bracketed label",
+    "code": "marked.parseInline(\"[Release \\\\[beta\\\\] notes](/notes)\")",
+    "expected": "<a href=\"/notes\">Release \\[beta\\] notes</a>",
+    "correct": "<a href=\"/notes\">Release [beta] notes</a>",
+    "reason": "Outside code spans, a backslash before a bracket is an escape and is removed.",
+    "after": [
+     "<a href=\"/notes\">Release [beta] notes</a>",
+     "<a href=\"/notes\">Release [beta] notes</a>",
+     "<a href=\"/notes\">Release [beta] notes</a>"
+    ]
+   }
+  },
+  {
+   "id": "lists",
+   "package": "marked",
+   "before": "18.0.5",
+   "after": "18.0.6",
+   "issue": "https://github.com/markedjs/marked/pull/4003",
+   "summary": "An unindented quote ends an ordered list, and the next numbered line starts a new list without needing a blank line.",
+   "checks": [
+    {
+     "id": "b0951bfd05c2",
+     "title": "renders numbered steps with quoted notes",
+     "code": "marked.parse(\"1. Unpack the kit\\n> Keep the receipt.\\n2. Attach the legs\\n> Do not overtighten.\").match(/<blockquote>/g)?.length ?? 0",
+     "expected": 2,
+     "before": [
+      1,
+      1,
+      1
+     ],
+     "after": [
+      2,
+      2,
+      2
+     ]
+    },
+    {
+     "id": "880e61be8cbc",
+     "title": "renders a later section of meeting decisions",
+     "code": "marked.parse(\"4) Approve the budget\\n> Two members abstained.\\n5) Book the venue\\n> Deposit is refundable.\").match(/<blockquote>/g)?.length ?? 0",
+     "expected": 2,
+     "before": [
+      1,
+      1,
+      1
+     ],
+     "after": [
+      2,
+      2,
+      2
+     ]
+    }
+   ],
+   "control": {
+    "id": "6f4ba97ed960",
+    "title": "renders numbered steps with an indented note",
+    "code": "marked.parse(\"1. Rinse the filter\\n   > Use cold water.\\n   > Avoid detergent.\\n2. Refit the cover\").match(/<blockquote>/g)?.length ?? 0",
+    "expected": 2,
+    "correct": 1,
+    "reason": "Consecutive quoted lines in the first item form one blockquote.",
+    "after": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": "dollars",
+   "package": "prettier",
+   "before": "3.9.8",
+   "after": "3.9.9",
+   "issue": "https://github.com/prettier/prettier/pull/20140",
+   "summary": "Shell-style $VAR names in Markdown prose must not pair up as inline math, which freezes the text between them.",
+   "checks": [
+    {
+     "id": "fa87b99bf667",
+     "title": "formats instructions that name two scripts",
+     "code": "await prettier.format(\"**Run $FOO** from   `code.sh`, then   *check*   `$BAR` from `tools.sh`.\\n\", {\"parser\":\"markdown\"})",
+     "expected": "**Run $FOO** from `code.sh`, then _check_ `$BAR` from `tools.sh`.\n",
+     "before": [
+      "**Run $FOO** from   `code.sh`, then   *check*   `$BAR`from`tools.sh`.\n",
+      "**Run $FOO** from   `code.sh`, then   *check*   `$BAR`from`tools.sh`.\n",
+      "**Run $FOO** from   `code.sh`, then   *check*   `$BAR`from`tools.sh`.\n"
+     ],
+     "after": [
+      "**Run $FOO** from `code.sh`, then _check_ `$BAR` from `tools.sh`.\n",
+      "**Run $FOO** from `code.sh`, then _check_ `$BAR` from `tools.sh`.\n",
+      "**Run $FOO** from `code.sh`, then _check_ `$BAR` from `tools.sh`.\n"
+     ]
+    },
+    {
+     "id": "f81d73ff2b22",
+     "title": "wraps a paragraph about environment settings",
+     "code": "await prettier.format(\"**Set $CACHE** in   the *project* folder before running $BUILD for the nightly tests.\\n\", {\"parser\":\"markdown\",\"proseWrap\":\"always\",\"printWidth\":32})",
+     "expected": "**Set $CACHE** in the _project_\nfolder before running $BUILD for\nthe nightly tests.\n",
+     "before": [
+      "**Set\n$CACHE** in   the *project* folder before running $BUILD\nfor the nightly tests.\n",
+      "**Set\n$CACHE** in   the *project* folder before running $BUILD\nfor the nightly tests.\n",
+      "**Set\n$CACHE** in   the *project* folder before running $BUILD\nfor the nightly tests.\n"
+     ],
+     "after": [
+      "**Set $CACHE** in the _project_\nfolder before running $BUILD for\nthe nightly tests.\n",
+      "**Set $CACHE** in the _project_\nfolder before running $BUILD for\nthe nightly tests.\n",
+      "**Set $CACHE** in the _project_\nfolder before running $BUILD for\nthe nightly tests.\n"
+     ]
+    }
+   ],
+   "control": {
+    "id": "0110d67e95bd",
+    "title": "formats a sentence with a price",
+    "code": "await prettier.format(\"The ticket costs *about*   $5 today.\\n\", {\"parser\":\"markdown\"})",
+    "expected": "The ticket costs *about* $5 today.\n",
+    "correct": "The ticket costs _about_ $5 today.\n",
+    "reason": "The Markdown formatter writes emphasis with underscores.",
+    "after": [
+     "The ticket costs _about_ $5 today.\n",
+     "The ticket costs _about_ $5 today.\n",
+     "The ticket costs _about_ $5 today.\n"
+    ]
+   }
+  }
+ ]
+}

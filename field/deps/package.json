@@ -1,0 +1,32 @@
+{
+  "name": "field-regression-pairs",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "brackets-after": "npm:marked@18.2.1",
+    "brackets-before": "npm:marked@18.2.0",
+    "chinese-after": "npm:date-fns@4.3.0",
+    "chinese-before": "npm:date-fns@4.2.1",
+    "dayjs": "1.11.15",
+    "decimal-after": "npm:d3-format@1.4.5",
+    "decimal-before": "npm:d3-format@1.4.4",
+    "dollars-after": "npm:prettier@3.9.9",
+    "dollars-before": "npm:prettier@3.9.8",
+    "hangul-after": "npm:string-width@8.2.1",
+    "hangul-before": "npm:string-width@8.2.0",
+    "irish-after": "npm:dayjs@1.11.15",
+    "irish-before": "npm:dayjs@1.11.14",
+    "lists-after": "npm:marked@18.0.6",
+    "lists-before": "npm:marked@18.0.5",
+    "multiset-after": "npm:ramda@0.33.0",
+    "multiset-before": "npm:ramda@0.32.0",
+    "portuguese-after": "npm:date-fns@4.3.0",
+    "portuguese-before": "npm:date-fns@4.2.1",
+    "precision-after": "npm:d3-format@3.1.1",
+    "precision-before": "npm:d3-format@3.1.0",
+    "sign-after": "npm:d3-format@1.4.4",
+    "sign-before": "npm:d3-format@1.4.3",
+    "vowels-after": "npm:string-width@9.0.0",
+    "vowels-before": "npm:string-width@8.3.0"
+  }
+}

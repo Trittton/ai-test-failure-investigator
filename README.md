@@ -6,13 +6,30 @@ Seven Playwright checks failed when the browser lost the connection while loadin
 
 The demo opens on this incident. Pick a square to see one failing test, its last actions, network activity and three attempts. Switch between the model and the rule set to see how each grouped the failures. Select **Injected faults** to compare with the answer key.
 
+## Library bug or a bad test?
+
+[Inspect the 12 public fixes and 12 faulty tests](https://trittton.github.io/ai-test-failure-investigator/field.html) · [Reproduce the v1.2 experiment](field/README.md)
+
+A formatting check can fail because a dependency changed or because the test expected the wrong output. Each of seven projects contributes a published fix. We ran two examples per fix on both releases and gave the investigator one failure at a time.
+
+| New cases | Classified as product | Classified as test | Abstained |
+| --- | ---: | ---: | ---: |
+| 12 upstream bugs | 9 | 1 | 2 |
+| 12 deliberately incorrect expectations | 0 | 11 | 1 |
+
+The revised rules labelled every symptom as a product defect. They matched all 12 library cases and missed every incorrect expectation. The table shows one Sonnet answer per symptom. These examples are public and could have appeared in training.
+
+[Does seeing other incidents help?](https://trittton.github.io/ai-test-failure-investigator/field.html#isolation) The booking experiment yielded 24, 23 and 24 correct classifications out of 24 known cases in pooled runs. With a fresh session per fault pair, the results were 19, 20 and 21. Every miss in the isolated runs was an abstention. The inputs and responses are available for inspection.
+
+There are **76 distinct cases** across releases. Fifty controlled faults, fourteen upstream reproductions and twelve intentionally incorrect tests are counted separately. Repeats and additional examples do not increase that count.
+
 ## What changes when evidence goes missing?
 
 [Open the v1.1 challenge](https://trittton.github.io/ai-test-failure-investigator/challenge.html) · [Reproduce the measurements](challenge/README.md)
 
 A profile name reverted after a reload. With the test code, the model spotted a missing click on Save. With the code and recorded steps removed, it blamed the application. The two diagnoses and the actual failure are available in case 19.
 
-The repository now includes **52 cases in three separate sets**. The original shop has 22 controlled faults. A booking app adds 28 controlled cases, with two faults enabled together. Two more cases reproduce published regressions in [Day.js](https://github.com/iamkun/dayjs/issues/3015) and [date-fns](https://github.com/date-fns/date-fns/issues/3614) against released packages. The two library probes are reported separately.
+The first two releases cover 52 cases in three separate sets. The original shop has 22 controlled faults. A booking app adds 28 controlled cases, with two faults enabled together. Two more cases reproduce published regressions in [Day.js](https://github.com/iamkun/dayjs/issues/3015) and [date-fns](https://github.com/date-fns/date-fns/issues/3614) against released packages. The two library probes are reported separately.
 
 | Booking app | Category correct, known cases | Answered unknown, ambiguous cases | Grouping F1 |
 | --- | ---: | ---: | ---: |
@@ -87,4 +104,4 @@ Create the `work` directory first if you skipped collection. The model must retu
 3. **Record.** Freeze the prompt, rules and scorer. Run one fresh Claude Code session per split, with tools disabled and only the evidence prompt in the user message. The [development](records/dev/run.json) and [evaluation](records/eval/run.json) records include the reported model ID, system instruction, exact parsed responses and hashes. The recorded model used a subscription. No per-request dollar cost was measured. Rules ran locally. Timing includes CLI startup and inference for the model, and just local computation for the rules. It excludes browser collection.
 4. **Score.** A defect counts as correctly classified only when all its symptoms receive the right cause. Pairwise F1 measures whether pairs of tests that share a fault were grouped together. See [the definitions](core/README.md). These cases are now public. Future comparisons on them should be reported separately from fresh unseen examples.
 
-Both experiments use text evidence. Screenshot analysis and trace inspection are planned for later releases.
+All experiments use text evidence. Screenshot analysis and trace inspection are planned for later releases.

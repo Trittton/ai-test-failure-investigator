@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="v1.2 field test: can a model tell a public library bug from a deliberately wrong test expectation?">
+  <title>AI Test Failure Investigator: v1.2 library bug or bad test</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="field.css">
+</head>
+<body class="fieldpage">
+  <a class="skip" href="#cases">Skip to the cases</a>
+
+  <header class="mast">
+    <p class="wordmark"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i></span>AI Test Failure Investigator <small>v1.2</small></p>
+    <nav aria-label="Page">
+      <a href="./index.html">← Demo</a>
+      <a href="./challenge.html">v1.1 challenge</a>
+      <a href="#cases">Cases</a>
+      <a href="#counts">Results</a>
+      <a href="#isolation">Isolation audit</a>
+      <a href="https://github.com/Trittton/ai-test-failure-investigator" rel="noopener noreferrer">Source ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="headline">
+      <h1 id="headline">Library bug <em>or a bad test?</em></h1>
+      <p class="lede">We reproduced 12 bugs across seven open-source projects and wrote 12 tests with wrong expectations. Claude Sonnet saw one failure per session. Can it tell which side to fix?</p>
+      <p class="leadcase">Two Korean text samples, two different reasons for a width mismatch. Each sample has two characters. How many columns should it occupy in a terminal?</p>
+      <div id="example" class="example"></div>
+    </section>
+
+    <noscript><p class="notice">This page needs JavaScript to show the recorded results.</p></noscript>
+    <p id="notice" class="notice" role="alert" hidden></p>
+
+    <div id="app" hidden>
+      <section id="counts" class="benchmarks" aria-labelledby="counts-title">
+        <h2 id="counts-title">What the model answered</h2>
+        <p class="sub">One attempt at diagnosis per failure. “Unknown” means the model declined to assign a cause.</p>
+        <div id="count-table"></div>
+        <div class="caveat">
+          <p><b>Why include bad tests?</b> The v1.1 rules labelled all 24 symptoms as product bugs. They matched all 12 library cases and missed every faulty test.</p>
+          <p>These are public fixes the model may have seen in training. We score the category only. A matching answer can still give the wrong explanation.</p>
+          <p><button class="link" id="miss" type="button">See why the model blamed a correct date-fns test →</button></p>
+        </div>
+        <details class="design">
+          <summary>What the model saw, and what it did not</summary>
+          <ul>
+            <li><b>Sent:</b> package name, test title, test code, error and attempt results.</li>
+            <li><b>Withheld:</b> the source issue, version numbers and all other checks.</li>
+            <li><b>Library bug:</b> only the first check, run on the old release, in a fresh session.</li>
+            <li><b>Bad test:</b> a deliberately wrong expectation, run on the fixed release, in another isolated session.</li>
+            <li><b>Verification:</b> each issue has independent reproductions, attempted repeatedly before and after the fix. Their recorded values are shown with each case.</li>
+          </ul>
+        </details>
+      </section>
+
+      <section id="cases" class="benchmarks" aria-labelledby="cases-title">
+        <h2 id="cases-title">Inspect the cases</h2>
+        <p class="sub">Code, values and saved answers. Nothing runs or uploads from this page.</p>
+        <div class="bench">
+          <div class="rail">
+            <label class="check"><input id="mistakes" type="checkbox"> Only cases with a mismatch or abstention</label>
+            <p id="count" class="count" role="status"></p>
+            <ol id="list" class="cases"></ol>
+          </div>
+          <article id="detail" class="detail" tabindex="-1" aria-label="Selected case"></article>
+        </div>
+      </section>
+    </div>
+
+    <section id="isolation" class="benchmarks" aria-labelledby="iso-title" hidden>
+      <h2 id="iso-title">Did seeing other runs help?</h2>
+      <p class="sub">An audit of the v1.1 booking cases. The original runs sent all 48 symptoms in one call. We repeated the experiment three times with 14 separate sessions per pass. Each session saw only one pair of concurrent faults.</p>
+      <p class="lede">With other runs visible, the model recognised that a test skipped Save. In all three isolated runs it answered “unknown”. Every missed classification in the isolated runs was an abstention.</p>
+      <div id="iso-root"></div>
+    </section>
+
+    <section class="method" aria-labelledby="back-title">
+      <h2 id="back-title">Earlier experiments</h2>
+      <p><a href="./index.html">← Recorded v1 demo</a> · <a href="./challenge.html">v1.1 challenge →</a></p>
+    </section>
+  </main>
+
+  <script src="field-data.js"></script>
+  <script src="field.js"></script>
+</body>
+</html>

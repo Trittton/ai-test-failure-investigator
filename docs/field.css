@@ -1,0 +1,61 @@
+/* v1.2 field test page. Builds on style.css; everything is scoped to .fieldpage. */
+
+.fieldpage .intro { padding-block: clamp(20px, 3vw, 36px) 0; }
+.fieldpage .intro h1 em { display: inline; }
+.fieldpage .lede { grid-area: auto; max-width: 46em; }
+.fieldpage .benchmarks { margin-top: 40px; scroll-margin-top: 8px; }
+
+/* Opening example: the same library, two different reasons to fail */
+.fieldpage .example { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; }
+.fieldpage .story { min-width: 0; background: var(--sheet); border: 1px solid var(--ink); border-top: 6px solid var(--c); padding: 14px 16px; }
+.fieldpage .story h2 { font-size: 1.35rem; margin-bottom: 8px; }
+.fieldpage .story p { margin: 8px 0; }
+.fieldpage .story pre { max-height: 140px; }
+.fieldpage .story .link { font-weight: 600; }
+
+.fieldpage .values { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; margin: 10px 0; background: var(--line); border: 1px solid var(--line); }
+.fieldpage .values div { background: var(--sheet); padding: 8px 10px; min-width: 0; }
+.fieldpage .values dt { font-size: .75rem; color: var(--soft); }
+.fieldpage .values dd { margin: 2px 0 0; font: 600 .9rem/1.5 var(--mono); overflow-wrap: anywhere; white-space: pre-wrap; }
+.fieldpage .values .bad { box-shadow: inset 4px 0 0 var(--coral); }
+.fieldpage .values .good { box-shadow: inset 4px 0 0 var(--teal); }
+.fieldpage .values small { display: block; font: .72rem var(--sans); color: var(--soft); }
+
+.fieldpage .said { border-top: 1px solid var(--line); padding-top: 8px; }
+.fieldpage .said b { color: var(--c); }
+
+.fieldpage .counts th, .fieldpage .counts td { white-space: normal; padding-inline: 8px; vertical-align: top; }
+.fieldpage .counts td { font: 500 1.35rem var(--serif); }
+.fieldpage .counts .expected { background: var(--sheet); }
+.fieldpage .counts small { display: block; font: .72rem var(--sans); color: var(--soft); }
+.fieldpage .counts + .caveat, .fieldpage #count-table + .caveat { margin-top: 16px; margin-bottom: 12px; }
+.fieldpage .design summary, .fieldpage .allrows summary { cursor: pointer; color: var(--teal); }
+
+.fieldpage .case strong small { display: block; font: .75rem var(--mono); color: var(--soft); }
+.fieldpage .detail h3 { margin-bottom: 6px; }
+.fieldpage .detail h5 { margin: 0 0 8px; font: 600 1.1rem var(--serif); }
+.fieldpage .views { margin: 18px 0; }
+.fieldpage .check-block { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.fieldpage .answer { margin-top: 24px; border: 1px solid var(--ink); border-left: 6px solid var(--c); padding: 14px 16px; }
+.fieldpage .answer .big { margin-bottom: 6px; }
+.fieldpage .answer p { margin: 0 0 10px; }
+.fieldpage .answer .next p { margin: 0; }
+.fieldpage .answer h4 { margin-top: 14px; }
+
+.fieldpage .scores th, .fieldpage .scores td { white-space: normal; padding-inline: 8px; }
+.fieldpage .changes { min-width: 560px; }
+.fieldpage .changes th, .fieldpage .changes td { white-space: normal; vertical-align: top; }
+.fieldpage .changes th:first-child { width: 44%; }
+
+@media (max-width: 560px) {
+  .fieldpage nav { gap:8px 14px; }
+  .fieldpage .values { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .fieldpage .values div:first-child { grid-column:1/-1; }
+  .fieldpage .leadcase { line-height:1.45; }
+  .fieldpage .story { padding:12px; }
+  .fieldpage .scores { table-layout:fixed; width:100%; }
+  .fieldpage .counts th, .fieldpage .counts td,
+  .fieldpage .scores th, .fieldpage .scores td { padding-inline: 4px; font-size: .76rem; overflow-wrap: anywhere; }
+  .fieldpage .counts td { font-size: 1.15rem; }
+  .fieldpage .views button { padding: 8px 10px; }
+}

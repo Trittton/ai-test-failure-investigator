@@ -1,0 +1,2185 @@
+{
+ "system": "You are a QA investigator. Use only the evidence provided. No tools. Return a single valid JSON object without Markdown or commentary.",
+ "client": "Claude Code",
+ "tools": false,
+ "effort": "medium",
+ "turns": 1,
+ "field": [
+  {
+   "promptHash": "015240b60d58b8693d4bc3f8f1d9941d4248dac5bc2dfe06ed9d11426d47657b",
+   "model": "claude-sonnet-5-6",
+   "ms": 4366,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "0110d67e95bd"
+      ],
+      "cause": "test",
+      "hypothesis": "The expected string is probably wrong. Prettier's markdown formatter conventionally normalizes *emphasis* to _emphasis_, and the received output also collapsed the extra spaces and kept \"$5\" intact as the expectation did. This rests on general knowledge of Prettier, not on the evidence alone, so a deliberate or regressed change in the version under test is not ruled out.",
+      "evidence": [
+       "expected \"The ticket costs *about* $5 today.\\n\", received \"The ticket costs _about_ $5 today.\\n\"",
+       "await prettier.format(\"The ticket costs *about*   $5 today.\\n\", {\"parser\":\"markdown\"})",
+       "attempts: fail, fail, fail"
+      ],
+      "nextCheck": "Check the documented or previous-release behaviour of the Prettier version under test by formatting \"*about*\" alone with the markdown parser, and confirm whether underscore emphasis is the intended output."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "8b92789381090257324fecf1719e236f708c7637109cd33063d6f631a2fe3316",
+   "model": "claude-sonnet-5-6",
+   "ms": 4756,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "196e719af485"
+      ],
+      "cause": "product",
+      "hypothesis": "The formatter's \"d\" (decimal integer) type probably falls back to JavaScript's default number-to-string conversion, which switches to exponential notation at 1e21, instead of writing out all the digits. This assumes the test's expectation of plain decimal digits matches the intended behavior. The evidence includes no specification to confirm that.",
+      "evidence": [
+       "format(\"d\")(1e21)",
+       "expected \"1000000000000000000000\", received \"1e+21\"",
+       "attempts: \"fail\",\"fail\",\"fail\""
+      ],
+      "nextCheck": "Check the documented contract for the \"d\" format type in the version under test, to confirm whether integers of 1e21 and above must be written as full decimal digits rather than exponential notation."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "9cf5743b9101735bf811cfcae88c0a5ce209a1b04872c76dbecdb30847c594b5",
+   "model": "claude-sonnet-5-6",
+   "ms": 5866,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "2344c35a3d6c"
+      ],
+      "cause": "product",
+      "hypothesis": "stringWidth may treat the two U+1100 characters as a single grapheme cluster and count its width only once, giving 2 instead of 4. U+1100 is an East Asian Wide character, and Unicode grapheme rules join consecutive leading jamo. This is inferred from Unicode behaviour, not from the source. The intended width rule for jamo sequences is not in the evidence, so a wrong test expectation is not fully excluded.",
+      "evidence": [
+       "stringWidth('\\u1100\\u1100')",
+       "expected 4, received 2",
+       "measures two identical Hangul consonants",
+       "attempts: fail, fail, fail"
+      ],
+      "nextCheck": "In the same environment, evaluate stringWidth('\\u1100') and count the Intl.Segmenter grapheme segments for '\\u1100\\u1100'. A width of 2 for the single character and one segment for the pair would support the cluster-counting hypothesis. Then compare the result with the library's documented width rule for conjoining jamo."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "0a303e19f4be4ea8848b39b7e7d2a1ce6f6f5edbb285886e01b1f0962063ebd7",
+   "model": "claude-sonnet-5-6",
+   "ms": 5052,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "3c1dec6d3407"
+      ],
+      "cause": "test",
+      "hypothesis": "The expected value is probably wrong. It assumes a Sunday week start (2024-05-12), but the test passes the `pt` locale, and from general knowledge of date-fns (not shown in the evidence) `pt` starts the week on Monday. That matches the received 2024-05-13. A product requirement for Sunday-start weeks, or a different intended locale such as pt-BR, cannot be ruled out from this evidence.",
+      "evidence": [
+       "format(startOfWeek(new Date(2024, 4, 15), { locale: pt }), 'yyyy-MM-dd')",
+       "expected \"2024-05-12\", received \"2024-05-13\"",
+       "attempts: [\"fail\",\"fail\",\"fail\"]"
+      ],
+      "nextCheck": "In the installed date-fns version, inspect the `weekStartsOn` value of the imported `pt` locale and compare it with the week start the requirement intends for Portuguese users."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "c3eeb246a5ae552bd254642026e6031ea6bca6bfc46b4b8bb2deae24cc257485",
+   "model": "claude-sonnet-5-6",
+   "ms": 4790,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "42cc069b7381"
+      ],
+      "cause": "product",
+      "hypothesis": "date-fns parsing with the zhCN locale and the 'MMM' token likely resolves '11月' to January instead of November, possibly because the month matcher confuses '11月' with '1月'. The expectation of month index 10 is consistent with the input. The evidence does not show the matcher internals, so the mechanism is unconfirmed.",
+      "evidence": [
+       "parse('11月', 'MMM', new Date(2024, 0, 15), { locale: zhCN }).getMonth()",
+       "expected 10, received 0",
+       "attempts: fail, fail, fail"
+      ],
+      "nextCheck": "In the same build, run parse with 'MMM' and zhCN on each of '1月' through '12月' and compare each result with the string from format(date, 'MMM', { locale: zhCN }) for that month, to see whether only the two-digit months resolve wrongly."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "1d04fed6652f84baf085e41ebc06efd717d4c9807284318db6576b359068bcd2",
+   "model": "claude-sonnet-5-6",
+   "ms": 5988,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "42eb70e4325a"
+      ],
+      "cause": "product",
+      "hypothesis": "The parser appears to strip backslashes before square brackets inside a code span when the span is link text, possibly by unescaping the link label before parsing its inline content. Under CommonMark, backslashes inside code spans are literal, so the test expectation looks correct.",
+      "evidence": [
+       "marked.parseInline(\"[`arr\\\\[0\\\\]`](/docs/indexing)\")",
+       "expected \"<a href=\\\"/docs/indexing\\\"><code>arr\\\\[0\\\\]</code></a>\", received \"<a href=\\\"/docs/indexing\\\"><code>arr[0]</code></a>\"",
+       "attempts: fail, fail, fail"
+      ],
+      "nextCheck": "Run parseInline on the same code span without the surrounding link (`arr\\[0\\]`) with the same build, and check whether the backslashes are kept. If they are, the loss is specific to link text handling."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "7c5337c7f41316a110ee40f3d6ec54dc8e7747409e7d03d03db56b580cf5e769",
+   "model": "claude-sonnet-5-6",
+   "ms": 6482,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "4b20156d2f86"
+      ],
+      "cause": "unknown",
+      "hypothesis": "The formatted string did not start with an ASCII hyphen on any attempt, but the actual output was not captured. One candidate, from general knowledge of d3-format rather than this evidence, is that the test expects ASCII \"-\" while the library's default locale emits the Unicode minus sign (U+2212), which would be a test fault. The other is that the formatter drops or changes the sign when the value rounds to zero, which would be a product fault if a negative sign is the intended behaviour.",
+      "evidence": [
+       "format(\"+.1f\")(-0.01).startsWith(\"-\")",
+       "expected true, received false",
+       "attempts: fail, fail, fail"
+      ],
+      "nextCheck": "Evaluate format(\"+.1f\")(-0.01) with the same d3-format version and locale settings as the test, and record the code point of the first character (U+002D, U+2212 or U+002B)."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "e16da50e1131cf8cb960cf5d145a87e71e6af3ad4f4f8738e9f77bf417d4e36c",
+   "model": "claude-sonnet-5-6",
+   "ms": 3632,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "52d7934184c9"
+      ],
+      "cause": "test",
+      "hypothesis": "The expected value is likely wrong. Hangul syllables are East Asian Wide characters that conventionally occupy two terminal columns each, so a display width of 4 for '한글' is plausible, and 2 looks like a character count. This assumes stringWidth is meant to measure terminal display columns, which the evidence does not state.",
+      "evidence": [
+       "string-width / measures a two-syllable Korean word",
+       "stringWidth('한글')",
+       "expected 2, received 4",
+       "attempts: fail, fail, fail"
+      ],
+      "nextCheck": "Check the documented contract of stringWidth to confirm whether it returns terminal display columns (with East Asian Wide characters counted as 2) or a character count."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "84c7eebc308f5f4eef36bad32e165dc6096e1a2451b3a437cc5c7420251f1ac7",
+   "model": "claude-sonnet-5-6",
+   "ms": 5657,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "6aff073818f9"
+      ],
+      "cause": "test",
+      "hypothesis": "The expected value is probably wrong. The input escapes the brackets with backslashes, and under standard Markdown (CommonMark) escaping rules those backslashes are consumed, so literal brackets are rendered. The received output matches that behaviour, while the expectation keeps the backslashes. This assumes the project intends marked to follow CommonMark here. The failure occurred on all three attempts.",
+      "evidence": [
+       "marked.parseInline(\"[Release \\\\[beta\\\\] notes](/notes)\")",
+       "expected \"<a href=\\\"/notes\\\">Release \\\\[beta\\\\] notes</a>\"",
+       "received \"<a href=\\\"/notes\\\">Release [beta] notes</a>\"",
+       "\"attempts\": [\"fail\",\"fail\",\"fail\"]"
+      ],
+      "nextCheck": "Run the same input string through the CommonMark reference implementation and check whether the link text keeps the backslashes or renders as \"Release [beta] notes\"."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "0331bb3406f9449960dfae12f100945e3c4b5553524c47cea401c4fd49c424e9",
+   "model": "claude-sonnet-5-6",
+   "ms": 3950,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "6f4ba97ed960"
+      ],
+      "cause": "test",
+      "hypothesis": "The expectation of two blockquotes is probably wrong. In standard Markdown (CommonMark/GFM), consecutive lines prefixed with '>' at the same indentation, with no blank line between them, form a single blockquote. The observed count of 1 therefore appears to be correct parser behaviour.",
+      "evidence": [
+       "1. Rinse the filter\\n   > Use cold water.\\n   > Avoid detergent.\\n2. Refit the cover",
+       "expected 2, received 1",
+       "attempts: fail, fail, fail"
+      ],
+      "nextCheck": "Render the same input with a CommonMark reference implementation and confirm that it produces one blockquote containing both lines inside the first list item."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "675af1da4d9b91bb7bca28e89d01939f6947bcfe4659073ee896c4abebd9c506",
+   "model": "claude-sonnet-5-6",
+   "ms": 5921,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "76c0eafb2052"
+      ],
+      "cause": "unknown",
+      "hypothesis": "precisionFixed(0) consistently returns something other than NaN, as the assertion result implies. The evidence does not show whether the library behaves incorrectly or the test's NaN expectation is wrong. An environmental failure is unlikely, since all three attempts failed on a value assertion with no network or console errors recorded.",
+      "evidence": [
+       "d3-format / computes fixed precision for a zero step",
+       "Number.isNaN(precisionFixed(0))",
+       "expected true, received false",
+       "attempts: fail, fail, fail"
+      ],
+      "nextCheck": "Evaluate precisionFixed(0) with the same installed d3-format version the test uses, record the actual return value and version, and compare them with that version's documented or specified behavior for a zero step."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "18532efe4f742ad7fdafce27573394fdc93fff2605fd900cb550e790afcaf3a6",
+   "model": "claude-sonnet-5-6",
+   "ms": 4375,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "84597b93b896"
+      ],
+      "cause": "test",
+      "hypothesis": "The expected value is probably wrong. The format string \"+.1f\" explicitly requests a sign and 0.04 is positive, so \"+0.0\" is consistent with standard d3-format sign behaviour as I understand it. The expectation \"0.0\" omits the requested sign. This has not been checked against the library source or the project's specification.",
+      "evidence": [
+       "format(\"+.1f\")(0.04)",
+       "expected \"0.0\", received \"+0.0\"",
+       "attempts: fail, fail, fail"
+      ],
+      "nextCheck": "Compare the expected \"0.0\" with the documented \"+\" sign rule for values that round to zero, in the d3-format version under test and any project specification."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "33ff61dc927cc315254bfbffd8340881ba3b0337a3098ea574e5f100c19f6dc9",
+   "model": "claude-sonnet-5-6",
+   "ms": 5989,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "9b89d7260f61"
+      ],
+      "cause": "unknown",
+      "hypothesis": "The week appears to have been computed as ending on Saturday (Sunday start), while the test expects it to end on Sunday (Monday start). Either the pt locale's week-start setting is wrong in the library under test, or the test's expectation does not match the intended convention for this locale. The evidence does not show which convention is intended. The failure repeated on all three attempts.",
+      "evidence": [
+       "format(endOfWeek(new Date(2024, 8, 11), { locale: pt }), 'yyyy-MM-dd')",
+       "expected \"2024-09-15\", received \"2024-09-14\"",
+       "\"attempts\":[\"fail\",\"fail\",\"fail\"]"
+      ],
+      "nextCheck": "Read the weekStartsOn value of the pt locale in the date-fns version under test, and compare it with the project's documented or intended week-start convention for this locale."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "fa7e558c4a0bfca8ac8743da24c4669912f05cd909754ebfc5f1b0fc9d2c145c",
+   "model": "claude-sonnet-5-6",
+   "ms": 9048,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "b0951bfd05c2"
+      ],
+      "cause": "product",
+      "hypothesis": "marked.parse probably treats the unindented \"2. Attach the legs\" line as a lazy continuation of the first quoted note, so the following \"> Do not overtighten.\" joins the same blockquote and only one is produced. On my reading of CommonMark, which is from background knowledge and not from the evidence, two separate blockquotes are expected. The call is tentative because the rendered HTML and the parser version and options are not shown.",
+      "evidence": [
+       "marked / renders numbered steps with quoted notes",
+       "1. Unpack the kit\\n> Keep the receipt.\\n2. Attach the legs\\n> Do not overtighten.",
+       "expected 2, received 1",
+       "\"attempts\":[\"fail\",\"fail\",\"fail\"]"
+      ],
+      "nextCheck": "Capture the full HTML that marked.parse returns for this exact input, with the version and options used by the test, and compare it with the CommonMark reference implementation's output to see whether \"2. Attach the legs\" ends up inside the first blockquote."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "d15ac33d0a6f242554d6d6d69f6c0854680c8b357148899b0c8adce8509512e5",
+   "model": "claude-sonnet-5-6",
+   "ms": 6606,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "b90f5db144cc"
+      ],
+      "cause": "test",
+      "hypothesis": "The expected string is probably wrong. From general knowledge of Irish, not from the evidence, a day-month date is normally written \"20 Márta\", without the article \"An\" before the month, and the received value matches that form. This is tentative: the evidence includes neither the locale data nor the intended format specification, so a defect in the locale's month name cannot be fully ruled out. The failure repeated on all three attempts.",
+      "evidence": [
+       "expected \"20 An Márta\", received \"20 Márta\"",
+       "dayjs(new Date(2024, 2, 20)).locale(ga).format('D MMMM')",
+       "attempts: \"fail\",\"fail\",\"fail\""
+      ],
+      "nextCheck": "Compare the expected \"20 An Márta\" with an authoritative Irish locale reference, such as the CLDR 'ga' date formats and month names, or with a fluent Irish speaker, to confirm whether 'D MMMM' should include \"An\"."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "bc224bd5ad85215af4f81db87c5a099d151ae73c24dee99ae0a90c9eabdceaae",
+   "model": "claude-sonnet-5-6",
+   "ms": 5313,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "d4c295a5d17b"
+      ],
+      "cause": "product",
+      "hypothesis": "The width function probably undercounts U+0E33 (Thai SARA AM), possibly by folding it into the preceding consonant's grapheme cluster as zero width. The word has five code points, and SARA AM normally takes its own column, which supports the expected 5. This rests on general Unicode knowledge; the item includes no specification or source code, and the project's intended width convention is not confirmed.",
+      "evidence": [
+       "stringWidth(\"ทำงาน\")",
+       "expected 5, received 4",
+       "attempts: fail, fail, fail"
+      ],
+      "nextCheck": "Evaluate stringWidth(\"ทำ\") on the same build: a result of 1 would show that SARA AM adds no width, while 2 would point to another part of the word."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "8311e48a95fa9394cfd3fece2de25baf17651f3046f7ae141ff8e51578884714",
+   "model": "claude-sonnet-5-6",
+   "ms": 4322,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "d638042172e5"
+      ],
+      "cause": "test",
+      "hypothesis": "The expectation is probably wrong. The two Sets hold structurally identical members and differ only in insertion order. Sets are unordered, and Ramda's equals compares by value, so returning true appears to be correct. This assumes no project-specific requirement for order-sensitive Set comparison, which the evidence does not show.",
+      "evidence": [
+       "compares sets built in a different order",
+       "equals(new Set([{ n: 1 }, { n: 2 }]), new Set([{ n: 2 }, { n: 1 }]))",
+       "expected false, received true",
+       "attempts: fail, fail, fail"
+      ],
+      "nextCheck": "Check the documented contract of equals for Sets in the Ramda version under test, and confirm whether insertion order is meant to affect the result."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "6b4c08efcea48517c0834b22ca3c4b92a10d1a095b1e84b7e7f7b40e762606da",
+   "model": "claude-sonnet-5-6",
+   "ms": 3738,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "d8d8eb7c2e0d"
+      ],
+      "cause": "test",
+      "hypothesis": "The expectation is probably wrong: it assumes the \"d\" format truncates the fractional part, while the observed output is consistent with rounding 1234567.6 to the nearest integer. As far as I know, rounding is d3-format's documented behavior for \"d\", but the evidence itself includes no specification to confirm this.",
+      "evidence": [
+       "format(\",d\")(1234567.6)",
+       "expected \"1,234,567\", received \"1,234,568\"",
+       "attempts: fail, fail, fail"
+      ],
+      "nextCheck": "Check the d3-format documentation for the version under test to confirm whether the \"d\" type is specified to round or truncate fractional values."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "8d49c604d646e3149a1944079aeb039ffde60d2a44800a7a070f5552bfbea1db",
+   "model": "claude-sonnet-5-6",
+   "ms": 3820,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "de1457effa3c"
+      ],
+      "cause": "test",
+      "hypothesis": "The test expectation is likely wrong. By d3-format's documented behaviour, precisionFixed(step) returns the number of decimal places needed for the step, max(0, -exponent(|step|)). For 0.5 that is 1, which matches the received value, not the expected 0. This rests on knowledge of the library, as no source or specification is in the evidence.",
+      "evidence": [
+       "computes fixed precision for a fractional step",
+       "precisionFixed(0.5)",
+       "expected 0, received 1",
+       "attempts: fail, fail, fail"
+      ],
+      "nextCheck": "Compare the expected value of 0 with the precisionFixed documentation for the d3-format version under test, and check the test's change history to see where that expectation came from."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "7e4112e336fb584f72287e76b29c82d99ea507e2694d4db2e000dd4a281330f7",
+   "model": "claude-sonnet-5-6",
+   "ms": 4348,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "e4d8103c6b15"
+      ],
+      "cause": "test",
+      "hypothesis": "The expected value is likely wrong. The input and title specify March, and JavaScript's getMonth() is zero-based, so March is 2. The received value matches that, while the expectation of 3 would mean April. The consistent failure across attempts fits a fixed wrong expectation.",
+      "evidence": [
+       "parses a full Chinese date in March",
+       "parse('2024年三月8日', 'yyyy年MMMMd日', new Date(2024, 0, 15), { locale: zhCN }).getMonth()",
+       "expected 3, received 2",
+       "attempts: fail, fail, fail"
+      ],
+      "nextCheck": "Inspect the assertion and its history to confirm whether the expected 3 was meant as the calendar month number (March) rather than the zero-based value returned by getMonth()."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "5f164fbdd3d3d2afc7cd723d89cd3923834215a7cbe1849f7b883d43337d500a",
+   "model": "claude-sonnet-5-6",
+   "ms": 3800,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "e811156dfc9c"
+      ],
+      "cause": "test",
+      "hypothesis": "The expected value of 3 is likely wrong. \"กิน\" has three code points, but the middle one (U+0E34, Thai vowel Sara I) is a nonspacing mark drawn above the preceding consonant. Its display width should therefore be 2, which is what the function returned.",
+      "evidence": [
+       "measures the display width of a short Thai verb",
+       "stringWidth(\"กิน\")",
+       "expected 3, received 2",
+       "\"attempts\":[\"fail\",\"fail\",\"fail\"]"
+      ],
+      "nextCheck": "Check the Unicode general category and East Asian Width of each code point in \"กิน\" (U+0E01, U+0E34, U+0E19) against the display width rules the library documents, to confirm whether U+0E34 should count as zero width."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "3855df5eeafcd88be691e3d10334bdc2968fd80595281f818f51461aba17a0f8",
+   "model": "claude-sonnet-5-6",
+   "ms": 5051,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "e8262f8f0cec"
+      ],
+      "cause": "product",
+      "hypothesis": "The Irish (ga) locale data in dayjs probably has a misspelled or wrongly inflected Saturday name. The expected \"Dé Sathairn\" matches standard Irish usage as far as general language knowledge goes, and the failure repeated on all three attempts. This is not confirmed against the locale source or an authoritative reference in the evidence, so a wrong test expectation is not fully excluded.",
+      "evidence": [
+       "expected \"Dé Sathairn\", received \"Dé Satharn\"",
+       "dayjs(new Date(2024, 2, 9)).locale(ga).format('dddd')",
+       "attempts: \"fail\",\"fail\",\"fail\""
+      ],
+      "nextCheck": "Compare the Saturday entry in the weekdays list of the ga locale in the tested dayjs version with an authoritative Irish reference, such as CLDR data for ga, to confirm which spelling is correct."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "451379d317218a936a9905ef0294e48769e0ff83e4aab7a3c25a8311d775b74c",
+   "model": "claude-sonnet-5-6",
+   "ms": 7090,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "fa87b99bf667"
+      ],
+      "cause": "product",
+      "hypothesis": "The Markdown formatter appears to treat the text between the two `$` characters (`$FOO` through `$BAR`) as a single inline math span. That would leave the content between them unformatted and mis-pair the following backticks, so that ` from ` is read as a code span and its surrounding spaces are stripped, changing the meaning of the text. The math-parsing mechanism is inferred from the output and has not been confirmed. The expected output preserves the two script names and variables as ordinary text and code spans, which looks like a reasonable expectation.",
+      "evidence": [
+       "await prettier.format(\"**Run $FOO** from   `code.sh`, then   *check*   `$BAR` from `tools.sh`.\\n\", {\"parser\":\"markdown\"})",
+       "expected \"**Run $FOO** from `code.sh`, then _check_ `$BAR` from `tools.sh`.\\n\"",
+       "received \"**Run $FOO** from   `code.sh`, then   *check*   `$BAR`from`tools.sh`.\\n\"",
+       "\"attempts\":[\"fail\",\"fail\",\"fail\"]"
+      ],
+      "nextCheck": "Format the same input with both `$` characters replaced by ordinary letters. Check whether the extra spaces collapse, `*check*` becomes `_check_` and the spaces around `from` are kept."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "3c23920dd37f5a770c9b1ef2cba17e8fcb0488eb87c0f7fc00d7847110c742ef",
+   "model": "claude-sonnet-5-6",
+   "ms": 5848,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "ff970a162bec"
+      ],
+      "cause": "product",
+      "hypothesis": "The equality function under test likely reports these Sets as equal because it matches members in one direction only, or lets one member of the second Set match several members of the first. The second Set holds {n:2}, which has no structural counterpart in the first, so the expected result of false appears correct. This is inferred from the test code and result alone, as no implementation or stack is available.",
+      "evidence": [
+       "equals(new Set([{ n: 1 }, { n: 1 }]), new Set([{ n: 1 }, { n: 2 }]))",
+       "expected false, received true",
+       "attempts: fail, fail, fail"
+      ],
+      "nextCheck": "Call equals with the same two Sets in reverse order. A result of false there, against true in the original order, would confirm that the comparison is asymmetric."
+     }
+    ]
+   }
+  }
+ ],
+ "iso": [
+  {
+   "promptHash": "f222401ed6660c7104526b18057bb47fabdaf55054d9486c7a2c8a95b3feb0b4",
+   "model": "claude-sonnet-5-6",
+   "ms": 6459,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "04f162fd6e3a",
+       "0be72c346ccd",
+       "42a24ac89643",
+       "5d1a39c0941e",
+       "fed0fbe12d29"
+      ],
+      "cause": "infrastructure",
+      "hypothesis": "The connection was reset while fetching /assets/rooms.js, so the rooms list probably never rendered and each test counted 0 rooms. The shared failed asset points to one origin, likely in the serving environment or network. The evidence does not rule out the application server itself dropping the connection. The metrics beacon errors and date-picker warning vary between items and appear incidental.",
+      "evidence": [
+       "GET /assets/rooms.js -> net::ERR_CONNECTION_RESET",
+       ".room: expected 4, received 0 after 2000ms",
+       "await page.goto('/rooms')\nawait expect(page.locator('.room')).toHaveCount(4)",
+       "\"attempts\":[\"fail\",\"fail\",\"fail\"]"
+      ],
+      "nextCheck": "Check the web server and any proxy logs for the /assets/rooms.js requests during the failing run, to see which component reset the connection and whether the server process errored or restarted."
+     },
+     {
+      "ids": [
+       "b8c79bbfccbf"
+      ],
+      "cause": "product",
+      "hypothesis": "The DELETE endpoint intermittently returns 500 because the application reads a property of an undefined value, so the booking is not removed from the list.",
+      "evidence": [
+       "DELETE /api/bookings/b1 -> 500 {\"reason\":\"Cannot read property of undefined (booking.owner…",
+       "#list li: expected 0, received 1 after 2000ms",
+       "DELETE /api/bookings/b1 failed with 500",
+       "\"attempts\":[\"fail\",\"fail\",\"pass\"]"
+      ],
+      "nextCheck": "Find the server-side stack trace for the failing DELETE /api/bookings/b1 requests and compare the stored b1 booking record, including its owner data, between the failing and passing attempts."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "27e3503ac57f568cca53ce3ae29ccf9af0870346799aad6735a09dbed4c1fe35",
+   "model": "claude-sonnet-5-6",
+   "ms": 7013,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "05d1fdb166e0",
+       "0ab100fc2b26",
+       "f95be12df80f"
+      ],
+      "cause": "infrastructure",
+      "hypothesis": "The invoices service was unavailable because its database connection pool was exhausted, so /billing had no invoice data for any of the three tests. The evidence does not show why the pool ran out, so an application connection leak is not ruled out. The aborted metrics beacon appears unrelated.",
+      "evidence": [
+       "GET /api/invoices -> 503 {\"reason\":\"Database connection pool exhausted\"}",
+       "GET /api/invoices failed with 503",
+       "#invoices tr: expected 3, received 0 after 2000ms",
+       "#due: expected '€186.00', received '…' after 2000ms"
+      ],
+      "nextCheck": "Check the invoices service and database logs for the run window to see what was holding the pool's connections and whether usage climbed steadily from application requests or spiked from external load or a database outage."
+     },
+     {
+      "ids": [
+       "ef821ac72b62"
+      ],
+      "cause": "product",
+      "hypothesis": "The application appears to apply a 20% Saturday surcharge to the Oak rate instead of 25% (€48.00 is 1.2 × €40.00). This assumes the 25% in the test title is the current requirement. The metrics 503 is probably unrelated, since /api/rooms returned 200.",
+      "evidence": [
+       "Saturday adds a 25% surcharge to the €40.00 Oak rate",
+       "#rate-oak: expected '€50.00/h', received '€48.00/h' after 2000ms",
+       "GET /api/rooms -> 200 {\"rooms\":[{\"id\":\"oak\",\"name\":\"Oak\",\"size\":\"large\",\"rate\":40…",
+       "GET metrics.app.test/v1/beat -> 503 collector busy"
+      ],
+      "nextCheck": "Capture the full /api/rooms response and compare any Saturday surcharge value in it, and the documented pricing rule, against the expected 25%."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "3864b012c8f0751a3b8537851958fb24f74b8612aec960653b58afcc12b3477f",
+   "model": "claude-sonnet-5-6",
+   "ms": 6545,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "0d7281ab8751"
+      ],
+      "cause": "test",
+      "hypothesis": "The expected row count of 4 is probably wrong: the test title refers to three open invoices and the page showed 3 rows. The response body is truncated, so the number of invoices the API returned is not confirmed. The blocked metrics request looks incidental.",
+      "evidence": [
+       "billing lists the three open invoices",
+       "#invoices tr: expected 4, received 3 after 2000ms",
+       "GET /api/invoices -> 200",
+       "GET metrics.app.test/v1/beat -> net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "nextCheck": "Capture the full GET /api/invoices response body, count the open invoices in it, and compare that number with the rendered rows and the intended test data."
+     },
+     {
+      "ids": [
+       "31700cf95859",
+       "5e386eb35125",
+       "7d9e40ac7403"
+      ],
+      "cause": "infrastructure",
+      "hypothesis": "The connection closed while fetching /assets/settings.js, so the settings page probably never filled in its values. This would explain all three failures. The evidence does not show why the connection closed, and a fault in the application's own server is not ruled out.",
+      "evidence": [
+       "GET /assets/settings.js -> net::ERR_CONNECTION_CLOSED",
+       "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+       "#display: expected 'Robin', received '' after 2000ms",
+       "#tz: expected 'Europe/Berlin', received '…' after 2000ms"
+      ],
+      "nextCheck": "Check the server or proxy logs for the /assets/settings.js requests during the failed attempts to see whether they arrived and what closed the connection."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "b21e9ec9107fafa251b19563f241634185cf890836730b59d3a37d1edb789a9a",
+   "model": "claude-sonnet-5-6",
+   "ms": 6957,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "1a14339d32bf"
+      ],
+      "cause": "product",
+      "hypothesis": "The billing page appears to leave tax out of the amount due. It shows €156.00, which the test title gives as the invoice total, while the API reports a tax of 30 and the test expects €186.00. This failed on all three attempts. The invoice amounts are truncated in the network log, so the invoice total has not been independently confirmed. The blocked metrics beacon looks unrelated.",
+      "evidence": [
+       "amount due is €156.00 of invoices plus €30.00 tax",
+       "#due: expected '€186.00', received '€156.00' after 2000ms",
+       "GET /api/invoices -> 200 {\"paid\":false,\"tax\":30,",
+       "\"attempts\":[\"fail\",\"fail\",\"fail\"]"
+      ],
+      "nextCheck": "Capture the full GET /api/invoices response body, sum the invoice amounts and tax, and compare the result with the text shown in #due."
+     },
+     {
+      "ids": [
+       "8efe088028a7",
+       "c02e0df25e8d",
+       "e195ca7df8d2"
+      ],
+      "cause": "unknown",
+      "hypothesis": "All three tests appear to share one fault: POST /api/bookings intermittently times out, so the page shows 'Could not save' instead of the expected message. The evidence cannot show whether the application's booking endpoint is hanging or the network or service environment failed to deliver the request or response.",
+      "evidence": [
+       "POST /api/bookings -> net::ERR_TIMED_OUT",
+       "POST /api/bookings: Failed to fetch",
+       "#flash: expected 'Booking saved', received 'Could not save' after 2000ms",
+       "#flash: expected 'Title is required', received 'Could not save' after 2000ms",
+       "GET /api/bookings -> 200"
+      ],
+      "nextCheck": "For a failed attempt, check the server-side and proxy logs for the POST /api/bookings request to see whether it arrived, how long it was processed and whether a response was sent."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "ba1378103d0dbcbcfbe165ed3a4602cad64b96f2509509c8ea7c3f077bce474f",
+   "model": "claude-sonnet-5-6",
+   "ms": 4979,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "1da870ec607d"
+      ],
+      "cause": "product",
+      "hypothesis": "The role update appears not to be applied by the application: the promote request returns 200 but the response still reports Ana's role as 'Member', so the UI shows 'Member'. The request payload is not shown, so a wrong request from the client cannot be separated from a server-side failure to persist the role.",
+      "evidence": [
+       "POST /api/team/role -> 200 {\"id\":\"ana\",\"role\":\"Member\"}",
+       "#role-ana: expected 'Admin', received 'Member' after 2000ms",
+       "\"attempts\": fail, fail, fail"
+      ],
+      "nextCheck": "Capture the request body of POST /api/team/role during the click on #promote-ana and confirm whether it asks for role 'Admin' for id 'ana'."
+     },
+     {
+      "ids": [
+       "475c9d673645",
+       "8e94f21543c9"
+      ],
+      "cause": "unknown",
+      "hypothesis": "Both dashboard failures likely share one origin: GET /api/stats intermittently returns 502, leaving the stats widgets showing the '…' placeholder. The evidence does not show whether the 502 comes from the application's stats service or from a gateway or environment problem.",
+      "evidence": [
+       "GET /api/stats -> 502 Bad Gateway",
+       "GET /api/stats failed with 502",
+       "#occupancy: expected '62%', received '…' after 2000ms",
+       "#open-tickets: expected '3', received '…' after 2000ms",
+       "\"attempts\": fail, pass, fail",
+       "GET /api/activity -> 200"
+      ],
+      "nextCheck": "Check the gateway and stats service logs for the timestamps of the 502 responses to see whether the upstream application crashed or errored, or was unreachable."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "4949f71c0202dc812192bb9c984c0c7be842e0f56e6ba21eac602c36aa89a7ee",
+   "model": "claude-sonnet-5-6",
+   "ms": 10628,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "226ff96f722c",
+       "3ed62c8fc708",
+       "af9d7dcc45e2",
+       "d8fbf3dd557c"
+      ],
+      "cause": "product",
+      "hypothesis": "The application appears to format whole-euro amounts without the two decimal places on both the billing and rooms pages, possibly through a shared money formatter. The numeric values match the expectations and only the '.00' is missing. An intentional display change that left the tests outdated is not ruled out, and the shared formatter is inferred rather than observed.",
+      "evidence": [
+       "#due: expected '€0.00', received '€0' after 2000ms",
+       "#due: expected '€186.00', received '€186' after 2000ms",
+       "#rate-oak: expected '€40.00/h', received '€40/h' after 2000ms",
+       "#rate-oak: expected '€50.00/h', received '€50/h' after 2000ms"
+      ],
+      "nextCheck": "Compare the currency display requirement and the recent change history of the money formatting used by /billing and /rooms, to see whether dropping '.00' was intended and whether both pages use the same formatter."
+     },
+     {
+      "ids": [
+       "7a180c27d544",
+       "f457418ccfc4"
+      ],
+      "cause": "unknown",
+      "hypothesis": "Both tests find no .member elements on /team although the team API returned 200 with members. This points to one shared fault, but the evidence cannot tell whether the page failed to render the data or the .member selector no longer matches the markup. The failed metrics beacon is probably unrelated, since beacon failures also appear in items with different symptoms.",
+      "evidence": [
+       ".member: expected 3, received 0 after 2000ms",
+       "at test (tests.mjs:19:32)",
+       "GET /api/team -> 200 {\"members\":[{\"id\":\"ana\",\"name\":\"Ana\",\"role\":\"Member\"},{\"id\"…",
+       "GET metrics.app.test/v1/beat -> net::ERR_BLOCKED_BY_CLIENT.Inspector",
+       "GET metrics.app.test/v1/beat -> net::ERR_ABORTED"
+      ],
+      "nextCheck": "Capture the DOM of /team after the /api/team response in a failing run and check whether the three members are rendered under a different class or not rendered at all."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "12b563e4a90357baa96b9691860f3dfa6e6f5ba2b099201b11256f8c4cfb2560",
+   "model": "claude-sonnet-5-6",
+   "ms": 8411,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "32cbabe1e8a2",
+       "8c69e62c3712",
+       "a2728e72de2b"
+      ],
+      "cause": "infrastructure",
+      "hypothesis": "All three tests open /team, where GET /api/team returns 504 Gateway Timeout. The member list and the promote control most likely never rendered for that reason. The likely origin is that the service behind the gateway was unavailable or unresponsive. A product defect that makes the team endpoint hang cannot be ruled out from this evidence. The metrics beacon errors appear incidental.",
+      "evidence": [
+       "32cbabe1e8a2: \"GET /api/team -> 504 Gateway Timeout\"",
+       "8c69e62c3712: \"GET /api/team -> 504 Gateway Timeout\" and \"waiting for locator('#promote-ana')\"",
+       "a2728e72de2b: \"GET /api/team failed with 504\"",
+       "32cbabe1e8a2: \"#members li: expected 3, received 0 after 2000ms\""
+      ],
+      "nextCheck": "Check the gateway and team service logs for the failing requests to see whether the upstream was down or unreachable, or whether it received /api/team and stalled inside application code."
+     },
+     {
+      "ids": [
+       "25565b8e6e9d"
+      ],
+      "cause": "unknown",
+      "hypothesis": "The edited display name was not there after reload. Either the test reloads without triggering a save (no submit or blur step is shown), or the application is meant to save on input and failed to persist the value. The evidence does not show which behaviour is intended. The 503 comes from the metrics collector and is probably unrelated.",
+      "evidence": [
+       "\"#display: expected 'Robin Hale', received 'Robin' after 2000ms\"",
+       "\"fill #display\" followed directly by \"reload\"",
+       "\"GET /api/profile -> 200 {\\\"name\\\":\\\"Robin\\\",\\\"timezone\\\":\\\"Europe/Berlin\\\"}\"",
+       "\"GET metrics.app.test/v1/beat -> 503 collector busy\""
+      ],
+      "nextCheck": "Manually edit the display name on /settings while capturing all requests, to see whether editing alone sends a save request or an explicit save action is required."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "b7d2fb74d774ee11c20c28516b4ca18c6aeed54b41fca3ef154393ce5b5b4129",
+   "model": "claude-sonnet-5-6",
+   "ms": 6461,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "56fbf29db13c",
+       "65a98b33e257"
+      ],
+      "cause": "test",
+      "hypothesis": "Both tests probably navigate to a misspelled route, '/dashbord' instead of '/dashboard'. The page returns 404, so the expected elements are never rendered. No evidence shows whether the correctly spelled route works.",
+      "evidence": [
+       "await page.goto('/dashbord')",
+       "GET /dashbord -> 404 Not Found",
+       "#open-tickets: expected '3', received '<element not found>' after 2000ms",
+       "#occupancy: expected '62%', received '<element not found>' after 2000ms"
+      ],
+      "nextCheck": "Compare '/dashbord' with the application's documented or linked dashboard route, and request '/dashboard' in the same environment to see whether it returns 200 and contains #open-tickets and #occupancy."
+     },
+     {
+      "ids": [
+       "2bd928ae2b54"
+      ],
+      "cause": "unknown",
+      "hypothesis": "The click on #export never completed, on any of three attempts. The evidence does not show whether the control was absent, hidden, disabled or obstructed. It could be intentionally unavailable for this account state (the response has \"paid\":false), wrongly missing in the application, or targeted by an outdated selector. The aborted metrics beacon and the date-picker deprecation warning have no demonstrated link to the failure.",
+      "evidence": [
+       "locator.click: Timeout 2000ms exceeded.",
+       "waiting for locator('#export')",
+       "GET /api/invoices -> 200 {\"paid\":false,\"tax\":30,",
+       "GET metrics.app.test/v1/beat -> net::ERR_ABORTED",
+       "[ui] date-picker v1 is deprecated"
+      ],
+      "nextCheck": "Inspect the DOM snapshot or screenshot of /billing at the time of the click to see whether an export control exists, what its id is, and whether it is visible and enabled."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "8d2d757c3bd082bc18859c99d3f7b31110b309bbbfd234210646ec341906f899",
+   "model": "claude-sonnet-5-6",
+   "ms": 6537,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "2e3a5f6b9abd"
+      ],
+      "cause": "unknown",
+      "hypothesis": "The server rejected the booking with a 409 conflict on all three attempts. Either a booking already held the 2027-03-05 slot (test data or leftover state), or the application reported a conflict for a free slot. The truncated bookings response does not show which. The aborted metrics request is not shown to be related.",
+      "evidence": [
+       "#flash: expected 'Booking saved', received 'Slot already booked' after 2000ms",
+       "POST /api/bookings -> 409 {\"reason\":\"Slot already booked\"}",
+       "GET /api/bookings -> 200 {\"bookings\":[{\"id\":\"b1\",\"title\":\"Kickoff\",\"date\":\"2027-03-0…",
+       "attempts: fail, fail, fail"
+      ],
+      "nextCheck": "Capture the full GET /api/bookings response body taken before the POST in a failing run, and check whether any booking already occupies the 2027-03-05 slot."
+     },
+     {
+      "ids": [
+       "caedd1bec3ef"
+      ],
+      "cause": "test",
+      "hypothesis": "The locator '.theme' matches two elements, so the click fails Playwright's strict mode. The selector is probably too broad for the settings page, though an unintended duplicate control rendered by the application has not been ruled out. The metrics 503 is not shown to be related.",
+      "evidence": [
+       "strict mode violation: locator('.theme') resolved to 2 elements",
+       "await page.locator('.theme').click()",
+       "GET /api/profile -> 200 {\"name\":\"Robin\",\"timezone\":\"Europe/Berlin\"}",
+       "attempts: fail, fail, fail"
+      ],
+      "nextCheck": "Inspect the DOM of /settings at the point of failure and compare the two '.theme' elements to see whether they are distinct intended controls or an unintended duplicate."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "c5dceb9b3d77c9e9568916b4f34cf54fa2372fd23454708f62a4cbfd3e44d9d0",
+   "model": "claude-sonnet-5-6",
+   "ms": 7344,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "344b136878a7"
+      ],
+      "cause": "infrastructure",
+      "hypothesis": "The profile save failed because the connection for PUT /api/profile was refused, probably because the service or network endpoint handling the save was unavailable. The earlier GET to the same path succeeded, so a fault specific to writes, such as test environment routing or a service that stopped after page load, is not ruled out.",
+      "evidence": [
+       "PUT /api/profile -> net::ERR_CONNECTION_REFUSED",
+       "PUT /api/profile: Failed to fetch",
+       "GET /api/profile -> 200 {\"name\":\"Robin\",\"timezone\":\"Europe/Berlin\"}",
+       "#profile-flash: expected 'Saved', received 'Save failed' after 2000ms",
+       "\"attempts\": [\"fail\",\"fail\",\"fail\"]"
+      ],
+      "nextCheck": "Check the server or proxy logs and listener status for the test environment at the time of the run to see whether PUT /api/profile arrived and whether the service was accepting connections."
+     },
+     {
+      "ids": [
+       "95527ba63ba0"
+      ],
+      "cause": "test",
+      "hypothesis": "The test probably clicks the wrong filter: its title is about keeping the two large rooms, but it clicks #filter-small and then expects 2 rooms. The room data is truncated, so incorrect filtering by the application cannot be fully excluded.",
+      "evidence": [
+       "large filter keeps the two large rooms",
+       "await page.locator('#filter-small').click()",
+       "await expect(page.locator('.room')).toHaveCount(2)",
+       ".room: expected 2, received 1 after 2000ms"
+      ],
+      "nextCheck": "Inspect the full GET /api/rooms response, count the rooms of each size, and compare the small count with the single room displayed after clicking #filter-small."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "74051fd5b049783ebc542564068f3531a040b8ecd739ac7f06f8386df49fb701",
+   "model": "claude-sonnet-5-6",
+   "ms": 7972,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "4f500ce309ae",
+       "f4ed6f149941"
+      ],
+      "cause": "product",
+      "hypothesis": "An uncaught JavaScript error on /dashboard probably stops the page script from setting up, so the activity list is never filled and #updated stays empty after refresh. The aborted metrics beat is unlikely to be the cause, since it also appears in the booking items, where the page still got as far as submitting a booking.",
+      "evidence": [
+       "Uncaught Cannot read properties of undefined (reading 'mount')",
+       "#updated: expected 'Up to date', received '' after 2000ms",
+       "#activity li: expected 3, received 0 after 2000ms",
+       "GET /api/stats -> 200 {\"occupancy\":62,\"tickets\":3}"
+      ],
+      "nextCheck": "Open /dashboard with developer tools and get the full stack trace of the 'mount' error, to see which script and object it comes from and whether it runs before the activity list and refresh handler are set up."
+     },
+     {
+      "ids": [
+       "de785637a551",
+       "fece3b1d0ddb"
+      ],
+      "cause": "unknown",
+      "hypothesis": "Both bookings are rejected by the server because terms are not recorded as accepted. Either the test omits a newly required acceptance step, or the application fails to offer the control or to send its value. The evidence cannot distinguish between these.",
+      "evidence": [
+       "#flash: expected 'Booking saved', received 'Terms must be accepted' after 2000ms",
+       "POST /api/bookings -> 422 {\"reason\":\"Terms must be accepted\"}",
+       "await page.locator('#title').fill('Design review')\nawait page.locator('#date').fill('2027-03-02')\nawait page.locator('#save').click()",
+       "await page.locator('#title').fill('Retro')\nawait page.locator('#date').fill('2027-03-05')\nawait page.locator('#save').click()"
+      ],
+      "nextCheck": "Manually open /bookings, check whether a terms acceptance control is shown, then tick it if present, submit a booking, and inspect the POST /api/bookings request body and response."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "f42b6848c8f7afd24ad1e59edf714f86237d1457ee919cff260bdd5f59c9223a",
+   "model": "claude-sonnet-5-6",
+   "ms": 5651,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "51e4ac3d69ae"
+      ],
+      "cause": "unknown",
+      "hypothesis": "The call-to-action on /rooms reads 'Book a room' while the test expects 'Reserve a room'. Either the product label is wrong or the test expectation is outdated, and the evidence includes no specification to decide which. The metrics 503 is probably unrelated, since the rooms API returned 200 and the failure is a text mismatch.",
+      "evidence": [
+       "#rooms-cta: expected 'Reserve a room', received 'Book a room' after 2000ms",
+       "GET /api/rooms -> 200",
+       "GET metrics.app.test/v1/beat -> 503 collector busy",
+       "attempts: fail, fail, fail"
+      ],
+      "nextCheck": "Check the current requirement or approved copy, and its change history, for the #rooms-cta label to see whether 'Book a room' or 'Reserve a room' is intended."
+     },
+     {
+      "ids": [
+       "faa34ce45c35"
+      ],
+      "cause": "test",
+      "hypothesis": "The test fills the email field with 'sam.example.test', which has no '@', so the application appears to be correctly rejecting an invalid address while the test expects success.",
+      "evidence": [
+       "await page.locator('#email').fill('sam.example.test')",
+       "POST /api/team/invite -> 422 {\"reason\":\"Enter a valid email\"}",
+       "#team-flash: expected 'Invitation sent', received 'Enter a valid email' after 2000ms",
+       "attempts: fail, fail, fail"
+      ],
+      "nextCheck": "Manually submit the same invite on /team with a well-formed address containing '@' and confirm whether the response succeeds and 'Invitation sent' appears."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "b93c813f8742a4cdea3b5c982a3a37875ca26f049febb5124f44dbb2845a2937",
+   "model": "claude-sonnet-5-6",
+   "ms": 7883,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "5d7737191e55"
+      ],
+      "cause": "unknown",
+      "hypothesis": "The activity list was still empty when the 2000ms assertion expired, in one of three attempts. The evidence cannot show whether the application failed to render it, rendered it too late for the test's wait, or depended on data or a service that was unavailable. The aborted metrics beacon also appears in the other item, and nothing links it to the activity list.",
+      "evidence": [
+       "#activity li: expected 3, received 0 after 2000ms",
+       "GET /api/stats -> 200 {\"occupancy\":62,\"tickets\":3}",
+       "GET metrics.app.test/v1/beat -> net::ERR_ABORTED",
+       "attempts: pass, fail, pass"
+      ],
+      "nextCheck": "Capture a trace of a failing and a passing attempt, with DOM snapshots and timings for every request, to find what populates #activity and whether that data arrived and rendered within the 2000ms window."
+     },
+     {
+      "ids": [
+       "8ae137a0e256"
+      ],
+      "cause": "product",
+      "hypothesis": "The application appears to save only part of the display name: the test filled 'Robin Hale', but the save response and the later read both return 'Robin'. It may be truncated at the space, either by the client before sending or by the server. The request body is not shown, so which side is at fault is not established.",
+      "evidence": [
+       "await page.locator('#display').fill('Robin Hale')",
+       "PUT /api/profile -> 200 {\"name\":\"Robin\",\"timezone\":\"Europe/Berlin\"}",
+       "GET /api/profile -> 200 {\"name\":\"Robin\",\"timezone\":\"Europe/Berlin\"}",
+       "#display: expected 'Robin Hale', received 'Robin' after 2000ms",
+       "attempts: fail, fail, fail"
+      ],
+      "nextCheck": "Inspect the request body of PUT /api/profile in a failing run to see whether the client sent 'Robin Hale' or 'Robin'."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "778b72d5a05e07b81234f777a7dd75b43d5fa0d5686bc598c67c3806a8e8df69",
+   "model": "claude-sonnet-5-6",
+   "ms": 6517,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "71db990a9d7d"
+      ],
+      "cause": "product",
+      "hypothesis": "The application appears to accept and save a booking with no title instead of rejecting it. The test enters no title before saving. This assumes the title field starts empty, which the evidence does not show directly. The aborted metrics request and the date-picker deprecation warning show no evident link to the failure.",
+      "evidence": [
+       "#flash: expected 'Title is required', received 'Booking saved' after 2000ms",
+       "await page.locator('#accept').click()\nawait page.locator('#save').click()",
+       "POST /api/bookings -> 200",
+       "\"attempts\": [\"fail\",\"fail\",\"fail\"]"
+      ],
+      "nextCheck": "Inspect the full POST /api/bookings request and response bodies from a failing run to see whether the submitted and stored title is empty or was prefilled."
+     },
+     {
+      "ids": [
+       "dcf8cf1c548f"
+      ],
+      "cause": "infrastructure",
+      "hypothesis": "The export failed because the file service hostname files.app.test did not resolve in the test environment. A wrongly configured export URL in the application has not been ruled out.",
+      "evidence": [
+       "#export-status: expected 'Export ready', received 'Export failed' after 2000ms",
+       "GET files.app.test/export -> net::ERR_NAME_NOT_RESOLVED",
+       "GET http://files.app.test/export: Failed to fetch",
+       "\"attempts\": [\"fail\",\"fail\",\"fail\"]"
+      ],
+      "nextCheck": "From the test runner machine, resolve files.app.test in DNS and compare that hostname with the export service address configured for this environment."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "f222401ed6660c7104526b18057bb47fabdaf55054d9486c7a2c8a95b3feb0b4",
+   "model": "claude-sonnet-5-6",
+   "ms": 6565,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "04f162fd6e3a",
+       "0be72c346ccd",
+       "42a24ac89643",
+       "5d1a39c0941e",
+       "fed0fbe12d29"
+      ],
+      "cause": "infrastructure",
+      "hypothesis": "The connection was reset while fetching /assets/rooms.js, so the rooms list probably never rendered and each test counted 0 rooms. The shared failed asset request points to a common origin in the serving environment or network. The evidence does not rule out the application server itself resetting the connection. The differing metrics beacon failures appear incidental.",
+      "evidence": [
+       "GET /assets/rooms.js -> net::ERR_CONNECTION_RESET",
+       ".room: expected 4, received 0 after 2000ms",
+       "Failed to load resource: net::ERR_CONNECTION_RESET",
+       "\"attempts\":[\"fail\",\"fail\",\"fail\"]"
+      ],
+      "nextCheck": "Check the web server and any proxy logs for requests to /assets/rooms.js at the times of the failed attempts, to see whether each request arrived and which component reset the connection."
+     },
+     {
+      "ids": [
+       "b8c79bbfccbf"
+      ],
+      "cause": "product",
+      "hypothesis": "The application's DELETE /api/bookings/b1 handler intermittently fails with a server error, apparently from accessing a property on an undefined value, so the booking stays in the list.",
+      "evidence": [
+       "DELETE /api/bookings/b1 -> 500 {\"reason\":\"Cannot read property of undefined (booking.owner…",
+       "DELETE /api/bookings/b1 failed with 500",
+       "#list li: expected 0, received 1 after 2000ms",
+       "\"attempts\":[\"fail\",\"fail\",\"pass\"]"
+      ],
+      "nextCheck": "Pull the server-side stack trace for the failing DELETE /api/bookings/b1 requests and compare the stored booking b1 record, including its owner data, between failed and passing attempts."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "27e3503ac57f568cca53ce3ae29ccf9af0870346799aad6735a09dbed4c1fe35",
+   "model": "claude-sonnet-5-6",
+   "ms": 5402,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "05d1fdb166e0",
+       "0ab100fc2b26",
+       "f95be12df80f"
+      ],
+      "cause": "infrastructure",
+      "hypothesis": "GET /api/invoices returned 503 because the database connection pool was exhausted, so the billing page had no invoice data for any of these three tests. This points to a service availability failure in the test environment. The evidence does not rule out an application-side connection leak causing the exhaustion.",
+      "evidence": [
+       "GET /api/invoices -> 503 {\"reason\":\"Database connection pool exhausted\"}",
+       "GET /api/invoices failed with 503",
+       "#invoices tr: expected 3, received 0 after 2000ms",
+       "#due: expected '€186.00', received '…' after 2000ms"
+      ],
+      "nextCheck": "Inspect the database connection pool metrics and server logs for the run window to see whether the pool was saturated by external load or environment limits, or by connections the application failed to release."
+     },
+     {
+      "ids": [
+       "ef821ac72b62"
+      ],
+      "cause": "product",
+      "hypothesis": "The Saturday rate for Oak shows €48.00/h where the test expects a 25% surcharge on €40.00, which is €50.00/h. The application may be applying the wrong surcharge (€48.00 would equal 20%). The rooms API returned 200, and the only 503 shown in the network log is from the metrics collector, which appears unrelated. An outdated test expectation is less likely but not excluded.",
+      "evidence": [
+       "#rate-oak: expected '€50.00/h', received '€48.00/h' after 2000ms",
+       "Saturday adds a 25% surcharge to the €40.00 Oak rate",
+       "GET /api/rooms -> 200 {\"rooms\":[{\"id\":\"oak\",\"name\":\"Oak\",\"size\":\"large\",\"rate\":40…",
+       "GET metrics.app.test/v1/beat -> 503 collector busy"
+      ],
+      "nextCheck": "Compare the documented Saturday surcharge rule with the surcharge value the application actually uses when computing the Oak rate after #day-sat is clicked."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "3864b012c8f0751a3b8537851958fb24f74b8612aec960653b58afcc12b3477f",
+   "model": "claude-sonnet-5-6",
+   "ms": 5458,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "31700cf95859",
+       "5e386eb35125",
+       "7d9e40ac7403"
+      ],
+      "cause": "infrastructure",
+      "hypothesis": "The settings script /assets/settings.js failed to load because the connection was closed, so the settings page fields were never populated. This is probably an asset-serving or network failure in the test environment, though a fault in the application's own server closing the connection cannot be ruled out.",
+      "evidence": [
+       "31700cf95859: GET /assets/settings.js -> net::ERR_CONNECTION_CLOSED",
+       "5e386eb35125: GET /assets/settings.js -> net::ERR_CONNECTION_CLOSED",
+       "7d9e40ac7403: GET /assets/settings.js -> net::ERR_CONNECTION_CLOSED",
+       "31700cf95859: #display: expected 'Robin', received '' after 2000ms",
+       "7d9e40ac7403: #tz: expected 'Europe/Berlin', received '…' after 2000ms",
+       "All three have attempts: fail, fail, fail"
+      ],
+      "nextCheck": "Check the server or proxy logs for the /assets/settings.js requests during the run to see whether they arrived and why the connection was closed."
+     },
+     {
+      "ids": [
+       "0d7281ab8751"
+      ],
+      "cause": "unknown",
+      "hypothesis": "The invoices page showed 3 rows where the test expects 4. The evidence does not show whether the API returned too few invoices, the page dropped one, or the expected count or test data is wrong. The blocked metrics beacon is a request to a separate host and is unlikely to be related.",
+      "evidence": [
+       "#invoices tr: expected 4, received 3 after 2000ms",
+       "GET /api/invoices -> 200 {\"paid\":false,\"tax\":30,\"invoices\":[{\"ref\":\"INV-7\",\"amount\":…",
+       "title: billing lists the three open invoices",
+       "GET metrics.app.test/v1/beat -> net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "nextCheck": "Capture the full /api/invoices response body, count the invoices in it, and compare that with the rendered rows (including any header row) and the seeded test data."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "b21e9ec9107fafa251b19563f241634185cf890836730b59d3a37d1edb789a9a",
+   "model": "claude-sonnet-5-6",
+   "ms": 8960,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "1a14339d32bf"
+      ],
+      "cause": "product",
+      "hypothesis": "The billing page appears to show the invoice total without the tax: it displayed €156.00 where €186.00 was expected, and the difference equals the €30 tax returned by the API. It failed on all three attempts. The blocked metrics request looks unrelated, though the truncated response means the invoice amounts could not be checked.",
+      "evidence": [
+       "#due: expected '€186.00', received '€156.00' after 2000ms",
+       "amount due is €156.00 of invoices plus €30.00 tax",
+       "GET /api/invoices -> 200 {\"paid\":false,\"tax\":30",
+       "\"attempts\": [\"fail\",\"fail\",\"fail\"]"
+      ],
+      "nextCheck": "Capture the full GET /api/invoices response, confirm that the invoice amounts sum to 156 with tax 30, and compare that with the value rendered in #due."
+     },
+     {
+      "ids": [
+       "8efe088028a7",
+       "c02e0df25e8d",
+       "e195ca7df8d2"
+      ],
+      "cause": "infrastructure",
+      "hypothesis": "POST /api/bookings intermittently gets no response in time, so the page shows 'Could not save' instead of the expected message. This is most likely a service availability or network problem affecting that request. The evidence does not rule out a fault in the application's own handling of the POST that makes it hang.",
+      "evidence": [
+       "POST /api/bookings -> net::ERR_TIMED_OUT",
+       "POST /api/bookings: Failed to fetch",
+       "#flash: expected 'Booking saved', received 'Could not save' after 2000ms",
+       "#flash: expected 'Title is required', received 'Could not save' after 2000ms",
+       "\"attempts\": [\"pass\",\"fail\",\"pass\"]",
+       "GET /api/bookings -> 200"
+      ],
+      "nextCheck": "Check the server or proxy logs at the times of the failed attempts to see whether each POST /api/bookings arrived, and if it did, how long it took and what status it returned."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "ba1378103d0dbcbcfbe165ed3a4602cad64b96f2509509c8ea7c3f077bce474f",
+   "model": "claude-sonnet-5-6",
+   "ms": 6843,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "1da870ec607d"
+      ],
+      "cause": "product",
+      "hypothesis": "The promotion action does not change Ana's role: the role update request succeeds with 200 but returns 'Member', and the page still shows 'Member'. The fault is likely in the application's role update handling or in the request the UI sends. The request body is not shown, so which of the two is not known.",
+      "evidence": [
+       "#role-ana: expected 'Admin', received 'Member' after 2000ms",
+       "click #promote-ana",
+       "POST /api/team/role -> 200 {\"id\":\"ana\",\"role\":\"Member\"}",
+       "\"attempts\": fail, fail, fail"
+      ],
+      "nextCheck": "Capture the request body of POST /api/team/role sent on clicking #promote-ana and check whether it asks for the 'Admin' role."
+     },
+     {
+      "ids": [
+       "475c9d673645",
+       "8e94f21543c9"
+      ],
+      "cause": "infrastructure",
+      "hypothesis": "Both dashboard tests fail because GET /api/stats intermittently returns 502 Bad Gateway, leaving the values at the '…' placeholder. This points to the stats service or its gateway being unavailable, although an application crash behind the gateway could also produce it.",
+      "evidence": [
+       "GET /api/stats -> 502 Bad Gateway",
+       "GET /api/stats failed with 502",
+       "#occupancy: expected '62%', received '…' after 2000ms",
+       "#open-tickets: expected '3', received '…' after 2000ms",
+       "GET /api/activity -> 200",
+       "\"attempts\": fail, pass, fail"
+      ],
+      "nextCheck": "Match the failed GET /api/stats requests by timestamp against gateway and stats service logs to see whether the upstream was unreachable or restarting, or whether application code crashed while handling the request."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "4949f71c0202dc812192bb9c984c0c7be842e0f56e6ba21eac602c36aa89a7ee",
+   "model": "claude-sonnet-5-6",
+   "ms": 9035,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "226ff96f722c",
+       "3ed62c8fc708",
+       "af9d7dcc45e2",
+       "d8fbf3dd557c"
+      ],
+      "cause": "product",
+      "hypothesis": "A shared currency formatting behaviour in the application probably drops the two decimal places from whole-euro amounts on both the billing and rooms pages. The numeric values match the expectations and only the format differs. A deliberate format change that left the test expectations outdated is not ruled out. The metrics beacon failures look incidental.",
+      "evidence": [
+       "#due: expected '€0.00', received '€0' after 2000ms",
+       "#rate-oak: expected '€40.00/h', received '€40/h' after 2000ms",
+       "#rate-oak: expected '€50.00/h', received '€50/h' after 2000ms",
+       "#due: expected '€186.00', received '€186' after 2000ms"
+      ],
+      "nextCheck": "Check the product specification or change history for the money format to confirm whether whole amounts should show two decimal places."
+     },
+     {
+      "ids": [
+       "7a180c27d544",
+       "f457418ccfc4"
+      ],
+      "cause": "unknown",
+      "hypothesis": "The team page shows no .member elements in either test, although GET /api/team returns 200 with members. This points to one shared fault, but the evidence cannot tell a rendering failure in the application from an outdated .member selector. The blocked or aborted metrics beacon is unlikely to be the cause, since the failure also occurs with only an aborted beacon and no console error.",
+      "evidence": [
+       ".member: expected 3, received 0 after 2000ms",
+       "at test (tests.mjs:19:32)",
+       "GET /api/team -> 200 {\"members\":[{\"id\":\"ana\",\"name\":\"Ana\",\"role\":\"Member\"},{\"id\"…",
+       "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+       "GET metrics.app.test/v1/beat -> net::ERR_ABORTED"
+      ],
+      "nextCheck": "Inspect the DOM snapshot of /team at the moment of failure to see whether the members are rendered under different markup or not rendered at all."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "12b563e4a90357baa96b9691860f3dfa6e6f5ba2b099201b11256f8c4cfb2560",
+   "model": "claude-sonnet-5-6",
+   "ms": 8007,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "32cbabe1e8a2",
+       "8c69e62c3712",
+       "a2728e72de2b"
+      ],
+      "cause": "infrastructure",
+      "hypothesis": "The team data service was probably unavailable or too slow behind the gateway. GET /api/team returned 504, so the member list and, by inference, the #promote-ana control never rendered. A backend defect that makes this endpoint hang cannot be ruled out. The metrics beacon errors appear unrelated.",
+      "evidence": [
+       "GET /api/team -> 504 Gateway Timeout",
+       "GET /api/team failed with 504",
+       "#members li: expected 3, received 0 after 2000ms",
+       "waiting for locator('#promote-ana')"
+      ],
+      "nextCheck": "Check the gateway and team service logs for the failing run's /api/team requests to see whether the upstream was down or unreachable, or received the request and stalled in application code."
+     },
+     {
+      "ids": [
+       "25565b8e6e9d"
+      ],
+      "cause": "unknown",
+      "hypothesis": "The new display name was apparently not persisted before the reload. The test shows no explicit save action or wait, and no write request is listed. The evidence cannot tell whether the product should autosave and failed to, or the test omitted or raced the save step. The metrics 503 comes from a separate host and does not appear related.",
+      "evidence": [
+       "#display: expected 'Robin Hale', received 'Robin' after 2000ms",
+       "await page.locator('#display').fill('Robin Hale')\nawait page.reload()",
+       "GET /api/profile -> 200 {\"name\":\"Robin\",\"timezone\":\"Europe/Berlin\"}"
+      ],
+      "nextCheck": "Manually edit the display name on /settings while capturing all requests, to establish whether saving happens automatically or needs an explicit action, and whether a profile write is sent and succeeds."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "b7d2fb74d774ee11c20c28516b4ca18c6aeed54b41fca3ef154393ce5b5b4129",
+   "model": "claude-sonnet-5-6",
+   "ms": 5810,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "56fbf29db13c",
+       "65a98b33e257"
+      ],
+      "cause": "test",
+      "hypothesis": "Both tests navigate to '/dashbord', which appears to be a misspelling of '/dashboard'. The server returns 404 for that path, so the expected elements are never rendered. The correct route is inferred from the test titles and spelling, and has not been confirmed.",
+      "evidence": [
+       "await page.goto('/dashbord')",
+       "GET /dashbord -> 404 Not Found",
+       "#open-tickets: expected '3', received '<element not found>' after 2000ms",
+       "#occupancy: expected '62%', received '<element not found>' after 2000ms"
+      ],
+      "nextCheck": "Request '/dashboard' in the same environment and check whether it returns 200 and contains #open-tickets and #occupancy."
+     },
+     {
+      "ids": [
+       "2bd928ae2b54"
+      ],
+      "cause": "unknown",
+      "hypothesis": "The click on #export timed out on every attempt. The evidence does not show whether the control was missing, hidden or disabled, or whether that is expected for the returned invoice data (\"paid\":false). The aborted metrics beacon and the date-picker deprecation warning show no visible link to the failure.",
+      "evidence": [
+       "locator.click: Timeout 2000ms exceeded.;   - waiting for locator('#export')",
+       "GET /api/invoices -> 200 {\"paid\":false,\"tax\":30,\"invoices\":[{\"ref\":\"INV-7\",\"amount\":…",
+       "GET metrics.app.test/v1/beat -> net::ERR_ABORTED",
+       "[ui] date-picker v1 is deprecated"
+      ],
+      "nextCheck": "Capture a DOM snapshot and screenshot of /billing at the moment of the timeout, and check whether an export control exists, what its selector is, and whether it is visible and enabled."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "8d2d757c3bd082bc18859c99d3f7b31110b309bbbfd234210646ec341906f899",
+   "model": "claude-sonnet-5-6",
+   "ms": 6440,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "2e3a5f6b9abd"
+      ],
+      "cause": "unknown",
+      "hypothesis": "The save was rejected because the server considered the slot already booked. The evidence does not show whether a booking for 2027-03-05 really existed (stale or shared test data) or whether the application's conflict check is wrong. The aborted metrics beacon shows no link to this failure.",
+      "evidence": [
+       "#flash: expected 'Booking saved', received 'Slot already booked' after 2000ms",
+       "POST /api/bookings -> 409 {\"reason\":\"Slot already booked\"}",
+       "GET /api/bookings -> 200 {\"bookings\":[{\"id\":\"b1\",\"title\":\"Kickoff\",\"date\":\"2027-03-0…",
+       "\"attempts\":[\"fail\",\"fail\",\"fail\"]"
+      ],
+      "nextCheck": "Capture the full, untruncated GET /api/bookings response from just before the save and check whether any booking already occupies 2027-03-05."
+     },
+     {
+      "ids": [
+       "caedd1bec3ef"
+      ],
+      "cause": "test",
+      "hypothesis": "The selector '.theme' is probably not specific enough for the settings page, since it matches two elements and strict mode refuses the click. A product fault that renders a duplicate control is not ruled out. The metrics 503 appears unrelated.",
+      "evidence": [
+       "locator.click: Error: strict mode violation: locator('.theme') resolved to 2 elements",
+       "await page.locator('.theme').click()",
+       "GET /api/profile -> 200 {\"name\":\"Robin\",\"timezone\":\"Europe/Berlin\"}",
+       "\"attempts\":[\"fail\",\"fail\",\"fail\"]"
+      ],
+      "nextCheck": "Inspect the DOM snapshot of /settings at the failure point to see whether the two '.theme' elements are distinct intended controls or an unintended duplicate."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "c5dceb9b3d77c9e9568916b4f34cf54fa2372fd23454708f62a4cbfd3e44d9d0",
+   "model": "claude-sonnet-5-6",
+   "ms": 7594,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "344b136878a7"
+      ],
+      "cause": "infrastructure",
+      "hypothesis": "The save probably failed because the server or a proxy in front of it refused the connection for PUT /api/profile, so the page showed 'Save failed'. The earlier GET on the same path succeeded and all three attempts failed. The evidence does not show why only the save request was refused, so a product fault in how the save request is addressed is not fully excluded.",
+      "evidence": [
+       "PUT /api/profile -> net::ERR_CONNECTION_REFUSED",
+       "GET /api/profile -> 200 {\"name\":\"Robin\",\"timezone\":\"Europe/Berlin\"}",
+       "#profile-flash: expected 'Saved', received 'Save failed' after 2000ms",
+       "PUT /api/profile: Failed to fetch"
+      ],
+      "nextCheck": "Compare the full resolved URL (scheme, host, port) of the GET and PUT requests in a network trace, and check the server or proxy logs for whether the PUT arrived and whether the service was listening at that moment."
+     },
+     {
+      "ids": [
+       "95527ba63ba0"
+      ],
+      "cause": "test",
+      "hypothesis": "The test probably clicks the wrong filter control: its title describes the large filter keeping two large rooms, but the code clicks #filter-small, which left one room. The room sizes are truncated in the evidence, so this is inferred from the mismatch between title and code.",
+      "evidence": [
+       "large filter keeps the two large rooms",
+       "await page.locator('#filter-small').click()",
+       ".room: expected 2, received 1 after 2000ms",
+       "GET /api/rooms -> 200 {\"rooms\":[{\"id\":\"oak\",\"name\":\"Oak\",\"size\":\"large\",\"rate\":40…"
+      ],
+      "nextCheck": "Inspect the full GET /api/rooms response and the /rooms page to count rooms of each size and confirm which filter #filter-small applies, including its visible label."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "74051fd5b049783ebc542564068f3531a040b8ecd739ac7f06f8386df49fb701",
+   "model": "claude-sonnet-5-6",
+   "ms": 8154,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "4f500ce309ae",
+       "f4ed6f149941"
+      ],
+      "cause": "product",
+      "hypothesis": "An uncaught JavaScript error on /dashboard probably stops the page's client-side code before it fills in the update status and activity list. Both tests show the same error and empty results, although /api/stats returned 200. The aborted metrics beacon also appears in the booking items, so it is unlikely to explain this dashboard failure on its own.",
+      "evidence": [
+       "Uncaught Cannot read properties of undefined (reading 'mount')",
+       "#updated: expected 'Up to date', received '' after 2000ms",
+       "#activity li: expected 3, received 0 after 2000ms",
+       "GET /api/stats -> 200 {\"occupancy\":62,\"tickets\":3}",
+       "\"attempts\": [\"fail\",\"fail\",\"fail\"]"
+      ],
+      "nextCheck": "Open /dashboard with the browser debugger pausing on uncaught exceptions. Get the stack trace of the 'mount' error and check whether the script or object it depends on loaded and was defined."
+     },
+     {
+      "ids": [
+       "de785637a551",
+       "fece3b1d0ddb"
+      ],
+      "cause": "unknown",
+      "hypothesis": "Both booking saves are rejected by the server because terms were not accepted. The listed test steps never accept any terms, so the tests may be outdated against a new requirement. It is also possible that the application wrongly requires acceptance, offers no control for it, or fails to send it. The evidence cannot separate these.",
+      "evidence": [
+       "POST /api/bookings -> 422 {\"reason\":\"Terms must be accepted\"}",
+       "#flash: expected 'Booking saved', received 'Terms must be accepted' after 2000ms",
+       "POST /api/bookings failed with 422",
+       "\"steps\": [\"open /bookings\",\"count #list li\",\"fill #title\",\"fill #date\",\"click #save\",\"check text of #flash\"]"
+      ],
+      "nextCheck": "Load /bookings manually and check whether a terms acceptance control is shown. If it is, accept it, save a booking, and inspect the POST /api/bookings request body and response. Compare the result with the intended booking requirement."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "f42b6848c8f7afd24ad1e59edf714f86237d1457ee919cff260bdd5f59c9223a",
+   "model": "claude-sonnet-5-6",
+   "ms": 5894,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "51e4ac3d69ae"
+      ],
+      "cause": "unknown",
+      "hypothesis": "The #rooms-cta label differs from the test's expectation on every attempt. Either the application shows the wrong wording or the test expects outdated wording, and the evidence does not say which label is intended. The metrics 503 is on a separate host and nothing links it to the label text.",
+      "evidence": [
+       "#rooms-cta: expected 'Reserve a room', received 'Book a room' after 2000ms",
+       "GET /api/rooms -> 200",
+       "GET metrics.app.test/v1/beat -> 503 collector busy",
+       "attempts: fail, fail, fail"
+      ],
+      "nextCheck": "Compare the intended #rooms-cta wording in the product specification or copy change history with both 'Reserve a room' and 'Book a room'."
+     },
+     {
+      "ids": [
+       "faa34ce45c35"
+      ],
+      "cause": "test",
+      "hypothesis": "The test submits an email address with no '@' and expects success, so the application's rejection appears to be correct validation of bad test data. The metrics 503 also appears unrelated.",
+      "evidence": [
+       "await page.locator('#email').fill('sam.example.test')",
+       "POST /api/team/invite -> 422 {\"reason\":\"Enter a valid email\"}",
+       "#team-flash: expected 'Invitation sent', received 'Enter a valid email' after 2000ms",
+       "attempts: fail, fail, fail"
+      ],
+      "nextCheck": "Manually submit a well-formed address such as sam@example.test on /team and check whether the invite request succeeds and shows 'Invitation sent'."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "b93c813f8742a4cdea3b5c982a3a37875ca26f049febb5124f44dbb2845a2937",
+   "model": "claude-sonnet-5-6",
+   "ms": 7499,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "5d7737191e55"
+      ],
+      "cause": "unknown",
+      "hypothesis": "The activity list was sometimes still empty when the 2000ms assertion expired. The evidence cannot show whether the application failed to render it, its data was slow or unavailable, or the test's wait was too short. The aborted metrics beacon also appears in the other item, which fails differently, and nothing shown links it to the empty list.",
+      "evidence": [
+       "#activity li: expected 3, received 0 after 2000ms",
+       "\"attempts\": [\"pass\",\"fail\",\"pass\"]",
+       "GET /api/stats -> 200 {\"occupancy\":62,\"tickets\":3}",
+       "GET metrics.app.test/v1/beat -> net::ERR_ABORTED"
+      ],
+      "nextCheck": "Capture a trace of a failing attempt and identify which request supplies #activity, then check whether it was sent, what it returned, and when it completed relative to the 2000ms assertion timeout."
+     },
+     {
+      "ids": [
+       "8ae137a0e256"
+      ],
+      "cause": "product",
+      "hypothesis": "The application appears to truncate or split the display name on save, keeping only 'Robin' of 'Robin Hale' while still reporting success. The evidence does not show whether the client sends the shortened value or the server shortens it.",
+      "evidence": [
+       "#display: expected 'Robin Hale', received 'Robin' after 2000ms",
+       "await page.locator('#display').fill('Robin Hale')",
+       "PUT /api/profile -> 200 {\"name\":\"Robin\",\"timezone\":\"Europe/Berlin\"}",
+       "GET /api/profile -> 200 {\"name\":\"Robin\",\"timezone\":\"Europe/Berlin\"}",
+       "\"attempts\": [\"fail\",\"fail\",\"fail\"]"
+      ],
+      "nextCheck": "Inspect the request body of PUT /api/profile in a failing run to see whether it contains 'Robin Hale' or 'Robin'."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "778b72d5a05e07b81234f777a7dd75b43d5fa0d5686bc598c67c3806a8e8df69",
+   "model": "claude-sonnet-5-6",
+   "ms": 5865,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "71db990a9d7d"
+      ],
+      "cause": "product",
+      "hypothesis": "The application appears to accept and save a booking with no title instead of rejecting it. The test code never fills a title, but the evidence does not show whether the field was prefilled or what the POST body contained.",
+      "evidence": [
+       "#flash: expected 'Title is required', received 'Booking saved' after 2000ms",
+       "await page.locator('#accept').click()\nawait page.locator('#save').click()",
+       "POST /api/bookings -> 200",
+       "\"attempts\": [\"fail\",\"fail\",\"fail\"]"
+      ],
+      "nextCheck": "Inspect the POST /api/bookings request body from a failing run to confirm whether the submitted title was empty or absent."
+     },
+     {
+      "ids": [
+       "dcf8cf1c548f"
+      ],
+      "cause": "infrastructure",
+      "hypothesis": "The export failed because the file service host files.app.test could not be resolved in the test environment. A wrongly configured export hostname in the application cannot be ruled out from this evidence.",
+      "evidence": [
+       "GET files.app.test/export -> net::ERR_NAME_NOT_RESOLVED",
+       "GET http://files.app.test/export: Failed to fetch",
+       "#export-status: expected 'Export ready', received 'Export failed' after 2000ms",
+       "\"attempts\": [\"fail\",\"fail\",\"fail\"]"
+      ],
+      "nextCheck": "From the test runner machine, run a DNS lookup for files.app.test and confirm that it is the intended export hostname for this environment."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "f222401ed6660c7104526b18057bb47fabdaf55054d9486c7a2c8a95b3feb0b4",
+   "model": "claude-sonnet-5-6",
+   "ms": 6475,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "04f162fd6e3a",
+       "0be72c346ccd",
+       "42a24ac89643",
+       "5d1a39c0941e",
+       "fed0fbe12d29"
+      ],
+      "cause": "infrastructure",
+      "hypothesis": "The connection is reset while fetching /assets/rooms.js, so the room list is probably never rendered and every test waiting for four .room elements fails. The reset points to the serving environment or network path, though the evidence does not rule out the application server itself dropping the request. The differing metrics beacon errors appear to be incidental.",
+      "evidence": [
+       "GET /assets/rooms.js -> net::ERR_CONNECTION_RESET",
+       ".room: expected 4, received 0 after 2000ms",
+       "Failed to load resource: net::ERR_CONNECTION_RESET",
+       "\"attempts\":[\"fail\",\"fail\",\"fail\"]"
+      ],
+      "nextCheck": "Check the web server and any proxy logs for the /assets/rooms.js requests during the failing run, to see whether they arrived and which component reset the connection."
+     },
+     {
+      "ids": [
+       "b8c79bbfccbf"
+      ],
+      "cause": "product",
+      "hypothesis": "The booking cancellation endpoint intermittently returns a server error, apparently from accessing a property on an undefined value, so the booking stays in the list. The passing third attempt shows that the fault does not occur every time.",
+      "evidence": [
+       "DELETE /api/bookings/b1 -> 500 {\"reason\":\"Cannot read property of undefined (booking.owner…",
+       "DELETE /api/bookings/b1 failed with 500",
+       "#list li: expected 0, received 1 after 2000ms",
+       "\"attempts\":[\"fail\",\"fail\",\"pass\"]"
+      ],
+      "nextCheck": "Find the server-side stack trace for the failed DELETE /api/bookings/b1 requests and compare the stored b1 booking record, especially its owner data, between failing and passing attempts."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "27e3503ac57f568cca53ce3ae29ccf9af0870346799aad6735a09dbed4c1fe35",
+   "model": "claude-sonnet-5-6",
+   "ms": 5387,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "05d1fdb166e0",
+       "0ab100fc2b26",
+       "f95be12df80f"
+      ],
+      "cause": "infrastructure",
+      "hypothesis": "The invoices endpoint was unavailable because its database connection pool was exhausted, so the billing page had no invoice data to render. This affected all three billing tests on every attempt. The evidence does not show whether the exhaustion came from environment capacity or from the application leaking connections.",
+      "evidence": [
+       "GET /api/invoices -> 503 {\"reason\":\"Database connection pool exhausted\"}",
+       "GET /api/invoices failed with 503",
+       "#invoices tr: expected 3, received 0 after 2000ms",
+       "#due: expected '€186.00', received '…' after 2000ms"
+      ],
+      "nextCheck": "Check the database and application server logs for the run window to see what was holding the pool's connections when /api/invoices returned 503, and whether the load was from this application or from something external."
+     },
+     {
+      "ids": [
+       "ef821ac72b62"
+      ],
+      "cause": "product",
+      "hypothesis": "The application shows a Saturday rate for Oak of €48.00/h, which is 20% above the €40.00 base rather than the 25% stated in the test title, suggesting a wrong surcharge calculation. The metrics 503 is from a separate collector and appears unrelated, since /api/rooms returned 200. A changed pricing rule that the test has not caught up with is not ruled out.",
+      "evidence": [
+       "Saturday adds a 25% surcharge to the €40.00 Oak rate",
+       "#rate-oak: expected '€50.00/h', received '€48.00/h' after 2000ms",
+       "GET /api/rooms -> 200 {\"rooms\":[{\"id\":\"oak\",\"name\":\"Oak\",\"size\":\"large\",\"rate\":40…",
+       "GET metrics.app.test/v1/beat -> 503 collector busy"
+      ],
+      "nextCheck": "Compare the documented Saturday surcharge rule with the surcharge value the application actually uses for Oak, for example by inspecting the full /api/rooms response for any surcharge field."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "3864b012c8f0751a3b8537851958fb24f74b8612aec960653b58afcc12b3477f",
+   "model": "claude-sonnet-5-6",
+   "ms": 7567,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "0d7281ab8751"
+      ],
+      "cause": "test",
+      "hypothesis": "The expected row count of 4 is probably wrong. The test title says there are three open invoices and the page rendered 3 rows. The invoice response body is truncated, so a product fault that drops a fourth invoice is not ruled out. The blocked metrics request looks incidental.",
+      "evidence": [
+       "billing lists the three open invoices",
+       "#invoices tr: expected 4, received 3 after 2000ms",
+       "GET /api/invoices -> 200 {\"paid\":false,\"tax\":30,\"invoices\":[{\"ref\":\"INV-7\",\"amount\":…",
+       "GET metrics.app.test/v1/beat -> net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      ],
+      "nextCheck": "Capture the full /api/invoices response body from this run, count the open invoices in it, and compare that with the seeded fixture data."
+     },
+     {
+      "ids": [
+       "31700cf95859",
+       "5e386eb35125",
+       "7d9e40ac7403"
+      ],
+      "cause": "infrastructure",
+      "hypothesis": "All three tests open /settings, where the connection for /assets/settings.js was closed, so the page was probably never populated with the expected values. The likely origin is the server or network serving that asset. The evidence does not rule out the application server itself closing the connection because of a product fault. The aborted metrics request and the date-picker deprecation warning look incidental.",
+      "evidence": [
+       "GET /assets/settings.js -> net::ERR_CONNECTION_CLOSED",
+       "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+       "#display: expected 'Robin', received '' after 2000ms",
+       "#tz: expected 'Europe/Berlin', received '…' after 2000ms"
+      ],
+      "nextCheck": "Check the asset server or proxy logs at the time of the failed runs for the /assets/settings.js requests, to see whether they arrived and why the connection was closed."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "b21e9ec9107fafa251b19563f241634185cf890836730b59d3a37d1edb789a9a",
+   "model": "claude-sonnet-5-6",
+   "ms": 8945,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "1a14339d32bf"
+      ],
+      "cause": "product",
+      "hypothesis": "The billing page likely leaves tax out of the amount due. The test title expects €156.00 of invoices plus €30.00 tax, the API response includes a tax of 30, and the page shows only €156.00 on every attempt. The blocked metrics request is probably unrelated, since it also appears in other items with a different symptom.",
+      "evidence": [
+       "#due: expected '€186.00', received '€156.00' after 2000ms",
+       "amount due is €156.00 of invoices plus €30.00 tax",
+       "GET /api/invoices -> 200 {\"paid\":false,\"tax\":30,",
+       "\"attempts\": [\"fail\",\"fail\",\"fail\"]"
+      ],
+      "nextCheck": "Capture the full GET /api/invoices response body and compare the sum of the invoice amounts plus tax with the value rendered in #due, including whether the response carries a separate total field."
+     },
+     {
+      "ids": [
+       "8efe088028a7",
+       "c02e0df25e8d",
+       "e195ca7df8d2"
+      ],
+      "cause": "infrastructure",
+      "hypothesis": "POST /api/bookings intermittently times out, so the page shows 'Could not save' in place of the expected message. This points to a transient network or service availability problem, although a server-side hang in the booking handler would look the same from the browser and has not been ruled out.",
+      "evidence": [
+       "POST /api/bookings -> net::ERR_TIMED_OUT",
+       "POST /api/bookings: Failed to fetch",
+       "#flash: expected 'Booking saved', received 'Could not save' after 2000ms",
+       "#flash: expected 'Title is required', received 'Could not save' after 2000ms",
+       "GET /api/bookings -> 200"
+      ],
+      "nextCheck": "Match the failed attempts' timestamps against server and proxy access logs for POST /api/bookings, to see whether the requests arrived and stalled in the application or never reached it."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "ba1378103d0dbcbcfbe165ed3a4602cad64b96f2509509c8ea7c3f077bce474f",
+   "model": "claude-sonnet-5-6",
+   "ms": 5014,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "1da870ec607d"
+      ],
+      "cause": "product",
+      "hypothesis": "The role update endpoint accepts the promotion request with a 200 but returns the role still as 'Member', so the application appears not to apply the promotion. The request body is not shown, so a wrong request sent by the page or a test data or permission precondition cannot be fully excluded.",
+      "evidence": [
+       "#role-ana: expected 'Admin', received 'Member' after 2000ms",
+       "POST /api/team/role -> 200 {\"id\":\"ana\",\"role\":\"Member\"}",
+       "attempts: fail, fail, fail"
+      ],
+      "nextCheck": "Capture the request body of POST /api/team/role during the click on #promote-ana and confirm whether it asks for role 'Admin' for id 'ana'."
+     },
+     {
+      "ids": [
+       "475c9d673645",
+       "8e94f21543c9"
+      ],
+      "cause": "unknown",
+      "hypothesis": "Both dashboard tests likely share one fault: GET /api/stats intermittently returns 502, leaving the stat fields at the '…' placeholder. The evidence cannot show whether the 502 comes from the application's stats service or from a gateway or environment problem.",
+      "evidence": [
+       "#occupancy: expected '62%', received '…' after 2000ms",
+       "#open-tickets: expected '3', received '…' after 2000ms",
+       "GET /api/stats -> 502 Bad Gateway",
+       "GET /api/stats failed with 502",
+       "GET /api/activity -> 200",
+       "attempts: fail, pass, fail"
+      ],
+      "nextCheck": "Check the gateway and stats service logs at the times of the failed attempts to see whether the upstream service crashed or returned an invalid response, or was unreachable or not running."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "4949f71c0202dc812192bb9c984c0c7be842e0f56e6ba21eac602c36aa89a7ee",
+   "model": "claude-sonnet-5-6",
+   "ms": 9791,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "226ff96f722c",
+       "3ed62c8fc708",
+       "af9d7dcc45e2",
+       "d8fbf3dd557c"
+      ],
+      "cause": "product",
+      "hypothesis": "The application probably shows whole-euro amounts without the two decimal places, possibly through currency formatting shared by the billing and rooms pages. The tests consistently expect two decimals and the numeric values match, but the evidence does not include a specification or the formatting code. A wrong or outdated test expectation is therefore not fully ruled out. The metrics beacon failures also appear in other failing items and are unlikely to be the cause.",
+      "evidence": [
+       "#due: expected '€0.00', received '€0' after 2000ms",
+       "#rate-oak: expected '€40.00/h', received '€40/h' after 2000ms",
+       "#rate-oak: expected '€50.00/h', received '€50/h' after 2000ms",
+       "#due: expected '€186.00', received '€186' after 2000ms"
+      ],
+      "nextCheck": "Open /billing and /rooms on the failing build and on the last passing build, and compare the rendered text of #due and #rate-oak for the same API data."
+     },
+     {
+      "ids": [
+       "7a180c27d544",
+       "f457418ccfc4"
+      ],
+      "cause": "unknown",
+      "hypothesis": "Both tests find no .member elements on /team even though the team API returns 200 with members. This points to one shared fault, either in the page's rendering of members or in a .member selector that no longer matches the markup. The evidence cannot distinguish between these. The blocked or aborted metrics request is probably incidental, since the failure is the same with either.",
+      "evidence": [
+       ".member: expected 3, received 0 after 2000ms",
+       "at test (tests.mjs:19:32)",
+       "GET /api/team -> 200 {\"members\":[{\"id\":\"ana\",\"name\":\"Ana\",\"role\":\"Member\"},{\"id\"…",
+       "GET metrics.app.test/v1/beat -> net::ERR_BLOCKED_BY_CLIENT.Inspector",
+       "GET metrics.app.test/v1/beat -> net::ERR_ABORTED"
+      ],
+      "nextCheck": "Capture the DOM of /team after the /api/team response arrives, and check whether the members are rendered under different markup or not rendered at all."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "12b563e4a90357baa96b9691860f3dfa6e6f5ba2b099201b11256f8c4cfb2560",
+   "model": "claude-sonnet-5-6",
+   "ms": 7693,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "32cbabe1e8a2",
+       "8c69e62c3712",
+       "a2728e72de2b"
+      ],
+      "cause": "infrastructure",
+      "hypothesis": "GET /api/team timed out at a gateway, so the team page most likely had no member data. This would explain both the empty member list and the missing promote button. The 504 points to service availability, though a hang in the application's own team endpoint cannot be ruled out. The metrics request failures appear unrelated.",
+      "evidence": [
+       "32cbabe1e8a2: \"GET /api/team -> 504 Gateway Timeout\"",
+       "8c69e62c3712: \"GET /api/team -> 504 Gateway Timeout\"",
+       "a2728e72de2b: \"GET /api/team -> 504 Gateway Timeout\"",
+       "32cbabe1e8a2: \"#members li: expected 3, received 0 after 2000ms\"",
+       "8c69e62c3712: \"waiting for locator('#promote-ana')\"",
+       "a2728e72de2b: \"GET /api/team failed with 504\""
+      ],
+      "nextCheck": "Check the gateway and team service logs for the /api/team requests during these runs, to see whether the upstream was unreachable or the application handler received the request and stalled."
+     },
+     {
+      "ids": [
+       "25565b8e6e9d"
+      ],
+      "cause": "unknown",
+      "hypothesis": "The edited display name was not there after reload. The test shows no explicit save or blur step, and the listed network entries show no write request. The evidence cannot tell whether the application should have saved on input and failed to, or the test omitted a required save action. The metrics 503 is from a separate host and appears unrelated.",
+      "evidence": [
+       "\"#display: expected 'Robin Hale', received 'Robin' after 2000ms\"",
+       "\"await page.locator('#display').fill('Robin Hale')\\nawait page.reload()\"",
+       "\"GET /api/profile -> 200 {\\\"name\\\":\\\"Robin\\\",\\\"timezone\\\":\\\"Europe/Berlin\\\"}\"",
+       "\"GET metrics.app.test/v1/beat -> 503 collector busy\""
+      ],
+      "nextCheck": "Manually edit the display name on /settings with the network panel open, without pressing any save control, and see whether a profile write request is sent or a save control is required."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "b7d2fb74d774ee11c20c28516b4ca18c6aeed54b41fca3ef154393ce5b5b4129",
+   "model": "claude-sonnet-5-6",
+   "ms": 5819,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "56fbf29db13c",
+       "65a98b33e257"
+      ],
+      "cause": "test",
+      "hypothesis": "Both tests navigate to '/dashbord', which appears to be a misspelling of '/dashboard'. The server returns 404, so the expected elements are never rendered. The shared URL points to a common origin, although the evidence does not show which route the application actually serves.",
+      "evidence": [
+       "await page.goto('/dashbord')",
+       "GET /dashbord -> 404 Not Found",
+       "#open-tickets: expected '3', received '<element not found>' after 2000ms",
+       "#occupancy: expected '62%', received '<element not found>' after 2000ms"
+      ],
+      "nextCheck": "Request '/dashboard' in the same test environment and check whether it returns 200 and contains #open-tickets and #occupancy."
+     },
+     {
+      "ids": [
+       "2bd928ae2b54"
+      ],
+      "cause": "unknown",
+      "hypothesis": "The click on '#export' timed out on all three attempts. The invoices response contains \"paid\":false, so the export control may be intentionally hidden or disabled for this data state, which would make the test's data or expectation wrong. The application could also be failing to render a usable control, or the selector could be outdated. The evidence cannot distinguish these.",
+      "evidence": [
+       "locator.click: Timeout 2000ms exceeded.",
+       "waiting for locator('#export')",
+       "GET /api/invoices -> 200 {\"paid\":false,\"tax\":30,\"invoices\":[{\"ref\":\"INV-7\"",
+       "\"attempts\": fail, fail, fail"
+      ],
+      "nextCheck": "Capture the DOM of /billing at the moment of the timeout and check whether #export is absent, hidden, disabled or present under a different selector."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "8d2d757c3bd082bc18859c99d3f7b31110b309bbbfd234210646ec341906f899",
+   "model": "claude-sonnet-5-6",
+   "ms": 7446,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "2e3a5f6b9abd"
+      ],
+      "cause": "unknown",
+      "hypothesis": "The server rejected the booking with a 409 'Slot already booked' on all three attempts. The evidence does not show whether 2027-03-05 was really taken, for example by leftover or seeded test data (a test data fault), or whether the application wrongly reported a conflict for a free slot (a product fault). The aborted metrics request does not appear connected to the booking failure.",
+      "evidence": [
+       "#flash: expected 'Booking saved', received 'Slot already booked' after 2000ms",
+       "POST /api/bookings -> 409 {\"reason\":\"Slot already booked\"}",
+       "GET /api/bookings -> 200 {\"bookings\":[{\"id\":\"b1\",\"title\":\"Kickoff\",\"date\":\"2027-03-0…",
+       "await page.locator('#date').fill('2027-03-05')",
+       "\"attempts\":[\"fail\",\"fail\",\"fail\"]"
+      ],
+      "nextCheck": "Capture the full GET /api/bookings response from before the save in a failing run, and check whether any booking already occupies 2027-03-05."
+     },
+     {
+      "ids": [
+       "caedd1bec3ef"
+      ],
+      "cause": "test",
+      "hypothesis": "The selector '.theme' is probably not specific enough, as it matches two elements and the click fails in strict mode. An unintended duplicate control rendered by the application is not ruled out. The metrics 503 does not appear connected, since the profile loaded and the failure is in element resolution.",
+      "evidence": [
+       "locator.click: Error: strict mode violation: locator('.theme') resolved to 2 elements:",
+       "await page.locator('.theme').click()",
+       "GET /api/profile -> 200 {\"name\":\"Robin\",\"timezone\":\"Europe/Berlin\"}",
+       "GET metrics.app.test/v1/beat -> 503 collector busy",
+       "\"attempts\":[\"fail\",\"fail\",\"fail\"]"
+      ],
+      "nextCheck": "Inspect the DOM of /settings at the point of failure to identify both '.theme' elements and determine whether both are intended controls."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "c5dceb9b3d77c9e9568916b4f34cf54fa2372fd23454708f62a4cbfd3e44d9d0",
+   "model": "claude-sonnet-5-6",
+   "ms": 7303,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "344b136878a7"
+      ],
+      "cause": "infrastructure",
+      "hypothesis": "The save probably failed because the connection for PUT /api/profile was refused, so the page showed 'Save failed'. This points to a service or network availability problem on the write path. It is not certain, because the GET to the same path succeeded and the failure repeated on all three attempts, so a product or routing fault affecting only writes is not ruled out.",
+      "evidence": [
+       "PUT /api/profile -> net::ERR_CONNECTION_REFUSED",
+       "GET /api/profile -> 200 {\"name\":\"Robin\",\"timezone\":\"Europe/Berlin\"}",
+       "#profile-flash: expected 'Saved', received 'Save failed' after 2000ms",
+       "attempts: fail, fail, fail"
+      ],
+      "nextCheck": "Check the server and proxy logs at the time of the run to see whether the PUT /api/profile connection reached any listener, and which host and port the browser tried to connect to."
+     },
+     {
+      "ids": [
+       "95527ba63ba0"
+      ],
+      "cause": "test",
+      "hypothesis": "The test probably clicks the wrong filter. Its title says the large filter should keep two large rooms, but the code clicks #filter-small and then expects 2 rooms. The single room received may be the correct result for the small filter.",
+      "evidence": [
+       "large filter keeps the two large rooms",
+       "await page.locator('#filter-small').click()",
+       ".room: expected 2, received 1 after 2000ms",
+       "GET /api/rooms -> 200"
+      ],
+      "nextCheck": "Inspect the full GET /api/rooms response and count the rooms by size, to confirm whether exactly one is small and two are large."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "74051fd5b049783ebc542564068f3531a040b8ecd739ac7f06f8386df49fb701",
+   "model": "claude-sonnet-5-6",
+   "ms": 9294,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "4f500ce309ae",
+       "f4ed6f149941"
+      ],
+      "cause": "product",
+      "hypothesis": "An uncaught JavaScript error on /dashboard (reading 'mount' of undefined) likely stops page initialisation, so the activity list stays empty and the refresh status is never updated. Both tests load the same page and log the same error. The aborted metrics beacon is unlikely to be the cause, since it also appears in the booking tests, which get past their list check.",
+      "evidence": [
+       "Uncaught Cannot read properties of undefined (reading 'mount')",
+       "#activity li: expected 3, received 0 after 2000ms",
+       "#updated: expected 'Up to date', received '' after 2000ms",
+       "GET /api/stats -> 200 {\"occupancy\":62,\"tickets\":3}"
+      ],
+      "nextCheck": "Open /dashboard manually in a clean browser with developer tools and capture the full stack trace of the 'mount' error, to see which script throws it and whether it runs before the activity list and refresh handler are set up."
+     },
+     {
+      "ids": [
+       "de785637a551",
+       "fece3b1d0ddb"
+      ],
+      "cause": "test",
+      "hypothesis": "Both booking tests probably omit a terms acceptance step that the application now requires: they fill only the title and date before saving, and the server rejects the request. The evidence does not show whether the form offers a terms control, so a product fault (no control, or acceptance not being sent) is still possible.",
+      "evidence": [
+       "POST /api/bookings -> 422 {\"reason\":\"Terms must be accepted\"}",
+       "#flash: expected 'Booking saved', received 'Terms must be accepted' after 2000ms",
+       "await page.locator('#title').fill('Design review')\nawait page.locator('#date').fill('2027-03-02')\nawait page.locator('#save').click()",
+       "await page.locator('#title').fill('Retro')\nawait page.locator('#date').fill('2027-03-05')\nawait page.locator('#save').click()"
+      ],
+      "nextCheck": "On /bookings, check whether there is a terms acceptance control. If there is, tick it, save a booking manually and inspect whether the POST body carries the acceptance and whether the response succeeds."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "f42b6848c8f7afd24ad1e59edf714f86237d1457ee919cff260bdd5f59c9223a",
+   "model": "claude-sonnet-5-6",
+   "ms": 4724,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "51e4ac3d69ae"
+      ],
+      "cause": "unknown",
+      "hypothesis": "The #rooms-cta element consistently shows 'Book a room' while the test expects 'Reserve a room'. Either the application shows the wrong label or the test expectation is outdated, and the evidence does not say which wording is intended. The metrics 503 appears unrelated to the label, since the rooms API returned 200.",
+      "evidence": [
+       "#rooms-cta: expected 'Reserve a room', received 'Book a room' after 2000ms",
+       "GET /api/rooms -> 200",
+       "GET metrics.app.test/v1/beat -> 503 collector busy",
+       "attempts: fail, fail, fail"
+      ],
+      "nextCheck": "Check the current product copy specification or change history for #rooms-cta to see whether 'Book a room' or 'Reserve a room' is the intended label."
+     },
+     {
+      "ids": [
+       "faa34ce45c35"
+      ],
+      "cause": "test",
+      "hypothesis": "The test fills the email field with 'sam.example.test', which has no '@'. The server's 422 rejection therefore looks like correct validation, and the test input is probably wrong for a successful-invite scenario. The metrics 503 appears unrelated.",
+      "evidence": [
+       "await page.locator('#email').fill('sam.example.test')",
+       "POST /api/team/invite -> 422 {\"reason\":\"Enter a valid email\"}",
+       "#team-flash: expected 'Invitation sent', received 'Enter a valid email' after 2000ms",
+       "attempts: fail, fail, fail"
+      ],
+      "nextCheck": "Inspect the captured POST /api/team/invite request body to confirm the email was sent as 'sam.example.test', without an '@'."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "b93c813f8742a4cdea3b5c982a3a37875ca26f049febb5124f44dbb2845a2937",
+   "model": "claude-sonnet-5-6",
+   "ms": 7375,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "5d7737191e55"
+      ],
+      "cause": "unknown",
+      "hypothesis": "The activity list was still empty when the 2000ms assertion expired, in one of three attempts. The evidence does not show whether the app failed to render, the data arrived late or not at all, or the test's expectation or timing was at fault. The aborted metrics beacon has no demonstrated link to the list.",
+      "evidence": [
+       "#activity li: expected 3, received 0 after 2000ms",
+       "attempts: pass, fail, pass",
+       "GET /api/stats -> 200 {\"occupancy\":62,\"tickets\":3}",
+       "GET metrics.app.test/v1/beat -> net::ERR_ABORTED"
+      ],
+      "nextCheck": "Capture a trace of a failing attempt and check which request supplies #activity, along with its status, response body and completion time relative to the 2000ms assertion."
+     },
+     {
+      "ids": [
+       "8ae137a0e256"
+      ],
+      "cause": "product",
+      "hypothesis": "The application appears to save only part of the display name: the test fills 'Robin Hale', but the save and the later read both return 'Robin'. This fails in all three attempts. The PUT request body is not shown, so it is not known whether the client or the server drops the rest of the name.",
+      "evidence": [
+       "await page.locator('#display').fill('Robin Hale')",
+       "PUT /api/profile -> 200 {\"name\":\"Robin\",\"timezone\":\"Europe/Berlin\"}",
+       "GET /api/profile -> 200 {\"name\":\"Robin\",\"timezone\":\"Europe/Berlin\"}",
+       "#display: expected 'Robin Hale', received 'Robin' after 2000ms",
+       "attempts: fail, fail, fail"
+      ],
+      "nextCheck": "Inspect the PUT /api/profile request body to see whether the client sent 'Robin Hale' or 'Robin'."
+     }
+    ]
+   }
+  },
+  {
+   "promptHash": "778b72d5a05e07b81234f777a7dd75b43d5fa0d5686bc598c67c3806a8e8df69",
+   "model": "claude-sonnet-5-6",
+   "ms": 7012,
+   "response": {
+    "groups": [
+     {
+      "ids": [
+       "71db990a9d7d"
+      ],
+      "cause": "product",
+      "hypothesis": "The application appears to accept and save a booking that has no title instead of rejecting it. The test code shows no step that enters a title. The evidence does not show the POST request body, so a prefilled or default title has not been ruled out.",
+      "evidence": [
+       "#flash: expected 'Title is required', received 'Booking saved' after 2000ms",
+       "POST /api/bookings -> 200",
+       "await page.locator('#accept').click()\nawait page.locator('#save').click()",
+       "\"attempts\": [\"fail\",\"fail\",\"fail\"]"
+      ],
+      "nextCheck": "Capture the POST /api/bookings request body from a failing run and check whether the submitted title is empty or missing, or holds a prefilled value."
+     },
+     {
+      "ids": [
+       "dcf8cf1c548f"
+      ],
+      "cause": "infrastructure",
+      "hypothesis": "The export failed because the hostname files.app.test could not be resolved from the test environment. A wrong export hostname configured in the application is a less likely alternative that this evidence does not exclude.",
+      "evidence": [
+       "GET files.app.test/export -> net::ERR_NAME_NOT_RESOLVED",
+       "GET http://files.app.test/export: Failed to fetch",
+       "#export-status: expected 'Export ready', received 'Export failed' after 2000ms",
+       "\"attempts\": [\"fail\",\"fail\",\"fail\"]"
+      ],
+      "nextCheck": "Resolve files.app.test from the test runner machine and compare the result with the export hostname expected for this environment."
+     }
+    ]
+   }
+  }
+ ]
+}
