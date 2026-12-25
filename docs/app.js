@@ -92,8 +92,6 @@
 
   function renderFacts() {
     const { run } = ctx;
-    $('#symptoms').textContent = run.bundle.items.length + ' test failures.';
-    $('#root-count').textContent = run.key.cases.length + ' root causes.';
     const fact = (term, value, cls) => el('div', { class: cls }, el('dt', {}, term), el('dd', {}, String(value)));
     $('#facts').replaceChildren(
       fact('Failures', run.bundle.items.length),
@@ -281,15 +279,48 @@
     return m.kind === 'rules' ? 'No model used' : 'Subscription';
   };
 
+  // Faults that were not classified correctly because the answer was "unknown".
+  function unknownFaults(run, m) {
+    const causes = new Map(m.response.groups.flatMap((g) => g.ids.map((id) => [id, causeOf(g.cause)])));
+    return run.key.cases.filter((c) => {
+      const given = c.ids.map((id) => causes.get(id) ?? 'unknown');
+      return given.includes('unknown') && given.some((cause) => cause !== c.cause);
+    }).length;
+  }
+
+  // Raw counts for both datasets, with grouping and classification kept apart.
+  function renderScores() {
+    const splits = [['eval', 'Evaluation'], ['dev', 'Development']].filter(([s]) => data[s]);
+    const card = (title, question, cell) => el('div', { class: 'score' },
+      el('h3', {}, title),
+      el('p', { class: 'sub' }, question),
+      el('table', {},
+        el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Answers from'), splits.map(([, label]) => el('th', { scope: 'col' }, label)))),
+        el('tbody', {}, data.eval.models.map((model) => el('tr', {},
+          el('th', { scope: 'row' }, model.kind === 'rules' ? 'Rules' : 'AI model'),
+          splits.map(([split]) => {
+            const m = data[split].models.find((x) => x.kind === model.kind);
+            if (!m) return el('td', {}, 'Not recorded');
+            const [main, note] = cell(data[split], m);
+            return el('td', {}, el('b', {}, main), el('span', {}, note));
+          }))))));
+
+    $('#scorecards').replaceChildren(
+      card('Grouping', 'Which failures belong together? Counted in pairs of failures.', (run, m) => [
+        `${m.score.tp} of ${m.score.tp + m.score.fn}`,
+        `true pairs found · ${m.score.fn} missed · ${m.score.fp} wrongly joined`,
+      ]),
+      card('Classification', 'Product, test or infrastructure? Counted per injected fault.', (run, m) => {
+        const unknown = unknownFaults(run, m);
+        return [
+          `${m.score.correct} of ${m.score.total}`,
+          `faults correct · ${m.score.total - m.score.correct - unknown} wrong · ${unknown} unknown`,
+        ];
+      }));
+  }
+
   function renderBenchmarks() {
-    $('#scorecards').replaceChildren(...ctx.run.models.map((m) => el('div', { class: 'score' },
-      el('h3', {}, m.kind === 'rules' ? `Rules baseline` : m.name),
-      el('div', { class: 'nums' },
-        el('div', {}, el('b', {}, `${m.score.correct}/${m.score.total}`), el('span', {}, 'causes correct')),
-        el('div', {}, el('b', {}, percent(m.score.pairF1)), el('span', {}, 'pairwise F1'))),
-      [['Precision', m.score.pairPrecision], ['Recall', m.score.pairRecall], ['F1', m.score.pairF1]].map(([label, value]) =>
-        el('div', { class: 'bar' }, el('span', {}, label), el('progress', { max: '1', value: String(fraction(value)), 'aria-label': `${m.name} ${label}` }), el('span', {}, percent(value)))),
-      el('p', {}, `${duration(m.ms)} · ${cost(m)} · whole ${state.split === 'eval' ? 'evaluation' : 'development'} set`))));
+    renderScores();
 
     const head = ['Dataset', 'Answers from', 'Causes correct', 'Accuracy', 'Precision', 'Recall', 'F1', 'Pairs right / extra / missed', 'Time', 'Cost'];
     const rows = ['eval', 'dev'].filter((s) => data[s]).flatMap((split) => data[split].models.map((m) => el('tr', { class: split === state.split ? 'active' : undefined },
@@ -321,6 +352,18 @@
     if (focusKey) document.querySelector(`[data-key="${CSS.escape(focusKey)}"]`)?.focus({ preventScroll: true });
   }
 
+  // Opens one evaluation group from any dataset, model, view or filter state.
+  function openGroup(kind, id) {
+    state.split = 'eval';
+    state.model = Math.max(0, data.eval.models.findIndex((m) => m.kind === kind));
+    state.view = 'model';
+    resetFilters();
+    select(analyse().groupOf.get(id)?.key ?? null, id);
+    const detail = $('#detail');
+    detail.focus({ preventScroll: true });
+    detail.scrollIntoView({ block: 'start' });
+  }
+
   if (!data?.eval?.models?.length) {
     fail('No recorded results found. docs/results.js is missing or empty.');
     return;
@@ -339,6 +382,10 @@
   try {
     $('#app').hidden = false;
     render();
+    for (const button of document.querySelectorAll('[data-open]')) {
+      button.disabled = false;
+      button.addEventListener('click', () => openGroup(button.dataset.open, button.dataset.item));
+    }
   } catch (error) {
     console.error(error);
     fail('The recorded results do not match the expected format. See the browser console.');

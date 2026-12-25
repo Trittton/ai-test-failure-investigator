@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Recorded demo: grouping automated test failures into likely root problems, scored against known injected faults.">
+  <meta name="description" content="Recorded demo: grouping Playwright test failures by likely cause and suggesting where to check next.">
   <title>AI Test Failure Investigator: recorded demo</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
@@ -15,29 +15,75 @@
     <p class="wordmark"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i></span>AI Test Failure Investigator <small>v1</small></p>
     <nav aria-label="Page">
       <a href="#workbench">Cases</a>
-      <a href="#benchmarks">Benchmarks</a>
+      <a href="#benchmarks">Results</a>
       <a href="#method">Method</a>
-      <a href="https://github.com/Trittton/ai-test-failure-investigator" rel="noopener noreferrer">Run it locally ↗</a>
+      <a href="https://github.com/Trittton/ai-test-failure-investigator" rel="noopener noreferrer">Source ↗</a>
     </nav>
   </header>
 
   <main>
-    <section class="intro" aria-labelledby="headline">
-      <div>
-        <h1 id="headline"><span id="symptoms">Test failures</span><br><em id="root-count">What caused them?</em></h1>
-        <p class="lede">Compare how AI and rules group failed Playwright tests. Pick a failure to see the evidence, the diagnosis and what actually broke.</p>
+    <section class="hero" aria-labelledby="headline">
+      <h1 id="headline"><span>Seven tests failed.</span> <em>Only one thing broke.</em></h1>
+      <p class="lede">This tool groups failed Playwright tests by likely cause. It shows the evidence behind each diagnosis and suggests what to check next.</p>
+
+      <figure class="funnel" aria-labelledby="funnel-caption">
+        <figcaption id="funnel-caption">Recorded demo · 7 failed cart checks, 1 broken request</figcaption>
+        <div class="flow">
+          <ol class="checks" aria-label="Seven failed checks">
+            <li><button type="button" data-open="llm" data-item="028bee8695" disabled>changed quantity survives reload</button></li>
+            <li><button type="button" data-open="llm" data-item="4f249521c4" disabled>removed line leaves the cart</button></li>
+            <li><button type="button" data-open="llm" data-item="5c14f98ba6" disabled>coupon reduces the total</button></li>
+            <li><button type="button" data-open="llm" data-item="7588793571" disabled>large orders ship free</button></li>
+            <li><button type="button" data-open="llm" data-item="878fa2dd66" disabled>empty cart is explained</button></li>
+            <li><button type="button" data-open="llm" data-item="bf3520d692" disabled>cart is emptied after payment</button></li>
+            <li><button type="button" data-open="llm" data-item="f6dab54c16" disabled>cart total includes delivery fee</button></li>
+          </ol>
+          <svg class="fan" viewBox="0 0 100 700" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M0 50C55 50 45 350 100 350"/>
+            <path d="M0 150C55 150 45 350 100 350"/>
+            <path d="M0 250C55 250 45 350 100 350"/>
+            <path d="M0 350H100"/>
+            <path d="M0 450C55 450 45 350 100 350"/>
+            <path d="M0 550C55 550 45 350 100 350"/>
+            <path d="M0 650C55 650 45 350 100 350"/>
+          </svg>
+          <div class="cause">
+            <div class="request">
+              <span class="tag">One broken request</span>
+              <code><b>GET /cart.js</b> <span>ERR_CONNECTION_RESET</span></code>
+            </div>
+            <p class="check-next"><b>Next check</b> Check the server and proxy logs for the <code>/cart.js</code> request.</p>
+          </div>
+        </div>
+        <p class="both">AI and simple rules <b>both</b> grouped these seven correctly.</p>
+      </figure>
+
+      <div class="pitch">
+        <p class="actions">
+          <button type="button" class="primary" data-open="llm" data-item="028bee8695" disabled>Open the cart incident ↓</button>
+        </p>
+        <p class="built">I built a test shop to reproduce bugs and compare AI diagnoses with a set of rules.</p>
+        <ul class="skills" aria-label="Skills used">
+          <li>JavaScript</li>
+          <li>Playwright</li>
+          <li>LLM evaluation</li>
+          <li>Root cause analysis</li>
+        </ul>
       </div>
-      <aside class="runcard" aria-label="About this run">
-        <p class="stamp">Recorded run</p>
-        <p class="runnote">Explore saved answers locally. No upload or API key needed.</p>
-        <fieldset class="seg">
-          <legend>Dataset</legend>
-          <button type="button" data-split="eval" aria-pressed="true">Evaluation</button>
-          <button type="button" data-split="dev" aria-pressed="false">Development</button>
-        </fieldset>
-        <dl id="facts" class="facts"></dl>
-      </aside>
     </section>
+
+    <aside class="contrast" aria-labelledby="contrast-title">
+      <div>
+        <h2 id="contrast-title">Where AI did better</h2>
+        <p>Three failures of “search narrows the catalog”. The rules grouped them as one product bug. The model found three causes.</p>
+        <button type="button" class="link" data-open="rules" data-item="f39bf32658" disabled>Inspect the merged rules group →</button>
+      </div>
+      <ul>
+        <li><button type="button" class="infrastructure" data-open="llm" data-item="8559f28c2e" disabled><b>Infrastructure</b>Request timed out <span aria-hidden="true">→</span></button></li>
+        <li><button type="button" class="test" data-open="llm" data-item="ba71bf8bb0" disabled><b>Test problem</b>Typed “lamps” <span aria-hidden="true">→</span></button></li>
+        <li><button type="button" class="product" data-open="llm" data-item="f39bf32658" disabled><b>Product bug</b>4 results instead of 1 <span aria-hidden="true">→</span></button></li>
+      </ul>
+    </aside>
 
     <noscript><p class="notice">This demo needs JavaScript to replay the recorded results.</p></noscript>
     <p id="notice" class="notice" role="alert" hidden></p>
@@ -45,7 +91,15 @@
     <div id="app" hidden>
       <section id="workbench" class="workbench" aria-labelledby="wb-title">
         <div class="wb-head">
-          <h2 id="wb-title">Investigation bench</h2>
+          <div class="wb-title">
+            <h2 id="wb-title">Investigation bench</h2>
+            <p class="sub">Saved answers, replayed in your browser. No upload or API key needed.</p>
+          </div>
+          <fieldset class="seg">
+            <legend>Dataset</legend>
+            <button type="button" data-split="eval" aria-pressed="true">Evaluation</button>
+            <button type="button" data-split="dev" aria-pressed="false">Development</button>
+          </fieldset>
           <fieldset class="seg">
             <legend>Answers from</legend>
             <span id="models"></span>
@@ -56,6 +110,7 @@
             <button type="button" data-view="truth" aria-pressed="false">Injected faults</button>
           </fieldset>
         </div>
+        <dl id="facts" class="facts"></dl>
 
         <figure class="map">
           <figcaption id="map-caption"></figcaption>
@@ -78,31 +133,38 @@
             <p id="count" class="count" role="status"></p>
             <ol id="list" class="cases"></ol>
           </div>
-          <article id="detail" class="detail" aria-live="polite"></article>
+          <article id="detail" class="detail" aria-live="polite" tabindex="-1"></article>
         </div>
       </section>
 
       <section id="benchmarks" class="benchmarks" aria-labelledby="bm-title">
         <h2 id="bm-title">Rules against the model</h2>
         <p class="sub">Both received exactly the same shuffled evidence. Neither saw the answer key.</p>
-        <div id="scorecards" class="scorecards"></div>
-        <div class="tablewrap" tabindex="0" role="region" aria-label="Benchmark table">
-          <table id="table"></table>
+        <div class="caveat">
+          <p><b>Read these as a small experiment.</b> One recorded run per dataset on a synthetic shop, with only 15 injected faults in evaluation and 7 in development.</p>
+          <p>In evaluation, 31 of the 36 true failure pairs come from just two incidents (the cart reset and a price formatting bug), so grouping scores mostly reflect those two. Nothing here measures time saved or productivity on a real team.</p>
         </div>
-        <dl class="defs">
-          <div><dt>Causes correct</dt><dd>Injected faults whose class (product, test, infrastructure) was identified, out of all injected faults, as counted by the project’s scorer.</dd></div>
-          <div><dt>Pairwise precision</dt><dd>Of all failure pairs placed in one group, the share that really came from the same fault. Low means unrelated failures were merged.</dd></div>
-          <div><dt>Pairwise recall</dt><dd>Of all failure pairs that really share a fault, the share placed together. Low means one problem was split up.</dd></div>
-          <div><dt>Pairwise F1</dt><dd>A single figure that balances precision and recall. 100% is a perfect grouping.</dd></div>
-          <div><dt>Time and cost</dt><dd>Elapsed time and cost cover a whole dataset, not one failure. “Subscription” means usage was not metered in dollars.</dd></div>
-        </dl>
+        <div id="scorecards" class="scorecards"></div>
+        <details class="allmetrics">
+          <summary>All metrics, percentages, time and cost</summary>
+          <div class="tablewrap" tabindex="0" role="region" aria-label="Benchmark table">
+            <table id="table"></table>
+          </div>
+          <dl class="defs">
+            <div><dt>Causes correct</dt><dd>Injected faults whose class (product, test, infrastructure) was identified, out of all injected faults, as counted by the project’s scorer.</dd></div>
+            <div><dt>Pairwise precision</dt><dd>Of all failure pairs placed in one group, the share that really came from the same fault. Low means unrelated failures were merged.</dd></div>
+            <div><dt>Pairwise recall</dt><dd>Of all failure pairs that really share a fault, the share placed together. Low means one problem was split up.</dd></div>
+            <div><dt>Pairwise F1</dt><dd>A single figure that balances precision and recall.</dd></div>
+            <div><dt>Time and cost</dt><dd>Elapsed time and cost cover a whole dataset, not one failure. “Subscription” means usage was not metered in dollars.</dd></div>
+          </dl>
+        </details>
       </section>
     </div>
 
     <section id="method" class="method" aria-labelledby="m-title">
       <h2 id="m-title">What this does and does not show</h2>
       <ol>
-        <li><b>Faults are injected on purpose.</b> All data is local and synthetic, so the true cause of every failure is known.</li>
+        <li><b>Faults are injected on purpose.</b> Each shop failure has a known injected cause.</li>
         <li><b>One entry per affected test per fault.</b> Each was attempted three times. The pass/fail history is an observation, shown apart from the diagnosis.</li>
         <li><b>The sample is small.</b> One recorded run over 7 development and 15 evaluation faults. A single case moves a score by several points, and the results say little about other codebases.</li>
         <li><b>It only reads text.</b> No repairs, screenshots, traces or tools. Treat every hypothesis as a lead to verify.</li>
