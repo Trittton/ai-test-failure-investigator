@@ -1,0 +1,68 @@
+{
+ "cases": [
+  {
+   "id": "dev-1",
+   "cause": "product",
+   "summary": "The catalog holds a wrong price for one product.",
+   "ids": [
+    "4184725ff7",
+    "5507d8a111",
+    "d3311cdecc",
+    "ef38d45b59"
+   ]
+  },
+  {
+   "id": "dev-2",
+   "cause": "product",
+   "summary": "A rejected login response no longer carries a reason.",
+   "ids": [
+    "a67e3bb7dc"
+   ]
+  },
+  {
+   "id": "dev-3",
+   "cause": "product",
+   "summary": "A quantity update is answered as successful but never stored.",
+   "ids": [
+    "1496d40528"
+   ]
+  },
+  {
+   "id": "dev-4",
+   "cause": "product",
+   "summary": "The delivery fee is shown but not added to the total.",
+   "ids": [
+    "a2a9b1a085",
+    "ab4ef83776",
+    "cd777c798a"
+   ]
+  },
+  {
+   "id": "dev-5",
+   "cause": "product",
+   "summary": "A paid order is not recorded in order history.",
+   "ids": [
+    "0cf339516b"
+   ]
+  },
+  {
+   "id": "dev-6",
+   "cause": "test",
+   "summary": "The login test looks for an element that does not exist.",
+   "ids": [
+    "955cca84f6"
+   ]
+  },
+  {
+   "id": "dev-7",
+   "cause": "infrastructure",
+   "summary": "A gateway intermittently returns 502 for order submission.",
+   "ids": [
+    "1ae11f2d05",
+    "68b61db0c7",
+    "ec4505fdf8",
+    "fb62146fd6"
+   ]
+  }
+ ]
+}

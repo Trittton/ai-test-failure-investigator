@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Recorded demo: grouping automated test failures into likely root problems, scored against known injected faults.">
+  <title>AI Test Failure Investigator: recorded demo</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#workbench">Skip to the investigation</a>
+
+  <header class="mast">
+    <p class="wordmark"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i></span>AI Test Failure Investigator <small>v1</small></p>
+    <nav aria-label="Page">
+      <a href="#workbench">Cases</a>
+      <a href="#benchmarks">Benchmarks</a>
+      <a href="#method">Method</a>
+      <a href="https://github.com/Trittton/ai-test-failure-investigator" rel="noopener noreferrer">Run it locally ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="headline">
+      <div>
+        <h1 id="headline"><span id="symptoms">Test failures</span><br><em id="root-count">What caused them?</em></h1>
+        <p class="lede">Compare how AI and rules group failed Playwright tests. Pick a failure to see the evidence, the diagnosis and what actually broke.</p>
+      </div>
+      <aside class="runcard" aria-label="About this run">
+        <p class="stamp">Recorded run</p>
+        <p class="runnote">Explore saved answers locally. No upload or API key needed.</p>
+        <fieldset class="seg">
+          <legend>Dataset</legend>
+          <button type="button" data-split="eval" aria-pressed="true">Evaluation</button>
+          <button type="button" data-split="dev" aria-pressed="false">Development</button>
+        </fieldset>
+        <dl id="facts" class="facts"></dl>
+      </aside>
+    </section>
+
+    <noscript><p class="notice">This demo needs JavaScript to replay the recorded results.</p></noscript>
+    <p id="notice" class="notice" role="alert" hidden></p>
+
+    <div id="app" hidden>
+      <section id="workbench" class="workbench" aria-labelledby="wb-title">
+        <div class="wb-head">
+          <h2 id="wb-title">Investigation bench</h2>
+          <fieldset class="seg">
+            <legend>Answers from</legend>
+            <span id="models"></span>
+          </fieldset>
+          <fieldset class="seg">
+            <legend>Arrange failures by</legend>
+            <button type="button" data-view="model" aria-pressed="true">Investigator’s groups</button>
+            <button type="button" data-view="truth" aria-pressed="false">Injected faults</button>
+          </fieldset>
+        </div>
+
+        <figure class="map">
+          <figcaption id="map-caption"></figcaption>
+          <div id="map" class="clusters"></div>
+          <ul class="legend" aria-label="Legend">
+            <li><b class="sw product">P</b>Product bug</li>
+            <li><b class="sw test">T</b>Test problem</li>
+            <li><b class="sw infrastructure">I</b>Infrastructure</li>
+            <li><b class="sw unknown">?</b>Not sure</li>
+          </ul>
+        </figure>
+
+        <div class="bench">
+          <div class="rail">
+            <label class="search">Search cases and evidence
+              <input id="search" type="search" placeholder="e.g. timeout, total, 503" autocomplete="off">
+            </label>
+            <div id="filters" class="filters" role="group" aria-label="Filter by cause"></div>
+            <label class="check"><input id="mismatch" type="checkbox"> Only where it differs from the answer key</label>
+            <p id="count" class="count" role="status"></p>
+            <ol id="list" class="cases"></ol>
+          </div>
+          <article id="detail" class="detail" aria-live="polite"></article>
+        </div>
+      </section>
+
+      <section id="benchmarks" class="benchmarks" aria-labelledby="bm-title">
+        <h2 id="bm-title">Rules against the model</h2>
+        <p class="sub">Both received exactly the same shuffled evidence. Neither saw the answer key.</p>
+        <div id="scorecards" class="scorecards"></div>
+        <div class="tablewrap" tabindex="0" role="region" aria-label="Benchmark table">
+          <table id="table"></table>
+        </div>
+        <dl class="defs">
+          <div><dt>Causes correct</dt><dd>Injected faults whose class (product, test, infrastructure) was identified, out of all injected faults, as counted by the project’s scorer.</dd></div>
+          <div><dt>Pairwise precision</dt><dd>Of all failure pairs placed in one group, the share that really came from the same fault. Low means unrelated failures were merged.</dd></div>
+          <div><dt>Pairwise recall</dt><dd>Of all failure pairs that really share a fault, the share placed together. Low means one problem was split up.</dd></div>
+          <div><dt>Pairwise F1</dt><dd>A single figure that balances precision and recall. 100% is a perfect grouping.</dd></div>
+          <div><dt>Time and cost</dt><dd>Elapsed time and cost cover a whole dataset, not one failure. “Subscription” means usage was not metered in dollars.</dd></div>
+        </dl>
+      </section>
+    </div>
+
+    <section id="method" class="method" aria-labelledby="m-title">
+      <h2 id="m-title">What this does and does not show</h2>
+      <ol>
+        <li><b>Faults are injected on purpose.</b> All data is local and synthetic, so the true cause of every failure is known.</li>
+        <li><b>One entry per affected test per fault.</b> Each was attempted three times. The pass/fail history is an observation, shown apart from the diagnosis.</li>
+        <li><b>The sample is small.</b> One recorded run over 7 development and 15 evaluation faults. A single case moves a score by several points, and the results say little about other codebases.</li>
+        <li><b>It only reads text.</b> No repairs, screenshots, traces or tools. Treat every hypothesis as a lead to verify.</li>
+      </ol>
+      <p><a href="https://github.com/Trittton/ai-test-failure-investigator" rel="noopener noreferrer">Source and instructions for a live run from the command line ↗</a></p>
+    </section>
+  </main>
+
+  <script src="results.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

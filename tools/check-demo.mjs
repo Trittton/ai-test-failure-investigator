@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+import { mkdirSync } from 'node:fs';
+
+const browser = await chromium.launch();
+const url = process.argv[2] || new URL('../docs/index.html', import.meta.url).href;
+const offline = url.startsWith('file:');
+const failures = [];
+try {
+  for (const width of [1440,390]) {
+    const page = await browser.newPage({ viewport: { width, height: 980 } });
+    page.setDefaultTimeout(6000);
+    page.on('pageerror', e => failures.push(e.name));
+    page.on('console', msg => { if (msg.type() === 'error') failures.push(msg.text().slice(0,100)); });
+    if (offline) await page.route(/^https?:/, route => { failures.push('External request'); return route.abort(); });
+    await page.goto(url);
+    const count = selector => page.locator(selector).count();
+    const click = selector => page.locator(selector).first().click();
+    assert(await page.locator('#app').isVisible(), failures.join(', '));
+    if(process.env.CAPTURE_DEMO){
+      mkdirSync('work', {recursive:true});
+      await page.screenshot({path:'work/demo-'+width+'.png',fullPage:true});
+    }
+    for(const split of ['eval','dev']) {
+      await click('[data-split='+split+']');
+      const [items,groups,faults] = await page.evaluate(s => {
+        const d = window.REPLAY[s];return [d.bundle.items.length,d.models.map(m=>m.response.groups.length),d.key.cases.length];
+      },split);
+      assert.equal(await count('#map .tile'),items);
+      assert.equal(faults,split==='dev'?7:15);
+      for (const model of [0,1]) {
+        await click('[data-key=model'+model+']');
+        await click('[data-view=model]');
+        assert.equal(await count('#map .cluster'),groups[model]);
+        await click('#map .tile');
+        assert(await page.locator('#detail').isVisible());
+        await click('[data-view=truth]');
+        assert.equal(await count('#map .cluster'),faults);
+        await click('[data-key=cause-product]');
+        assert.equal(await count('#list li'),5);
+        await click('[data-key=cause-all]');
+        await page.fill('#search','no-case-shall-match-007');
+        assert.equal(await count('#list li'),0);
+        await page.fill('#search','');
+        await click('#mismatch');
+        await click('#mismatch');
+        assert.equal(await count('#list li'),faults);
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth <= window.innerWidth),'Page exceeds viewport');
+      }
+    }
+    console.log('Replay controls OK at',width);
+    await page.close();
+  }
+  assert.deepEqual(failures,[]);
+} finally { await browser.close(); }

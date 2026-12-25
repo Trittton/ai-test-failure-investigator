@@ -1,0 +1,71 @@
+# AI Test Failure Investigator
+
+Seven Playwright checks failed when the browser lost the connection while loading one cart script. A quantity field, a coupon form and several totals all disappeared. Which failures belong together, and where should an engineer look first?
+
+**[Explore the recorded investigation](https://trittton.github.io/ai-test-failure-investigator/)** · [Inspect the evaluation inputs](records/eval/evidence.json) · [See the scoring rules](core/README.md)
+
+The demo opens on this incident. Pick a square to see one failing test, its last actions, network activity and three attempts. Switch between the model and the rule set to see how each grouped the failures. Select **Injected faults** to compare with the answer key.
+
+## What happened in the experiment
+
+A local shop ran 19 Chromium checks against each of 22 deliberately introduced defects. Each check ran three times in a fresh context. Some defects break several tests. A flaky result can have any cause, so the interface shows the observed pass/fail history separately.
+
+| Dataset | Investigator | Faults classified correctly | Grouping F1 | Time for the batch |
+| --- | --- | ---: | ---: | ---: |
+| Evaluation | Rules | 9/15 | 80% | 4.42 ms |
+| Evaluation | Claude Sonnet | 15/15 | 100% | 27.7 s |
+| Development | Rules | 7/7 | 55% | 5.73 ms |
+| Development | Claude Sonnet | 5/7 | 100% | 20.8 s |
+
+The evaluation covers five product defects, five faulty tests and five environment failures. The model grouped all 29 failing test histories correctly in this run. On development data, it grouped the symptoms correctly but returned **unknown** for two causes. For instance, a successful login followed by a missing element could indicate an outdated selector or a rendering bug.
+
+**Scope of the result.** This is one recorded run on a small synthetic shop. One evaluation defect moves classification accuracy by 6.7 percentage points. The score checks the cause category and group membership. It does not grade the wording of a hypothesis, the correctness of a suggested next check, or generalization to real CI incidents.
+
+## Replay offline
+
+Open [docs/index.html](docs/index.html) from a local checkout, or use the hosted demo. The page reads saved responses. It makes no inference requests and needs no credentials.
+
+With Node.js 22+:
+
+```sh
+npm ci
+npm test
+npm run verify
+npm run replay
+```
+
+The verifier independently counts correctly classified defects and test pairs, checks control runs and checks the published report against the saved data. Replay rebuilds [results.js](docs/results.js) without contacting a model.
+
+## Reproduce the browser failures
+
+```sh
+npx playwright install chromium
+npm run collect -- dev work/dev
+npm run collect -- eval work/eval
+node tools/diagnose.mjs work/eval/evidence.json rules > work/rules.json
+node tools/score-run.mjs work/eval/evidence.json work/eval/key.json work/rules.json
+node tools/check-demo.mjs
+```
+
+The [lab](lab/README.md) serves an in-memory shop through Playwright routing. The first five development cases recreate fault patterns from [my shop automation suite](https://github.com/Trittton/web-e2e-playwright-ts). This smaller shop adds test-code and infrastructure faults without requiring Docker. All identities and form values are synthetic. New captures can vary in timing, request order and browser messages. Use fresh output directories.
+
+## Run a model yourself
+
+The live adapter accepts an OpenAI-compatible chat completions endpoint. Set **INVESTIGATOR_MODEL** to a model available on your machine. The default endpoint is `http://127.0.0.1:11434/v1`. For another provider, set **INVESTIGATOR_BASE_URL** to its API base, including the version prefix, and **INVESTIGATOR_API_KEY** in your environment if required. Send only data you are willing to share with that provider. A hosted model may charge for usage.
+
+```sh
+node tools/diagnose.mjs records/eval/evidence.json prompt
+node tools/diagnose.mjs records/eval/evidence.json live > work/answer.json
+node tools/score-run.mjs records/eval/evidence.json records/eval/key.json work/answer.json
+```
+
+Create the `work` directory first if you skipped collection. The model must return strict JSON covering every item once. The validator rejects missing, duplicated or invented IDs. A different model can produce a different result.
+
+## How to audit the comparison
+
+1. **Capture.** Clean controls passed in both splits. The two collections ran 114 control attempts and 1,254 attempts with a fault enabled. [Development checks](records/dev/checks.json) and [evaluation checks](records/eval/checks.json) record the outcomes.
+2. **Separate.** Keep all symptoms of each defect together. The investigator sees opaque IDs and the same shuffled evidence as the rules. Only the scorer and the replay interface read the key. Test names, browser observations and recorded calls are visible. Fault switches and run-directory names are excluded.
+3. **Record.** Freeze the prompt, rules and scorer. Run one fresh Claude Code session per split, with tools disabled and only the evidence prompt in the user message. The [development](records/dev/run.json) and [evaluation](records/eval/run.json) records include the reported model ID, system instruction, exact parsed responses and hashes. The recorded model used a subscription. No per-request dollar cost was measured. Rules ran locally. Timing includes CLI startup and inference for the model, and just local computation for the rules. It excludes browser collection.
+4. **Score.** A defect counts as correctly classified only when all its symptoms receive the right cause. Pairwise F1 measures whether pairs of tests that share a fault were grouped together. See [the definitions](core/README.md). These cases are now public. Future comparisons on them should be reported separately from fresh unseen examples.
+
+Version 1 uses text evidence. Screenshot analysis and trace inspection are planned for later releases.

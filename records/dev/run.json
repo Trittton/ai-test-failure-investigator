@@ -1,0 +1,271 @@
+{
+  "date": "2026-12-25",
+  "frozen": {
+    "core/investigate.mjs": "df97d1fda89bc4fed1f840e071c8c7fd0c7ec6fa1fa026b61a294097ce30d9ae",
+    "core/score.mjs": "c5f7b50b5cf003e6877c029bb716326daaea8902375f6f12ce6abab69951ea61"
+  },
+  "promptHash": "bfb4dbc214ec19a7fae525f58e9b003767b0ce75de730f1e812c93c97cd25a72",
+  "keyHash": "f2b4346263640044135b36bbded62baefff2c6ad4cc33602189946c92cbbfa09",
+  "rules": {
+    "name": "Rules",
+    "kind": "rules",
+    "response": {
+      "groups": [
+        {
+          "ids": [
+            "0cf339516b"
+          ],
+          "cause": "product",
+          "hypothesis": "The observed value differs from the expected one, which may be an application defect. A wrong expectation is also possible.",
+          "evidence": [
+            "error: .order: expected 1, received 0 after 1500ms"
+          ],
+          "nextCheck": "Verify the expected value against the requirement, then reproduce the steps manually."
+        },
+        {
+          "ids": [
+            "1496d40528"
+          ],
+          "cause": "product",
+          "hypothesis": "The observed value differs from the expected one, which may be an application defect. A wrong expectation is also possible.",
+          "evidence": [
+            "error: #qty-p1: expected '3', received '1' after 1500ms"
+          ],
+          "nextCheck": "Verify the expected value against the requirement, then reproduce the steps manually."
+        },
+        {
+          "ids": [
+            "1ae11f2d05",
+            "68b61db0c7",
+            "ec4505fdf8",
+            "fb62146fd6"
+          ],
+          "cause": "infrastructure",
+          "hypothesis": "A gateway or availability error (502) suggests an unreachable or overloaded service.",
+          "evidence": [
+            "network: POST /api/orders -> 502 Bad Gateway",
+            "error: #confirm: expected /^Order A-\\d+ confirmed$/, received '' after 1500ms",
+            "error: #checkout-error: expected 'Address is required', received 'Request failed (502)' after 1500ms"
+          ],
+          "nextCheck": "Check upstream service health and proxy logs for this request."
+        },
+        {
+          "ids": [
+            "4184725ff7"
+          ],
+          "cause": "product",
+          "hypothesis": "The observed value differs from the expected one, which may be an application defect. A wrong expectation is also possible.",
+          "evidence": [
+            "error: #price: expected '€24.50', received '€26.50' after 1500ms"
+          ],
+          "nextCheck": "Verify the expected value against the requirement, then reproduce the steps manually."
+        },
+        {
+          "ids": [
+            "5507d8a111",
+            "cd777c798a"
+          ],
+          "cause": "product",
+          "hypothesis": "The observed value differs from the expected one, which may be an application defect. A wrong expectation is also possible.",
+          "evidence": [
+            "error: .order-total: expected '€29.49', received '€31.49' after 1500ms",
+            "error: .order-total: expected '€29.49', received '€24.50' after 1500ms"
+          ],
+          "nextCheck": "Verify the expected value against the requirement, then reproduce the steps manually."
+        },
+        {
+          "ids": [
+            "955cca84f6"
+          ],
+          "cause": "test",
+          "hypothesis": "The expected element was not found and no failed request or script error was recorded; the locator may be outdated. A missing product element is also possible.",
+          "evidence": [
+            "locator: locator('#welcome')",
+            "error: #welcome: expected 'Hello, Dana', received '<element not found>' after 1500ms"
+          ],
+          "nextCheck": "Compare the locator with the rendered page and confirm whether the element should exist."
+        },
+        {
+          "ids": [
+            "a2a9b1a085"
+          ],
+          "cause": "product",
+          "hypothesis": "The observed value differs from the expected one, which may be an application defect. A wrong expectation is also possible.",
+          "evidence": [
+            "error: #total: expected '€40.09', received '€35.10' after 1500ms"
+          ],
+          "nextCheck": "Verify the expected value against the requirement, then reproduce the steps manually."
+        },
+        {
+          "ids": [
+            "a67e3bb7dc"
+          ],
+          "cause": "product",
+          "hypothesis": "The observed value differs from the expected one, which may be an application defect. A wrong expectation is also possible.",
+          "evidence": [
+            "error: #login-error: expected 'Email or password is incorrect', received '' after 1500ms"
+          ],
+          "nextCheck": "Verify the expected value against the requirement, then reproduce the steps manually."
+        },
+        {
+          "ids": [
+            "ab4ef83776"
+          ],
+          "cause": "product",
+          "hypothesis": "The observed value differs from the expected one, which may be an application defect. A wrong expectation is also possible.",
+          "evidence": [
+            "error: #total: expected '€29.49', received '€24.50' after 1500ms"
+          ],
+          "nextCheck": "Verify the expected value against the requirement, then reproduce the steps manually."
+        },
+        {
+          "ids": [
+            "d3311cdecc"
+          ],
+          "cause": "product",
+          "hypothesis": "The observed value differs from the expected one, which may be an application defect. A wrong expectation is also possible.",
+          "evidence": [
+            "error: #price-p2: expected '€24.50', received '€26.50' after 1500ms"
+          ],
+          "nextCheck": "Verify the expected value against the requirement, then reproduce the steps manually."
+        },
+        {
+          "ids": [
+            "ef38d45b59"
+          ],
+          "cause": "product",
+          "hypothesis": "The observed value differs from the expected one, which may be an application defect. A wrong expectation is also possible.",
+          "evidence": [
+            "error: #subtotal: expected '€24.50', received '€26.50' after 1500ms"
+          ],
+          "nextCheck": "Verify the expected value against the requirement, then reproduce the steps manually."
+        }
+      ]
+    },
+    "ms": 5.7279,
+    "costUsd": 0
+  },
+  "llm": {
+    "name": "claude-sonnet-5-6",
+    "kind": "llm",
+    "response": {
+      "groups": [
+        {
+          "ids": [
+            "1ae11f2d05",
+            "68b61db0c7",
+            "ec4505fdf8",
+            "fb62146fd6"
+          ],
+          "cause": "infrastructure",
+          "hypothesis": "POST /api/orders intermittently returns 502 Bad Gateway, probably because the order service or the gateway in front of it was unavailable. This blocks both order confirmation and the address validation message. A crash in the application's order handler behind the gateway cannot be ruled out.",
+          "evidence": [
+            "POST /api/orders -> 502 Bad Gateway",
+            "POST /api/orders returned 502",
+            "received 'Request failed (502)'",
+            "#confirm: expected /^Order A-\\d+ confirmed$/, received ''",
+            "\"attempts\":[\"fail\",\"pass\",\"fail\"]"
+          ],
+          "nextCheck": "Match the failed POST /api/orders requests against gateway and order service logs to see whether the upstream was unreachable or restarting, or whether it threw an application error."
+        },
+        {
+          "ids": [
+            "4184725ff7",
+            "d3311cdecc",
+            "ef38d45b59",
+            "5507d8a111"
+          ],
+          "cause": "unknown",
+          "hypothesis": "Product p2 is priced at 2650 where the tests expect 2450, and this carries through to the catalog, product page, cart and order total. The evidence cannot show whether the application's price data is wrong or the test expectation is outdated. Other items show a p2 subtotal of 2450, so the data may differ between runs or environments.",
+          "evidence": [
+            "#price: expected '€24.50', received '€26.50'",
+            "GET /api/products/p2 -> 200 {\"id\":\"p2\",\"price\":2650}",
+            "#price-p2: expected '€24.50', received '€26.50'",
+            "\"subtotal\":2650",
+            "GET /api/orders -> 200 {\"orders\":[{\"id\":\"A-1001\",\"total\":3149}]}"
+          ],
+          "nextCheck": "Compare the intended price of p2 in the authoritative price list with the seed or database value used by the environment where these tests ran."
+        },
+        {
+          "ids": [
+            "ab4ef83776",
+            "cd777c798a",
+            "a2a9b1a085"
+          ],
+          "cause": "product",
+          "hypothesis": "The application leaves the delivery fee out of totals: the displayed cart total, the total after a coupon and the stored order total. For the coupon case this is inferred from the arithmetic, since 35.10 is 39.00 minus 3.90 and the expected 40.09 adds 4.99.",
+          "evidence": [
+            "#total: expected '€29.49', received '€24.50'",
+            "await expect(page.locator('#delivery')).toHaveText('€4.99')",
+            "GET /api/orders -> 200 {\"orders\":[{\"id\":\"A-1001\",\"total\":2450}]}",
+            "#total: expected '€40.09', received '€35.10'",
+            "\"subtotal\":3900,\"discount\":390"
+          ],
+          "nextCheck": "Capture the full GET /api/cart and POST /api/coupon response bodies and check whether the delivery and total fields satisfy total = subtotal - discount + delivery."
+        },
+        {
+          "ids": [
+            "0cf339516b"
+          ],
+          "cause": "product",
+          "hypothesis": "An order that appeared to be confirmed is missing from the order history, possibly because it was not saved or not linked to the signed-in user. A reset of test data between placement and lookup is also possible.",
+          "evidence": [
+            ".order: expected 1, received 0",
+            "check text of #confirm",
+            "GET /api/orders -> 200 {\"orders\":[]}",
+            "GET /api/me -> 200 {\"name\":\"Dana\"}"
+          ],
+          "nextCheck": "Take the order id from the confirmation and look it up in the order store, checking which user it belongs to and whether any data reset happened before GET /api/orders."
+        },
+        {
+          "ids": [
+            "1496d40528"
+          ],
+          "cause": "product",
+          "hypothesis": "The cart reports a successful quantity update, but the new quantity is not persisted, so the reload shows the old value.",
+          "evidence": [
+            "await expect(page.locator('#status')).toHaveText('Cart updated')",
+            "#qty-p1: expected '3', received '1'",
+            "\"name\":\"Canvas Tote\",\"qty\":1"
+          ],
+          "nextCheck": "Record the cart update request and its response after clicking #update-p1, then read GET /api/cart in the same session before reloading."
+        },
+        {
+          "ids": [
+            "955cca84f6"
+          ],
+          "cause": "unknown",
+          "hypothesis": "Login succeeds at the API, but the #welcome element is not found. Either the page fails to render the greeting or the test's selector or expected navigation is outdated.",
+          "evidence": [
+            "POST /api/login -> 200 {\"name\":\"Dana\"}",
+            "GET /api/me -> 200 {\"name\":\"Dana\"}",
+            "#welcome: expected 'Hello, Dana', received '<element not found>'"
+          ],
+          "nextCheck": "Inspect the DOM snapshot or screenshot after submit to see whether a greeting is rendered under a different element or not at all."
+        },
+        {
+          "ids": [
+            "a67e3bb7dc"
+          ],
+          "cause": "product",
+          "hypothesis": "The login API rejects the credentials with 401 as the test intends, but the page does not show an explanatory message.",
+          "evidence": [
+            "POST /api/login -> 401 {\"error\":\"unauthorized\"}",
+            "#login-error: expected 'Email or password is incorrect', received ''"
+          ],
+          "nextCheck": "Repeat a rejected login manually and watch whether #login-error is ever filled after the 401 response, including after more than 1500ms."
+        }
+      ]
+    },
+    "ms": 20760,
+    "costUsd": null
+  },
+  "invocation": {
+    "client": "Claude Code",
+    "tools": false,
+    "turns": 1,
+    "system": "You are a QA investigator. Use only the evidence provided. No tools. Return a single valid JSON object without Markdown or commentary.",
+    "effort": "medium",
+    "metering": "Subscription. No per-request dollar cost measured."
+  }
+}

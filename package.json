@@ -1,0 +1,21 @@
+{
+  "name": "ai-test-failure-investigator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reproduce browser test failures, compare rules and model diagnoses, and inspect the evidence.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "collect": "node lab/collect.mjs",
+    "verify": "node tools/verify.mjs",
+    "replay": "node tools/replay.mjs",
+    "diagnose": "node tools/diagnose.mjs",
+    "score": "node tools/score-run.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.57.0"
+  }
+}

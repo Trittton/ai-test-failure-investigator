@@ -1,0 +1,390 @@
+{
+ "schema": 1,
+ "items": [
+  {
+   "id": "0cf339516b",
+   "title": "paid order appears in history",
+   "error": ".order: expected 1, received 0 after 1500ms",
+   "stack": "at run (tests.mjs:186:15)",
+   "code": "await page.goto('/orders')\nawait expect(page.locator('#orders-state')).toHaveText('Loaded')\nawait expect(page.locator('.order')).toHaveCount(1)",
+   "steps": [
+    "click #place",
+    "check text of #confirm",
+    "open /orders",
+    "check text of #orders-state",
+    "count .order"
+   ],
+   "network": [
+    "GET /api/me -> 200 {\"name\":\"Dana\"}",
+    "GET /api/cart -> 200 {\"lines\":[],\"subtotal\":0,\"discount\":0,\"delivery\":0,\"total\":0}",
+    "GET /api/orders -> 200 {\"orders\":[]}"
+   ],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "1496d40528",
+   "title": "changed quantity survives reload",
+   "error": "#qty-p1: expected '3', received '1' after 1500ms",
+   "stack": "at run (tests.mjs:107:15)",
+   "code": "await expect(page.locator('#status')).toHaveText('Cart updated')\nawait page.reload()\nawait expect(page.locator('#qty-p1')).toHaveValue('3')",
+   "steps": [
+    "fill #qty-p1",
+    "click #update-p1",
+    "check text of #status",
+    "reload",
+    "check value of #qty-p1"
+   ],
+   "network": [
+    "GET /api/me -> 200 {\"name\":null}",
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p1\",\"name\":\"Canvas Tote\",\"qty\":1}],\"subtotal\":1800,\"discount\":0,\"deliver…",
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p1\",\"name\":\"Canvas Tote\",\"qty\":1}],\"subtotal\":1800,\"discount\":0,\"deliver…"
+   ],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "1ae11f2d05",
+   "title": "cart is emptied after payment",
+   "error": "#confirm: expected /^Order A-\\d+ confirmed$/, received '' after 1500ms",
+   "stack": "at placeOrder (tests.mjs:29:11)\nat run (tests.mjs:193:7)",
+   "code": "await page.fill('#address', '12 Harbour Street, Copenhagen')\nawait page.click('#place')\nawait expect(page.locator('#confirm')).toHaveText(/^Order A-\\d+ confirmed$/)",
+   "steps": [
+    "check text of #badge",
+    "open /checkout",
+    "fill #address",
+    "click #place",
+    "check text of #confirm"
+   ],
+   "network": [
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p1\",\"name\":\"Canvas Tote\",\"qty\":1}],\"subtotal\":1800,\"discount\":0,\"deliver…",
+    "GET /api/profile -> 200 {\"address\":\"\"}",
+    "POST /api/orders -> 502 Bad Gateway"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+    "POST /api/orders returned 502"
+   ],
+   "attempts": [
+    "fail",
+    "pass",
+    "fail"
+   ]
+  },
+  {
+   "id": "4184725ff7",
+   "title": "product page shows price and stock",
+   "error": "#price: expected '€24.50', received '€26.50' after 1500ms",
+   "stack": "at run (tests.mjs:45:15)",
+   "code": "await page.goto('/product?id=p2')\nawait expect(page.locator('#price')).toHaveText('€24.50')",
+   "steps": [
+    "open /product?id=p2",
+    "check text of #price"
+   ],
+   "network": [
+    "GET /api/cart -> 200 {\"lines\":[],\"subtotal\":0,\"discount\":0,\"delivery\":0,\"total\":0}",
+    "GET inventory.shop.test/stock/p2 -> 200 {\"count\":8}",
+    "GET /api/products/p2 -> 200 {\"id\":\"p2\",\"price\":2650}"
+   ],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "5507d8a111",
+   "title": "paid order appears in history",
+   "error": ".order-total: expected '€29.49', received '€31.49' after 1500ms",
+   "stack": "at run (tests.mjs:187:15)",
+   "code": "await expect(page.locator('#orders-state')).toHaveText('Loaded')\nawait expect(page.locator('.order')).toHaveCount(1)\nawait expect(page.locator('.order-total')).toHaveText('€29.49')",
+   "steps": [
+    "check text of #confirm",
+    "open /orders",
+    "check text of #orders-state",
+    "count .order",
+    "check text of .order-total"
+   ],
+   "network": [
+    "GET /api/me -> 200 {\"name\":\"Dana\"}",
+    "GET /api/cart -> 200 {\"lines\":[],\"subtotal\":0,\"discount\":0,\"delivery\":0,\"total\":0}",
+    "GET /api/orders -> 200 {\"orders\":[{\"id\":\"A-1001\",\"total\":3149}]}"
+   ],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "68b61db0c7",
+   "title": "checkout requires an address",
+   "error": "#checkout-error: expected 'Address is required', received 'Request failed (502)' after 1500ms",
+   "stack": "at run (tests.mjs:177:15)",
+   "code": "await page.goto('/checkout')\nawait page.click('#place')\nawait expect(page.locator('#checkout-error')).toHaveText('Address is required')",
+   "steps": [
+    "click #add-p1",
+    "check text of #badge",
+    "open /checkout",
+    "click #place",
+    "check text of #checkout-error"
+   ],
+   "network": [
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p1\",\"name\":\"Canvas Tote\",\"qty\":1}],\"subtotal\":1800,\"discount\":0,\"deliver…",
+    "GET /api/profile -> 200 {\"address\":\"\"}",
+    "POST /api/orders -> 502 Bad Gateway"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+    "POST /api/orders returned 502"
+   ],
+   "attempts": [
+    "fail",
+    "pass",
+    "fail"
+   ]
+  },
+  {
+   "id": "955cca84f6",
+   "title": "valid login greets the customer",
+   "error": "#welcome: expected 'Hello, Dana', received '<element not found>' after 1500ms",
+   "stack": "at run (tests.mjs:77:15)",
+   "code": "await page.fill('#password', '[redacted]')\nawait page.click('#submit')\nawait expect(page.locator('#welcome')).toHaveText('Hello, Dana')",
+   "steps": [
+    "open /login",
+    "fill #email",
+    "fill #password",
+    "click #submit",
+    "check text of #welcome"
+   ],
+   "network": [
+    "GET /api/cart -> 200 {\"lines\":[],\"subtotal\":0,\"discount\":0,\"delivery\":0,\"total\":0}",
+    "POST /api/login -> 200 {\"name\":\"Dana\"}",
+    "GET /api/me -> 200 {\"name\":\"Dana\"}"
+   ],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "a2a9b1a085",
+   "title": "coupon reduces the total",
+   "error": "#total: expected '€40.09', received '€35.10' after 1500ms",
+   "stack": "at run (tests.mjs:151:15)",
+   "code": "await expect(page.locator('#status')).toHaveText('Coupon applied')\nawait expect(page.locator('#discount')).toHaveText('-€3.90')\nawait expect(page.locator('#total')).toHaveText('€40.09')",
+   "steps": [
+    "fill #coupon",
+    "click #apply",
+    "check text of #status",
+    "check text of #discount",
+    "check text of #total"
+   ],
+   "network": [
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p3\",\"name\":\"Desk Lamp\",\"qty\":1}],\"subtotal\":3900,\"discount\":0,\"delivery\"…",
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p3\",\"name\":\"Desk Lamp\",\"qty\":1}],\"subtotal\":3900,\"discount\":0,\"delivery\"…",
+    "POST /api/coupon -> 200 {\"lines\":[{\"id\":\"p3\",\"name\":\"Desk Lamp\",\"qty\":1}],\"subtotal\":3900,\"discount\":390,\"deliver…"
+   ],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "a67e3bb7dc",
+   "title": "rejected login explains why",
+   "error": "#login-error: expected 'Email or password is incorrect', received '' after 1500ms",
+   "stack": "at run (tests.mjs:87:15)",
+   "code": "await page.fill('#password', '[redacted]')\nawait page.click('#submit')\nawait expect(page.locator('#login-error')).toHaveText('Email or password is incorrect')",
+   "steps": [
+    "open /login",
+    "fill #email",
+    "fill #password",
+    "click #submit",
+    "check text of #login-error"
+   ],
+   "network": [
+    "GET /api/me -> 200 {\"name\":null}",
+    "GET /api/cart -> 200 {\"lines\":[],\"subtotal\":0,\"discount\":0,\"delivery\":0,\"total\":0}",
+    "POST /api/login -> 401 {\"error\":\"unauthorized\"}"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "POST /api/login returned 401"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "ab4ef83776",
+   "title": "cart total includes delivery fee",
+   "error": "#total: expected '€29.49', received '€24.50' after 1500ms",
+   "stack": "at run (tests.mjs:129:15)",
+   "code": "await expect(page.locator('#subtotal')).toHaveText('€24.50')\nawait expect(page.locator('#delivery')).toHaveText('€4.99')\nawait expect(page.locator('#total')).toHaveText('€29.49')",
+   "steps": [
+    "check text of #badge",
+    "open /cart",
+    "check text of #subtotal",
+    "check text of #delivery",
+    "check text of #total"
+   ],
+   "network": [
+    "GET /api/me -> 200 {\"name\":null}",
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p2\",\"name\":\"Steel Bottle\",\"qty\":1}],\"subtotal\":2450,\"discount\":0,\"delive…",
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p2\",\"name\":\"Steel Bottle\",\"qty\":1}],\"subtotal\":2450,\"discount\":0,\"delive…"
+   ],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "cd777c798a",
+   "title": "paid order appears in history",
+   "error": ".order-total: expected '€29.49', received '€24.50' after 1500ms",
+   "stack": "at run (tests.mjs:187:15)",
+   "code": "await expect(page.locator('#orders-state')).toHaveText('Loaded')\nawait expect(page.locator('.order')).toHaveCount(1)\nawait expect(page.locator('.order-total')).toHaveText('€29.49')",
+   "steps": [
+    "check text of #confirm",
+    "open /orders",
+    "check text of #orders-state",
+    "count .order",
+    "check text of .order-total"
+   ],
+   "network": [
+    "GET /api/me -> 200 {\"name\":\"Dana\"}",
+    "GET /api/cart -> 200 {\"lines\":[],\"subtotal\":0,\"discount\":0,\"delivery\":0,\"total\":0}",
+    "GET /api/orders -> 200 {\"orders\":[{\"id\":\"A-1001\",\"total\":2450}]}"
+   ],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "d3311cdecc",
+   "title": "catalog lists current prices",
+   "error": "#price-p2: expected '€24.50', received '€26.50' after 1500ms",
+   "stack": "at run (tests.mjs:38:15)",
+   "code": "await page.goto('/')\nawait expect(page.locator('#price-p1')).toHaveText('€18.00')\nawait expect(page.locator('#price-p2')).toHaveText('€24.50')",
+   "steps": [
+    "open /",
+    "check text of #price-p1",
+    "check text of #price-p2"
+   ],
+   "network": [
+    "GET /api/me -> 200 {\"name\":null}",
+    "GET /api/cart -> 200 {\"lines\":[],\"subtotal\":0,\"discount\":0,\"delivery\":0,\"total\":0}",
+    "GET /api/products -> 200 {\"items\":[{\"id\":\"p1\",\"name\":\"Canvas Tote\",\"price\":1800},{\"id\":\"p2\",\"name\":\"Steel Bottle\",…"
+   ],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "ec4505fdf8",
+   "title": "paid order appears in history",
+   "error": "#confirm: expected /^Order A-\\d+ confirmed$/, received '' after 1500ms",
+   "stack": "at placeOrder (tests.mjs:29:11)\nat run (tests.mjs:183:7)",
+   "code": "await page.fill('#address', '12 Harbour Street, Copenhagen')\nawait page.click('#place')\nawait expect(page.locator('#confirm')).toHaveText(/^Order A-\\d+ confirmed$/)",
+   "steps": [
+    "check text of #badge",
+    "open /checkout",
+    "fill #address",
+    "click #place",
+    "check text of #confirm"
+   ],
+   "network": [
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p2\",\"name\":\"Steel Bottle\",\"qty\":1}],\"subtotal\":2450,\"discount\":0,\"delive…",
+    "GET /api/profile -> 200 {\"address\":\"\"}",
+    "POST /api/orders -> 502 Bad Gateway"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+    "POST /api/orders returned 502"
+   ],
+   "attempts": [
+    "fail",
+    "pass",
+    "fail"
+   ]
+  },
+  {
+   "id": "ef38d45b59",
+   "title": "cart total includes delivery fee",
+   "error": "#subtotal: expected '€24.50', received '€26.50' after 1500ms",
+   "stack": "at run (tests.mjs:127:15)",
+   "code": "await expect(page.locator('#badge')).toHaveText('1')\nawait page.goto('/cart')\nawait expect(page.locator('#subtotal')).toHaveText('€24.50')",
+   "steps": [
+    "open /",
+    "click #add-p2",
+    "check text of #badge",
+    "open /cart",
+    "check text of #subtotal"
+   ],
+   "network": [
+    "GET /api/me -> 200 {\"name\":null}",
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p2\",\"name\":\"Steel Bottle\",\"qty\":1}],\"subtotal\":2650,\"discount\":0,\"delive…",
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p2\",\"name\":\"Steel Bottle\",\"qty\":1}],\"subtotal\":2650,\"discount\":0,\"delive…"
+   ],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "fb62146fd6",
+   "title": "checkout confirms the order",
+   "error": "#confirm: expected /^Order A-\\d+ confirmed$/, received '' after 1500ms",
+   "stack": "at run (tests.mjs:167:15)",
+   "code": "await page.fill('#address', '12 Harbour Street, Copenhagen')\nawait page.click('#place')\nawait expect(page.locator('#confirm')).toHaveText(/^Order A-\\d+ confirmed$/)",
+   "steps": [
+    "check text of #badge",
+    "open /checkout",
+    "fill #address",
+    "click #place",
+    "check text of #confirm"
+   ],
+   "network": [
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p1\",\"name\":\"Canvas Tote\",\"qty\":1}],\"subtotal\":1800,\"discount\":0,\"deliver…",
+    "GET /api/profile -> 200 {\"address\":\"\"}",
+    "POST /api/orders -> 502 Bad Gateway"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+    "POST /api/orders returned 502"
+   ],
+   "attempts": [
+    "fail",
+    "pass",
+    "fail"
+   ]
+  }
+ ]
+}

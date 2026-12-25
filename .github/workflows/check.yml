@@ -1,0 +1,24 @@
+name: Check recorded benchmark
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit
+      - run: npm test
+      - run: npm run verify
+      - run: npx playwright install --with-deps chromium
+      - run: node tools/check-demo.mjs
+      - name: Replay controlled browser failures without calling a model
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          npm run collect -- dev work/dev
+          npm run collect -- eval work/eval
