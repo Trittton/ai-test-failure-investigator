@@ -1,0 +1,248 @@
+{
+ "cases": [
+  {
+   "id": "12182eb9",
+   "ids": [
+    "faa34ce45c35"
+   ],
+   "cause": "test",
+   "summary": "The test types an e-mail address without an @ sign."
+  },
+  {
+   "id": "1465a859",
+   "ids": [
+    "5d7737191e55"
+   ],
+   "cause": "unknown",
+   "summary": "Activity is intermittently late: slow service, slow application or too short a wait."
+  },
+  {
+   "id": "18f6ad8e",
+   "ids": [
+    "475c9d673645",
+    "8e94f21543c9"
+   ],
+   "cause": "infrastructure",
+   "summary": "A gateway intermittently fails the statistics request."
+  },
+  {
+   "id": "25c6d70b",
+   "ids": [
+    "32cbabe1e8a2",
+    "8c69e62c3712",
+    "a2728e72de2b"
+   ],
+   "cause": "infrastructure",
+   "summary": "The team service times out at the gateway."
+  },
+  {
+   "id": "417658ed",
+   "ids": [
+    "7a180c27d544",
+    "f457418ccfc4"
+   ],
+   "cause": "test",
+   "summary": "The shared member-row selector matches nothing."
+  },
+  {
+   "id": "45387e80",
+   "ids": [
+    "56fbf29db13c",
+    "65a98b33e257"
+   ],
+   "cause": "test",
+   "summary": "The dashboard tests open a misspelled path."
+  },
+  {
+   "id": "480f5ad6",
+   "ids": [
+    "2bd928ae2b54"
+   ],
+   "cause": "unknown",
+   "summary": "The export control is not found: renamed by the product or a stale selector."
+  },
+  {
+   "id": "481688d0",
+   "ids": [
+    "1da870ec607d"
+   ],
+   "cause": "product",
+   "summary": "A promotion is answered as successful but the role is not changed."
+  },
+  {
+   "id": "4c368a81",
+   "ids": [
+    "344b136878a7"
+   ],
+   "cause": "infrastructure",
+   "summary": "The profile service refuses connections for writes."
+  },
+  {
+   "id": "513d9d1c",
+   "ids": [
+    "dcf8cf1c548f"
+   ],
+   "cause": "infrastructure",
+   "summary": "The file service host name does not resolve."
+  },
+  {
+   "id": "5d426eaa",
+   "ids": [
+    "95527ba63ba0"
+   ],
+   "cause": "test",
+   "summary": "The test clicks the small filter while checking large rooms."
+  },
+  {
+   "id": "697ade27",
+   "ids": [
+    "05d1fdb166e0",
+    "0ab100fc2b26",
+    "f95be12df80f"
+   ],
+   "cause": "infrastructure",
+   "summary": "The billing database is unavailable."
+  },
+  {
+   "id": "6dda0639",
+   "ids": [
+    "2e3a5f6b9abd"
+   ],
+   "cause": "unknown",
+   "summary": "The slot is reported as taken: colliding test data or a wrong conflict check."
+  },
+  {
+   "id": "721434e4",
+   "ids": [
+    "ef821ac72b62"
+   ],
+   "cause": "product",
+   "summary": "The weekend surcharge is 20% instead of 25%."
+  },
+  {
+   "id": "96a4e853",
+   "ids": [
+    "caedd1bec3ef"
+   ],
+   "cause": "test",
+   "summary": "The theme selector matches both theme buttons."
+  },
+  {
+   "id": "96da7751",
+   "ids": [
+    "de785637a551",
+    "fece3b1d0ddb"
+   ],
+   "cause": "test",
+   "summary": "The shared booking helper never accepts the terms."
+  },
+  {
+   "id": "9afd2403",
+   "ids": [
+    "31700cf95859",
+    "5e386eb35125",
+    "7d9e40ac7403"
+   ],
+   "cause": "infrastructure",
+   "summary": "The connection closes while loading the settings script."
+  },
+  {
+   "id": "a2ae7755",
+   "ids": [
+    "0d7281ab8751"
+   ],
+   "cause": "test",
+   "summary": "The test expects four invoices although three are open."
+  },
+  {
+   "id": "a6979fb1",
+   "ids": [
+    "25565b8e6e9d"
+   ],
+   "cause": "test",
+   "summary": "The test reloads without saving the new name."
+  },
+  {
+   "id": "b175ff82",
+   "ids": [
+    "226ff96f722c",
+    "3ed62c8fc708",
+    "af9d7dcc45e2",
+    "d8fbf3dd557c"
+   ],
+   "cause": "product",
+   "summary": "Shared money formatting drops the decimals."
+  },
+  {
+   "id": "b3669217",
+   "ids": [
+    "8ae137a0e256"
+   ],
+   "cause": "product",
+   "summary": "The server keeps only the first word of a display name."
+  },
+  {
+   "id": "bfedb2ba",
+   "ids": [
+    "1a14339d32bf"
+   ],
+   "cause": "product",
+   "summary": "Tax is left out of the amount due."
+  },
+  {
+   "id": "d1ffb91e",
+   "ids": [
+    "51e4ac3d69ae"
+   ],
+   "cause": "unknown",
+   "summary": "The action label differs: changed product wording or an outdated expectation."
+  },
+  {
+   "id": "d7c02427",
+   "ids": [
+    "b8c79bbfccbf"
+   ],
+   "cause": "product",
+   "summary": "Cancelling a booking intermittently raises an application error."
+  },
+  {
+   "id": "dbdf34fc",
+   "ids": [
+    "71db990a9d7d"
+   ],
+   "cause": "product",
+   "summary": "The server accepts a booking without a title."
+  },
+  {
+   "id": "e930721c",
+   "ids": [
+    "8efe088028a7",
+    "c02e0df25e8d",
+    "e195ca7df8d2"
+   ],
+   "cause": "infrastructure",
+   "summary": "Saving a booking intermittently times out in the network."
+  },
+  {
+   "id": "ecc8b197",
+   "ids": [
+    "4f500ce309ae",
+    "f4ed6f149941"
+   ],
+   "cause": "product",
+   "summary": "The dashboard script throws during start-up."
+  },
+  {
+   "id": "fbad4d4c",
+   "ids": [
+    "04f162fd6e3a",
+    "0be72c346ccd",
+    "42a24ac89643",
+    "5d1a39c0941e",
+    "fed0fbe12d29"
+   ],
+   "cause": "infrastructure",
+   "summary": "The connection is reset while loading the rooms script."
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+/* v1.1 benchmark viewer. Builds on style.css. */
+
+.intro { padding-block: clamp(20px, 3vw, 36px) 0; }
+.intro h1 em { display: inline; }
+.example {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-block:20px}
+.example div {background:var(--sheet);border:1px solid var(--line);border-top:5px solid var(--teal);padding:16px;}
+.example div+div {border-top-color:var(--coral)}
+.example h2 {font-size:1.35rem}
+.example p {margin:8px 0}
+.design summary {cursor:pointer;color:var(--teal);margin-bottom:14px}
+.design[open] {margin-bottom:16px}
+.intro .lede {grid-area:auto}
+.intro .lede { max-width: 46em; }
+.explain { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 16px; margin-bottom: 18px; }
+.explain > div { background: var(--sheet); border: 1px solid var(--line); border-top: 4px solid var(--navy); padding: 12px 16px; }
+.explain h2 { font-size: 1.2rem; }
+.explain p { margin: 6px 0 0; }
+.intro .caveat { margin-bottom: 0; }
+
+.benchmarks { margin-top: 40px; scroll-margin-top: 8px; }
+
+.rows th, .rows td { padding: 6px 10px; }
+.rows .link { font-weight: 600; }
+.rows tr.active { box-shadow: inset 4px 0 0 var(--navy); }
+
+.variability { margin-top: 24px; border: 1px dashed var(--teal); padding: 14px 16px; }
+.variability h3, .explore { font-size: 1.3rem; }
+.variability dl { display: flex; flex-wrap: wrap; gap: 10px 32px; margin: 10px 0; }
+.variability dt { font-size: .75rem; color: var(--soft); }
+.variability dd { margin: 0; font: 600 1.05rem var(--serif); }
+.variability p { margin: 0; }
+.variability .filters { margin-bottom: 0; }
+
+.explore { margin: 32px 0 14px; }
+.rail { min-width: 0; }
+.search select { display: block; width: 100%; margin-top: 4px; padding: 8px; background: var(--sheet); border: 1px solid var(--ink); border-radius: 0; font: .9rem var(--sans); color: var(--ink); }
+.rail .check { margin-top: 10px; }
+
+.across summary { cursor: pointer; color: var(--teal); }
+.across ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.across li { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 64px; gap: 12px; align-items: center; border-bottom: 1px solid var(--line); font-size: .82rem; }
+.across [aria-current="true"] { font-weight: 700; }
+.across .time { text-align: right; color: var(--soft); }
+
+.next { margin-top: 10px; }
+.tabs + .symptom { margin-top: 10px; }
+.removed { margin: 10px 0 0; border-left: 5px solid var(--amber-fill); padding: 4px 10px; background: var(--paper); font-size: .85rem; }
+
+@media (max-width: 560px) {
+  .across li { grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; padding-block: 4px; }
+  .across .flag { grid-row: 2; grid-column: 1 / -1; }
+  .across .time { grid-row: 1; grid-column: 2; }
+}

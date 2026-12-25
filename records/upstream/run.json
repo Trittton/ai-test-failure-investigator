@@ -1,0 +1,174 @@
+{
+ "name": "upstream",
+ "frozen": {
+  "core/investigate.mjs": "df97d1fda89bc4fed1f840e071c8c7fd0c7ec6fa1fa026b61a294097ce30d9ae",
+  "challenge/rules.mjs": "caa8a7b8587ef36faebe5a94c29b06407e3f296e8ca6bcad4ec3252b75e2db79",
+  "challenge/protocol.mjs": "8c80cbdd03c433b3f91ecce324b8f8e5cfd349ea324775bf5172ff26951b2312",
+  "records/upstream/evidence.json": "3f7160f73ae639f071e6ad505bf3a891b929aded9680fa0353a77fce632d253a",
+  "records/upstream/key.json": "d775974b94473166cf0ad7b00f93e29ad9a2c226086fdf553514f49ded2aa9ce",
+  "records/upstream/checks.json": "9c45bcce10bf708d3bc7b1a3580f166bf97cd44d0ae765b5946a9640375002be"
+ },
+ "modes": {
+  "full1": {
+   "promptHash": "ec48a977353d30814b703665f990b0bee1f3baad3df87a2065f711fae28065b2",
+   "measurements": {
+    "original": {
+     "response": {
+      "groups": [
+       {
+        "ids": [
+         "105aa34f08"
+        ],
+        "cause": "product",
+        "hypothesis": "The observed value differs from the expected one, which may be an application defect. A wrong expectation is also possible.",
+        "evidence": [
+         "error: expected \"Build Y\", received \"Build +0000\""
+        ],
+        "nextCheck": "Verify the expected value against the requirement, then reproduce the steps manually."
+       },
+       {
+        "ids": [
+         "208dc852de",
+         "a591ee2dcc"
+        ],
+        "cause": "product",
+        "hypothesis": "The observed value differs from the expected one, which may be an application defect. A wrong expectation is also possible.",
+        "evidence": [
+         "error: expected true, received false"
+        ],
+        "nextCheck": "Verify the expected value against the requirement, then reproduce the steps manually."
+       },
+       {
+        "ids": [
+         "d6d70da1c2"
+        ],
+        "cause": "product",
+        "hypothesis": "The observed value differs from the expected one, which may be an application defect. A wrong expectation is also possible.",
+        "evidence": [
+         "error: expected \"03/Y/05\", received \"03/+0000/05\""
+        ],
+        "nextCheck": "Verify the expected value against the requirement, then reproduce the steps manually."
+       }
+      ]
+     },
+     "ms": 2.498,
+     "score": {
+      "correct": 2,
+      "labeled": 2,
+      "abstained": 0,
+      "ambiguous": 0,
+      "missedKnown": 0,
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "pairF1": 0.6666666666666666
+     }
+    },
+    "revised": {
+     "response": {
+      "groups": [
+       {
+        "ids": [
+         "105aa34f08"
+        ],
+        "cause": "product",
+        "hypothesis": "The observed value differs from the expected one, which may be an application defect. A wrong expectation is also possible.",
+        "evidence": [
+         "error: expected \"Build Y\", received \"Build +0000\""
+        ],
+        "nextCheck": "Verify the expected value against the requirement, then reproduce the steps manually."
+       },
+       {
+        "ids": [
+         "208dc852de",
+         "a591ee2dcc"
+        ],
+        "cause": "product",
+        "hypothesis": "The observed value differs from the expected one, which may be an application defect. A wrong expectation is also possible.",
+        "evidence": [
+         "error: expected true, received false"
+        ],
+        "nextCheck": "Verify the expected value against the requirement, then reproduce the steps manually."
+       },
+       {
+        "ids": [
+         "d6d70da1c2"
+        ],
+        "cause": "product",
+        "hypothesis": "The observed value differs from the expected one, which may be an application defect. A wrong expectation is also possible.",
+        "evidence": [
+         "error: expected \"03/Y/05\", received \"03/+0000/05\""
+        ],
+        "nextCheck": "Verify the expected value against the requirement, then reproduce the steps manually."
+       }
+      ]
+     },
+     "ms": 1.429,
+     "score": {
+      "correct": 2,
+      "labeled": 2,
+      "abstained": 0,
+      "ambiguous": 0,
+      "missedKnown": 0,
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "pairF1": 0.6666666666666666
+     }
+    },
+    "sonnet": {
+     "response": {
+      "groups": [
+       {
+        "ids": [
+         "105aa34f08",
+         "d6d70da1c2"
+        ],
+        "cause": "product",
+        "hypothesis": "The formatter appears to treat a single unsupported 'Y' as a token that renders the UTC offset, '+0000', instead of leaving it literal. Both tests show the same substitution, which suggests a shared fault in format token handling. This assumes the tests' expectation that 'Y' stays literal matches the intended behaviour.",
+        "evidence": [
+         "expected \"Build Y\", received \"Build +0000\"",
+         "expected \"03/Y/05\", received \"03/+0000/05\"",
+         "format('[Build] Y')",
+         "format('MM/Y/DD')",
+         "attempts: fail, fail, fail on both items"
+        ],
+        "nextCheck": "Format the same UTC date with the pattern 'Y' alone and with 'Z', using a non-zero fixed offset as well, and check whether the 'Y' output always equals the offset without its colon. Compare this with the documented token list for the library version under test."
+       },
+       {
+        "ids": [
+         "208dc852de",
+         "a591ee2dcc"
+        ],
+        "cause": "product",
+        "hypothesis": "The overlap check appears to return false when the second interval lies entirely inside the first. Both failing cases have this strict containment shape, which suggests a shared fault in the overlap logic.",
+        "evidence": [
+         "{ start: 8000, end: 12000 },\n  { start: 9000, end: 9500 }",
+         "{ start: 900, end: 1100 },\n  { start: 950, end: 1050 }",
+         "expected true, received false",
+         "attempts: fail, fail, fail on both items"
+        ],
+        "nextCheck": "Call areIntervalsOverlapping on one of these nested pairs with the argument order swapped, and on a partially overlapping pair such as 900–1100 and 1050–1200, to see whether only containment in one direction returns false."
+       }
+      ]
+     },
+     "ms": 7677,
+     "score": {
+      "correct": 2,
+      "labeled": 2,
+      "abstained": 0,
+      "ambiguous": 0,
+      "missedKnown": 0,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pairF1": 1
+     },
+     "model": "claude-sonnet-5-6",
+     "system": "You are a QA investigator. Use only the evidence provided. No tools. Return a single valid JSON object without Markdown or commentary.",
+     "turns": 1
+    }
+   }
+  }
+ }
+}

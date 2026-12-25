@@ -1,0 +1,495 @@
+{
+ "schema": 1,
+ "ok": true,
+ "controls": {
+  "tests": 23,
+  "attempts": 69,
+  "passed": 69,
+  "failed": 0,
+  "failing": {}
+ },
+ "solo": [
+  {
+   "fault": "P1",
+   "attempts": 23,
+   "passed": 22,
+   "failed": 1,
+   "failing": {
+    "weekendRate": "F"
+   }
+  },
+  {
+   "fault": "P2",
+   "attempts": 23,
+   "passed": 22,
+   "failed": 1,
+   "failing": {
+    "invoiceTotal": "F"
+   }
+  },
+  {
+   "fault": "P3",
+   "attempts": 23,
+   "passed": 19,
+   "failed": 4,
+   "failing": {
+    "roomRate": "F",
+    "weekendRate": "F",
+    "invoiceTotal": "F",
+    "payment": "F"
+   }
+  },
+  {
+   "fault": "P4",
+   "attempts": 23,
+   "passed": 21,
+   "failed": 2,
+   "failing": {
+    "activity": "F",
+    "refresh": "F"
+   }
+  },
+  {
+   "fault": "P5",
+   "attempts": 69,
+   "passed": 67,
+   "failed": 2,
+   "failing": {
+    "bookingCancel": "FFP"
+   }
+  },
+  {
+   "fault": "P6",
+   "attempts": 23,
+   "passed": 22,
+   "failed": 1,
+   "failing": {
+    "teamRole": "F"
+   }
+  },
+  {
+   "fault": "P7",
+   "attempts": 23,
+   "passed": 22,
+   "failed": 1,
+   "failing": {
+    "profileName": "F"
+   }
+  },
+  {
+   "fault": "P8",
+   "attempts": 23,
+   "passed": 22,
+   "failed": 1,
+   "failing": {
+    "bookingValidation": "F"
+   }
+  },
+  {
+   "fault": "T1",
+   "attempts": 23,
+   "passed": 22,
+   "failed": 1,
+   "failing": {
+    "roomFilter": "F"
+   }
+  },
+  {
+   "fault": "T2",
+   "attempts": 23,
+   "passed": 21,
+   "failed": 2,
+   "failing": {
+    "bookingCreate": "F",
+    "bookingSlot": "F"
+   }
+  },
+  {
+   "fault": "T3",
+   "attempts": 23,
+   "passed": 21,
+   "failed": 2,
+   "failing": {
+    "teamList": "F",
+    "teamInvite": "F"
+   }
+  },
+  {
+   "fault": "T4",
+   "attempts": 23,
+   "passed": 22,
+   "failed": 1,
+   "failing": {
+    "invoiceRows": "F"
+   }
+  },
+  {
+   "fault": "T5",
+   "attempts": 23,
+   "passed": 22,
+   "failed": 1,
+   "failing": {
+    "theme": "F"
+   }
+  },
+  {
+   "fault": "T6",
+   "attempts": 23,
+   "passed": 22,
+   "failed": 1,
+   "failing": {
+    "teamInvite": "F"
+   }
+  },
+  {
+   "fault": "T7",
+   "attempts": 23,
+   "passed": 21,
+   "failed": 2,
+   "failing": {
+    "occupancy": "F",
+    "openTickets": "F"
+   }
+  },
+  {
+   "fault": "T8",
+   "attempts": 23,
+   "passed": 22,
+   "failed": 1,
+   "failing": {
+    "profileName": "F"
+   }
+  },
+  {
+   "fault": "I1",
+   "attempts": 23,
+   "passed": 18,
+   "failed": 5,
+   "failing": {
+    "roomList": "F",
+    "roomFilter": "F",
+    "roomRate": "F",
+    "weekendRate": "F",
+    "roomAction": "F"
+   }
+  },
+  {
+   "fault": "I2",
+   "attempts": 23,
+   "passed": 20,
+   "failed": 3,
+   "failing": {
+    "invoiceTotal": "F",
+    "invoiceRows": "F",
+    "payment": "F"
+   }
+  },
+  {
+   "fault": "I3",
+   "attempts": 23,
+   "passed": 22,
+   "failed": 1,
+   "failing": {
+    "exportCsv": "F"
+   }
+  },
+  {
+   "fault": "I4",
+   "attempts": 69,
+   "passed": 65,
+   "failed": 4,
+   "failing": {
+    "occupancy": "FPF",
+    "openTickets": "FPF"
+   }
+  },
+  {
+   "fault": "I5",
+   "attempts": 69,
+   "passed": 66,
+   "failed": 3,
+   "failing": {
+    "bookingCreate": "PFP",
+    "bookingSlot": "PFP",
+    "bookingValidation": "PFP"
+   }
+  },
+  {
+   "fault": "I6",
+   "attempts": 23,
+   "passed": 20,
+   "failed": 3,
+   "failing": {
+    "teamList": "F",
+    "teamInvite": "F",
+    "teamRole": "F"
+   }
+  },
+  {
+   "fault": "I7",
+   "attempts": 23,
+   "passed": 22,
+   "failed": 1,
+   "failing": {
+    "profileName": "F"
+   }
+  },
+  {
+   "fault": "I8",
+   "attempts": 23,
+   "passed": 20,
+   "failed": 3,
+   "failing": {
+    "profileName": "F",
+    "theme": "F",
+    "timezone": "F"
+   }
+  },
+  {
+   "fault": "U1",
+   "attempts": 23,
+   "passed": 22,
+   "failed": 1,
+   "failing": {
+    "roomAction": "F"
+   }
+  },
+  {
+   "fault": "U2",
+   "attempts": 23,
+   "passed": 22,
+   "failed": 1,
+   "failing": {
+    "exportCsv": "F"
+   }
+  },
+  {
+   "fault": "U3",
+   "attempts": 69,
+   "passed": 68,
+   "failed": 1,
+   "failing": {
+    "activity": "PFP"
+   }
+  },
+  {
+   "fault": "U4",
+   "attempts": 23,
+   "passed": 22,
+   "failed": 1,
+   "failing": {
+    "bookingSlot": "F"
+   }
+  }
+ ],
+ "batches": [
+  {
+   "faults": [
+    "P1",
+    "I2"
+   ],
+   "attempts": 69,
+   "passed": 57,
+   "failed": 12,
+   "failing": {
+    "weekendRate": "FFF",
+    "invoiceTotal": "FFF",
+    "invoiceRows": "FFF",
+    "payment": "FFF"
+   }
+  },
+  {
+   "faults": [
+    "P2",
+    "I5"
+   ],
+   "attempts": 69,
+   "passed": 63,
+   "failed": 6,
+   "failing": {
+    "bookingCreate": "PFP",
+    "bookingSlot": "PFP",
+    "bookingValidation": "PFP",
+    "invoiceTotal": "FFF"
+   }
+  },
+  {
+   "faults": [
+    "P3",
+    "T3"
+   ],
+   "attempts": 69,
+   "passed": 51,
+   "failed": 18,
+   "failing": {
+    "roomRate": "FFF",
+    "weekendRate": "FFF",
+    "invoiceTotal": "FFF",
+    "payment": "FFF",
+    "teamList": "FFF",
+    "teamInvite": "FFF"
+   }
+  },
+  {
+   "faults": [
+    "P4",
+    "T2"
+   ],
+   "attempts": 69,
+   "passed": 57,
+   "failed": 12,
+   "failing": {
+    "bookingCreate": "FFF",
+    "bookingSlot": "FFF",
+    "activity": "FFF",
+    "refresh": "FFF"
+   }
+  },
+  {
+   "faults": [
+    "P5",
+    "I1"
+   ],
+   "attempts": 69,
+   "passed": 52,
+   "failed": 17,
+   "failing": {
+    "roomList": "FFF",
+    "roomFilter": "FFF",
+    "roomRate": "FFF",
+    "weekendRate": "FFF",
+    "roomAction": "FFF",
+    "bookingCancel": "FFP"
+   }
+  },
+  {
+   "faults": [
+    "P6",
+    "I4"
+   ],
+   "attempts": 69,
+   "passed": 62,
+   "failed": 7,
+   "failing": {
+    "occupancy": "FPF",
+    "openTickets": "FPF",
+    "teamRole": "FFF"
+   }
+  },
+  {
+   "faults": [
+    "P7",
+    "U3"
+   ],
+   "attempts": 69,
+   "passed": 65,
+   "failed": 4,
+   "failing": {
+    "activity": "PFP",
+    "profileName": "FFF"
+   }
+  },
+  {
+   "faults": [
+    "P8",
+    "I3"
+   ],
+   "attempts": 69,
+   "passed": 63,
+   "failed": 6,
+   "failing": {
+    "bookingValidation": "FFF",
+    "exportCsv": "FFF"
+   }
+  },
+  {
+   "faults": [
+    "T1",
+    "I7"
+   ],
+   "attempts": 69,
+   "passed": 63,
+   "failed": 6,
+   "failing": {
+    "roomFilter": "FFF",
+    "profileName": "FFF"
+   }
+  },
+  {
+   "faults": [
+    "T4",
+    "I8"
+   ],
+   "attempts": 69,
+   "passed": 57,
+   "failed": 12,
+   "failing": {
+    "invoiceRows": "FFF",
+    "profileName": "FFF",
+    "theme": "FFF",
+    "timezone": "FFF"
+   }
+  },
+  {
+   "faults": [
+    "T5",
+    "U4"
+   ],
+   "attempts": 69,
+   "passed": 63,
+   "failed": 6,
+   "failing": {
+    "bookingSlot": "FFF",
+    "theme": "FFF"
+   }
+  },
+  {
+   "faults": [
+    "T6",
+    "U1"
+   ],
+   "attempts": 69,
+   "passed": 63,
+   "failed": 6,
+   "failing": {
+    "roomAction": "FFF",
+    "teamInvite": "FFF"
+   }
+  },
+  {
+   "faults": [
+    "T7",
+    "U2"
+   ],
+   "attempts": 69,
+   "passed": 60,
+   "failed": 9,
+   "failing": {
+    "occupancy": "FFF",
+    "openTickets": "FFF",
+    "exportCsv": "FFF"
+   }
+  },
+  {
+   "faults": [
+    "T8",
+    "I6"
+   ],
+   "attempts": 69,
+   "passed": 57,
+   "failed": 12,
+   "failing": {
+    "teamList": "FFF",
+    "teamInvite": "FFF",
+    "teamRole": "FFF",
+    "profileName": "FFF"
+   }
+  }
+ ],
+ "unexpected": [],
+ "evidence": {
+  "items": 48,
+  "averageChars": 681
+ },
+ "seconds": 123
+}

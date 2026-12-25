@@ -64,7 +64,8 @@ nav a:hover { text-decoration: underline; }
 .hero h1 { grid-area: title; align-self: end; }
 .pitch { grid-area: pitch; }
 .lede { grid-area: lede; font: 1.18rem/1.5 var(--serif); max-width: 32em; margin: 18px 0; }
-.actions { margin: 0 0 22px; }
+.actions { margin: 0 0 22px; display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; }
+.challenge-link { font-weight:600; }
 .primary { background: var(--navy); color: #fff; border: 1px solid var(--navy); padding: 11px 20px; font-weight: 600; }
 .primary:hover:enabled { background: var(--teal); border-color: var(--teal); }
 .built { margin: 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--soft); }

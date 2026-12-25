@@ -1,0 +1,90 @@
+{
+ "node": "v24.14.0",
+ "runs": 3,
+ "cases": [
+  {
+   "id": "unsupported-year-token",
+   "package": "dayjs",
+   "before": "1.11.20",
+   "after": "1.11.21",
+   "issue": "https://github.com/iamkun/dayjs/issues/3015",
+   "fix": "https://github.com/iamkun/dayjs/pull/3016",
+   "examples": [
+    {
+     "id": "105aa34f08",
+     "title": "unsupported single year letter stays literal",
+     "code": "dayjs.utc('2024-03-05T12:00:00Z').format('[Build] Y')",
+     "expected": "Build Y",
+     "before": [
+      "Build +0000",
+      "Build +0000",
+      "Build +0000"
+     ],
+     "after": [
+      "Build Y",
+      "Build Y",
+      "Build Y"
+     ]
+    },
+    {
+     "id": "d6d70da1c2",
+     "title": "single Y between supported fields",
+     "code": "dayjs.utc('2024-03-05T12:00:00Z').format('MM/Y/DD')",
+     "expected": "03/Y/05",
+     "before": [
+      "03/+0000/05",
+      "03/+0000/05",
+      "03/+0000/05"
+     ],
+     "after": [
+      "03/Y/05",
+      "03/Y/05",
+      "03/Y/05"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "interval-bound-ordering",
+   "package": "date-fns",
+   "before": "3.0.5",
+   "after": "3.0.6",
+   "issue": "https://github.com/date-fns/date-fns/issues/3614",
+   "fix": "https://github.com/date-fns/date-fns/pull/3628",
+   "examples": [
+    {
+     "id": "a591ee2dcc",
+     "title": "interval nested inside another overlaps it",
+     "code": "areIntervalsOverlapping(\n  { start: 900, end: 1100 },\n  { start: 950, end: 1050 },\n)",
+     "expected": true,
+     "before": [
+      false,
+      false,
+      false
+     ],
+     "after": [
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "id": "208dc852de",
+     "title": "short booking within a longer window overlaps it",
+     "code": "areIntervalsOverlapping(\n  { start: 8000, end: 12000 },\n  { start: 9000, end: 9500 },\n)",
+     "expected": true,
+     "before": [
+      false,
+      false,
+      false
+     ],
+     "after": [
+      true,
+      true,
+      true
+     ]
+    }
+   ]
+  }
+ ]
+}

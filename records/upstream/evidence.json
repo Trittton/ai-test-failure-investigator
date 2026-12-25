@@ -1,0 +1,79 @@
+{
+ "schema": 1,
+ "items": [
+  {
+   "id": "105aa34f08",
+   "title": "unsupported single year letter stays literal",
+   "error": "expected \"Build Y\", received \"Build +0000\"",
+   "stack": "",
+   "code": "dayjs.utc('2024-03-05T12:00:00Z').format('[Build] Y')",
+   "steps": [
+    "create a UTC date for 2024-03-05 12:00",
+    "format it with the pattern [Build] Y"
+   ],
+   "network": [],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "208dc852de",
+   "title": "short booking within a longer window overlaps it",
+   "error": "expected true, received false",
+   "stack": "",
+   "code": "areIntervalsOverlapping(\n  { start: 8000, end: 12000 },\n  { start: 9000, end: 9500 },\n)",
+   "steps": [
+    "build an interval from 8000 to 12000",
+    "build an interval from 9000 to 9500",
+    "check whether the two intervals overlap"
+   ],
+   "network": [],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "a591ee2dcc",
+   "title": "interval nested inside another overlaps it",
+   "error": "expected true, received false",
+   "stack": "",
+   "code": "areIntervalsOverlapping(\n  { start: 900, end: 1100 },\n  { start: 950, end: 1050 },\n)",
+   "steps": [
+    "build an interval from 900 to 1100",
+    "build an interval from 950 to 1050",
+    "check whether the two intervals overlap"
+   ],
+   "network": [],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "d6d70da1c2",
+   "title": "single Y between supported fields",
+   "error": "expected \"03/Y/05\", received \"03/+0000/05\"",
+   "stack": "",
+   "code": "dayjs.utc('2024-03-05T12:00:00Z').format('MM/Y/DD')",
+   "steps": [
+    "create a UTC date for 2024-03-05 12:00",
+    "format it with the pattern MM/Y/DD"
+   ],
+   "network": [],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  }
+ ]
+}

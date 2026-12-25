@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="v1.1 benchmark: overlapping faults, ambiguous cases, removed evidence and two real npm regressions.">
+  <title>AI Test Failure Investigator: v1.1 challenge</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="challenge.css">
+</head>
+<body>
+  <a class="skip" href="#synthetic">Skip to the results</a>
+
+  <header class="mast">
+    <p class="wordmark"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i></span>AI Test Failure Investigator <small>v1.1</small></p>
+    <nav aria-label="Page">
+      <a href="./index.html">← Demo</a>
+      <a href="#synthetic">Challenge</a>
+      <a href="#upstream">Real regressions</a>
+      <a href="https://github.com/Trittton/ai-test-failure-investigator" rel="noopener noreferrer">Source ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="headline">
+      <h1 id="headline">What changes when <em>evidence goes missing?</em></h1>
+      <p class="lede">A new display name disappears after a reload. Did the app lose the change, or did the test skip a step? See how the same model answered with and without the test code.</p>
+      <div class="example" aria-label="Recorded example from case 19">
+        <div><h2>With code and steps</h2><p>The model saw the test reload the page without clicking Save.</p><button class="link" data-example="full1">Inspect the test diagnosis →</button></div>
+        <div><h2>Without code and steps</h2><p>The model blamed the app for losing the new name. The test was at fault.</p><button class="link" data-example="noCode">Inspect the wrong diagnosis →</button></div>
+      </div>
+      <p class="lede">Across 24 labelled cases, Sonnet classified 23–24 correctly with full evidence and 20 in one run without code or steps.</p>
+      <details class="design"><summary>How the 28 cases were tested</summary>
+      <div class="explain">
+        <div>
+          <h2>Two faults at once</h2>
+          <p>The faults were injected in 14 pairs, and each test was attempted three times. Each pair affected different tests. Unrelated network errors and warnings made it harder to identify the relevant clues.</p>
+        </div>
+        <div>
+          <h2>Removing evidence</h2>
+          <p><b>No code</b> drops test code and steps. <b>No network</b> drops the request list. <b>No logs</b> drops console and stack. All three methods get the same reduced input. Each variant was observed only once, so a change may be run-to-run variation rather than the missing evidence.</p>
+        </div>
+        <div>
+          <h2>Ambiguous cases</h2>
+          <p>For four cases the right answer is “unknown” on every symptom. They are counted apart from the 24 cases with a known cause.</p>
+        </div>
+      </div>
+      <div class="caveat">
+        <p><b>These results apply to this experiment.</b> Each method saw all 48 symptom histories in one shuffled batch, so clues from one case can help with another.</p>
+        <p>Times cover a whole row. AI times include CLI startup and network time. The recorded calls used a subscription. No per-request price was measured.</p>
+      </div>
+      </details>
+    </section>
+
+    <noscript><p class="notice">This page needs JavaScript to show the recorded results.</p></noscript>
+    <p id="notice" class="notice" role="alert" hidden></p>
+
+    <section id="synthetic" class="benchmarks" aria-labelledby="s-title">
+      <h2 id="s-title">Controlled challenge</h2>
+      <p class="sub">We recorded three full Sonnet runs on a booking app, plus one run per reduced input. Four deliberately ambiguous cases are scored separately. Select a method to inspect its answers.</p>
+      <div id="challenge-root"></div>
+    </section>
+
+    <section id="upstream" class="benchmarks upstream" aria-labelledby="u-title">
+      <h2 id="u-title">Probes from real npm regressions</h2>
+      <p class="sub">Two distinct product bugs, from
+        <a href="https://github.com/iamkun/dayjs/issues/3015" rel="noopener noreferrer">Day.js #3015 ↗</a> and
+        <a href="https://github.com/date-fns/date-fns/issues/3614" rel="noopener noreferrer">date-fns #3614 ↗</a>.
+        Each was verified before and after the fix. One full run per method. We report these two product bugs separately. They test reproduction and grouping with only one cause category.</p>
+      <div id="upstream-root"></div>
+    </section>
+
+    <section class="method" aria-labelledby="m-title">
+      <h2 id="m-title">How to read the numbers</h2>
+      <ol>
+        <li><b>Known correct</b> counts whole cases: every symptom must get the right cause.</li>
+        <li><b>Abstained</b> counts ambiguous cases where every symptom was answered “unknown”.</li>
+        <li><b>Missed as unknown</b> counts known cases where at least one symptom was answered “unknown”.</li>
+        <li><b>Pairs and F1</b> measure grouping only: which failures were placed together.</li>
+      </ol>
+      <p><a href="./index.html">← Back to the v1 recorded demo</a></p>
+    </section>
+  </main>
+
+  <script src="challenge-data.js"></script>
+  <script src="challenge.js"></script>
+</body>
+</html>

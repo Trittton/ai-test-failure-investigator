@@ -1,0 +1,1 @@
+{"name":"upstream-regression-pairs","private":true,"version":"1.0.0","dependencies":{"dates-after":"npm:date-fns@3.0.6","dates-before":"npm:date-fns@3.0.5","day-after":"npm:dayjs@1.11.21","day-before":"npm:dayjs@1.11.20"}}

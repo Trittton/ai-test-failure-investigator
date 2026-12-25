@@ -1,0 +1,1189 @@
+{
+ "schema": 1,
+ "items": [
+  {
+   "id": "04f162fd6e3a",
+   "title": "Saturday adds a 25% surcharge to the €40.00 Oak rate",
+   "error": ".room: expected 4, received 0 after 2000ms",
+   "stack": "at test (tests.mjs:6:11)",
+   "code": "await page.goto('/rooms')\nawait expect(page.locator('.room')).toHaveCount(4)",
+   "steps": [
+    "open /rooms",
+    "count .room"
+   ],
+   "network": [
+    "GET /assets/rooms.js -> net::ERR_CONNECTION_RESET",
+    "GET metrics.app.test/v1/beat -> net::ERR_BLOCKED_BY_CLIENT.Inspector"
+   ],
+   "console": [
+    "Failed to load resource: net::ERR_CONNECTION_RESET",
+    "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "05d1fdb166e0",
+   "title": "amount due is €156.00 of invoices plus €30.00 tax",
+   "error": "#due: expected '€186.00', received '…' after 2000ms",
+   "stack": "at test (tests.mjs:82:13)",
+   "code": "await page.goto('/billing')\nawait expect(page.locator('#due')).toHaveText('€186.00')",
+   "steps": [
+    "open /billing",
+    "check text of #due"
+   ],
+   "network": [
+    "GET /api/invoices -> 503 {\"reason\":\"Database connection pool exhausted\"}",
+    "GET metrics.app.test/v1/beat -> net::ERR_ABORTED"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "GET /api/invoices failed with 503"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "0ab100fc2b26",
+   "title": "billing lists the three open invoices",
+   "error": "#invoices tr: expected 3, received 0 after 2000ms",
+   "stack": "at test (tests.mjs:86:13)",
+   "code": "await page.goto('/billing')\nawait expect(page.locator('#invoices tr')).toHaveCount(3)",
+   "steps": [
+    "open /billing",
+    "count #invoices tr"
+   ],
+   "network": [
+    "GET /api/invoices -> 503 {\"reason\":\"Database connection pool exhausted\"}",
+    "GET metrics.app.test/v1/beat -> net::ERR_ABORTED"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "GET /api/invoices failed with 503"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "0be72c346ccd",
+   "title": "Oak shows its weekday rate of €40.00",
+   "error": ".room: expected 4, received 0 after 2000ms",
+   "stack": "at test (tests.mjs:6:11)",
+   "code": "await page.goto('/rooms')\nawait expect(page.locator('.room')).toHaveCount(4)",
+   "steps": [
+    "open /rooms",
+    "count .room"
+   ],
+   "network": [
+    "GET /assets/rooms.js -> net::ERR_CONNECTION_RESET",
+    "GET metrics.app.test/v1/beat -> net::ERR_ABORTED"
+   ],
+   "console": [
+    "[ui] date-picker v1 is deprecated",
+    "Failed to load resource: net::ERR_CONNECTION_RESET"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "0d7281ab8751",
+   "title": "billing lists the three open invoices",
+   "error": "#invoices tr: expected 4, received 3 after 2000ms",
+   "stack": "at test (tests.mjs:86:13)",
+   "code": "await page.goto('/billing')\nawait expect(page.locator('#invoices tr')).toHaveCount(4)",
+   "steps": [
+    "open /billing",
+    "count #invoices tr"
+   ],
+   "network": [
+    "GET metrics.app.test/v1/beat -> net::ERR_BLOCKED_BY_CLIENT.Inspector",
+    "GET /api/invoices -> 200 {\"paid\":false,\"tax\":30,\"invoices\":[{\"ref\":\"INV-7\",\"amount\":…"
+   ],
+   "console": [
+    "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "1a14339d32bf",
+   "title": "amount due is €156.00 of invoices plus €30.00 tax",
+   "error": "#due: expected '€186.00', received '€156.00' after 2000ms",
+   "stack": "at test (tests.mjs:82:13)",
+   "code": "await page.goto('/billing')\nawait expect(page.locator('#due')).toHaveText('€186.00')",
+   "steps": [
+    "open /billing",
+    "check text of #due"
+   ],
+   "network": [
+    "GET metrics.app.test/v1/beat -> net::ERR_BLOCKED_BY_CLIENT.Inspector",
+    "GET /api/invoices -> 200 {\"paid\":false,\"tax\":30,\"invoices\":[{\"ref\":\"INV-7\",\"amount\":…"
+   ],
+   "console": [
+    "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "1da870ec607d",
+   "title": "a member can be promoted to admin",
+   "error": "#role-ana: expected 'Admin', received 'Member' after 2000ms",
+   "stack": "at test (tests.mjs:114:13)",
+   "code": "await page.goto('/team')\nawait page.locator('#promote-ana').click()\nawait expect(page.locator('#role-ana')).toHaveText('Admin')",
+   "steps": [
+    "open /team",
+    "click #promote-ana",
+    "check text of #role-ana"
+   ],
+   "network": [
+    "GET /api/team -> 200 {\"members\":[{\"id\":\"ana\",\"name\":\"Ana\",\"role\":\"Member\"},{\"id\"…",
+    "GET metrics.app.test/v1/beat -> net::ERR_ABORTED",
+    "POST /api/team/role -> 200 {\"id\":\"ana\",\"role\":\"Member\"}"
+   ],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "226ff96f722c",
+   "title": "paying all invoices clears the amount due",
+   "error": "#due: expected '€0.00', received '€0' after 2000ms",
+   "stack": "at test (tests.mjs:92:13)",
+   "code": "await page.goto('/billing')\nawait expect(page.locator('#invoices tr')).toHaveCount(3)\nawait page.locator('#pay').click()\nawait expect(page.locator('#due')).toHaveText('€0.00')",
+   "steps": [
+    "open /billing",
+    "count #invoices tr",
+    "click #pay",
+    "check text of #due"
+   ],
+   "network": [
+    "GET metrics.app.test/v1/beat -> net::ERR_ABORTED",
+    "GET /api/invoices -> 200 {\"paid\":false,\"tax\":30,\"invoices\":[{\"ref\":\"INV-7\",\"amount\":…",
+    "POST /api/invoices/pay -> 200 {\"paid\":true,\"tax\":30,\"invoices\":[{\"ref\":\"INV-7\",\"amount\":6…"
+   ],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "25565b8e6e9d",
+   "title": "a saved display name survives reload",
+   "error": "#display: expected 'Robin Hale', received 'Robin' after 2000ms",
+   "stack": "at test (tests.mjs:125:13)",
+   "code": "await page.goto('/settings')\nawait expect(page.locator('#display')).toHaveValue('Robin')\nawait page.locator('#display').fill('Robin Hale')\nawait page.reload()\nawait expect(page.locator('#display')).toHaveValue('Robin Hale')",
+   "steps": [
+    "open /settings",
+    "check value of #display",
+    "fill #display",
+    "reload",
+    "check value of #display"
+   ],
+   "network": [
+    "GET metrics.app.test/v1/beat -> net::ERR_ABORTED",
+    "GET metrics.app.test/v1/beat -> 503 collector busy",
+    "GET /api/profile -> 200 {\"name\":\"Robin\",\"timezone\":\"Europe/Berlin\"}"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "2bd928ae2b54",
+   "title": "invoices can be exported",
+   "error": "locator.click: Timeout 2000ms exceeded.;   - waiting for locator('#export')",
+   "stack": "at test (tests.mjs:96:13)",
+   "code": "await page.goto('/billing')\nawait page.locator('#export').click()",
+   "steps": [
+    "open /billing",
+    "click #export"
+   ],
+   "network": [
+    "GET metrics.app.test/v1/beat -> net::ERR_ABORTED",
+    "GET /api/invoices -> 200 {\"paid\":false,\"tax\":30,\"invoices\":[{\"ref\":\"INV-7\",\"amount\":…"
+   ],
+   "console": [
+    "[ui] date-picker v1 is deprecated"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "2e3a5f6b9abd",
+   "title": "the Friday slot can be booked",
+   "error": "#flash: expected 'Booking saved', received 'Slot already booked' after 2000ms",
+   "stack": "at test (tests.mjs:16:11)",
+   "code": "await page.locator('#title').fill('Retro')\nawait page.locator('#date').fill('2027-03-05')\nawait page.locator('#accept').click()\nawait page.locator('#save').click()\nawait expect(page.locator('#flash')).toHaveText('Booking saved')",
+   "steps": [
+    "count #list li",
+    "fill #title",
+    "fill #date",
+    "click #accept",
+    "click #save",
+    "check text of #flash"
+   ],
+   "network": [
+    "GET metrics.app.test/v1/beat -> net::ERR_ABORTED",
+    "GET /api/bookings -> 200 {\"bookings\":[{\"id\":\"b1\",\"title\":\"Kickoff\",\"date\":\"2027-03-0…",
+    "POST /api/bookings -> 409 {\"reason\":\"Slot already booked\"}"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 409 (Conflict)",
+    "POST /api/bookings failed with 409"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "31700cf95859",
+   "title": "a saved display name survives reload",
+   "error": "#display: expected 'Robin', received '' after 2000ms",
+   "stack": "at test (tests.mjs:118:13)",
+   "code": "await page.goto('/settings')\nawait expect(page.locator('#display')).toHaveValue('Robin')",
+   "steps": [
+    "open /settings",
+    "check value of #display"
+   ],
+   "network": [
+    "GET /assets/settings.js -> net::ERR_CONNECTION_CLOSED",
+    "GET metrics.app.test/v1/beat -> net::ERR_ABORTED"
+   ],
+   "console": [
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "32cbabe1e8a2",
+   "title": "team page lists three members",
+   "error": "#members li: expected 3, received 0 after 2000ms",
+   "stack": "at test (tests.mjs:19:32)",
+   "code": "await page.goto('/team')\nawait expect(page.locator('#members li')).toHaveCount(3)",
+   "steps": [
+    "open /team",
+    "count #members li"
+   ],
+   "network": [
+    "GET metrics.app.test/v1/beat -> net::ERR_ABORTED",
+    "GET /api/team -> 504 Gateway Timeout"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)",
+    "GET /api/team failed with 504"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "344b136878a7",
+   "title": "a saved display name survives reload",
+   "error": "#profile-flash: expected 'Saved', received 'Save failed' after 2000ms",
+   "stack": "at test (tests.mjs:122:15)",
+   "code": "await page.goto('/settings')\nawait expect(page.locator('#display')).toHaveValue('Robin')\nawait page.locator('#display').fill('Robin Hale')\nawait page.locator('#save-profile').click()\nawait expect(page.locator('#profile-flash')).toHaveText('Saved')",
+   "steps": [
+    "open /settings",
+    "check value of #display",
+    "fill #display",
+    "click #save-profile",
+    "check text of #profile-flash"
+   ],
+   "network": [
+    "GET metrics.app.test/v1/beat -> net::ERR_ABORTED",
+    "GET /api/profile -> 200 {\"name\":\"Robin\",\"timezone\":\"Europe/Berlin\"}",
+    "PUT /api/profile -> net::ERR_CONNECTION_REFUSED"
+   ],
+   "console": [
+    "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "PUT /api/profile: Failed to fetch"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "3ed62c8fc708",
+   "title": "Oak shows its weekday rate of €40.00",
+   "error": "#rate-oak: expected '€40.00/h', received '€40/h' after 2000ms",
+   "stack": "at test (tests.mjs:33:13)",
+   "code": "await page.goto('/rooms')\nawait expect(page.locator('.room')).toHaveCount(4)\nawait expect(page.locator('#rate-oak')).toHaveText('€40.00/h')",
+   "steps": [
+    "open /rooms",
+    "count .room",
+    "check text of #rate-oak"
+   ],
+   "network": [
+    "GET /api/rooms -> 200 {\"rooms\":[{\"id\":\"oak\",\"name\":\"Oak\",\"size\":\"large\",\"rate\":40…",
+    "GET metrics.app.test/v1/beat -> net::ERR_ABORTED"
+   ],
+   "console": [
+    "[ui] date-picker v1 is deprecated"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "42a24ac89643",
+   "title": "large filter keeps the two large rooms",
+   "error": ".room: expected 4, received 0 after 2000ms",
+   "stack": "at test (tests.mjs:6:11)",
+   "code": "await page.goto('/rooms')\nawait expect(page.locator('.room')).toHaveCount(4)",
+   "steps": [
+    "open /rooms",
+    "count .room"
+   ],
+   "network": [
+    "GET /assets/rooms.js -> net::ERR_CONNECTION_RESET",
+    "GET metrics.app.test/v1/beat -> net::ERR_ABORTED"
+   ],
+   "console": [
+    "Failed to load resource: net::ERR_CONNECTION_RESET",
+    "[ui] date-picker v1 is deprecated"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "475c9d673645",
+   "title": "dashboard shows current occupancy",
+   "error": "#occupancy: expected '62%', received '…' after 2000ms",
+   "stack": "at test (tests.mjs:65:13)",
+   "code": "await page.goto('/dashboard')\nawait expect(page.locator('#occupancy')).toHaveText('62%')",
+   "steps": [
+    "open /dashboard",
+    "check text of #occupancy"
+   ],
+   "network": [
+    "GET /api/stats -> 502 Bad Gateway",
+    "GET /api/activity -> 200 {\"entries\":[\"Oak booked\",\"Elm released\",\"Fir cleaned\"]}",
+    "GET metrics.app.test/v1/beat -> net::ERR_ABORTED"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+    "GET /api/stats failed with 502"
+   ],
+   "attempts": [
+    "fail",
+    "pass",
+    "fail"
+   ]
+  },
+  {
+   "id": "4f500ce309ae",
+   "title": "refresh reports that data is current",
+   "error": "#updated: expected 'Up to date', received '' after 2000ms",
+   "stack": "at test (tests.mjs:78:13)",
+   "code": "await page.goto('/dashboard')\nawait page.locator('#refresh').click()\nawait expect(page.locator('#updated')).toHaveText('Up to date')",
+   "steps": [
+    "open /dashboard",
+    "click #refresh",
+    "check text of #updated"
+   ],
+   "network": [
+    "GET metrics.app.test/v1/beat -> net::ERR_ABORTED",
+    "GET /api/stats -> 200 {\"occupancy\":62,\"tickets\":3}"
+   ],
+   "console": [
+    "Uncaught Cannot read properties of undefined (reading 'mount')"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "51e4ac3d69ae",
+   "title": "rooms page offers the booking action",
+   "error": "#rooms-cta: expected 'Reserve a room', received 'Book a room' after 2000ms",
+   "stack": "at test (tests.mjs:42:13)",
+   "code": "await page.goto('/rooms')\nawait expect(page.locator('.room')).toHaveCount(4)\nawait expect(page.locator('#rooms-cta')).toHaveText('Reserve a room')",
+   "steps": [
+    "open /rooms",
+    "count .room",
+    "check text of #rooms-cta"
+   ],
+   "network": [
+    "GET metrics.app.test/v1/beat -> 503 collector busy",
+    "GET /api/rooms -> 200 {\"rooms\":[{\"id\":\"oak\",\"name\":\"Oak\",\"size\":\"large\",\"rate\":40…"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "56fbf29db13c",
+   "title": "dashboard shows the open ticket count",
+   "error": "#open-tickets: expected '3', received '<element not found>' after 2000ms",
+   "stack": "at test (tests.mjs:69:13)",
+   "code": "await page.goto('/dashbord')\nawait expect(page.locator('#open-tickets')).toHaveText('3')",
+   "steps": [
+    "open /dashbord",
+    "check text of #open-tickets"
+   ],
+   "network": [
+    "GET /dashbord -> 404 Not Found"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "5d1a39c0941e",
+   "title": "rooms page lists all four rooms",
+   "error": ".room: expected 4, received 0 after 2000ms",
+   "stack": "at test (tests.mjs:6:11)",
+   "code": "await page.goto('/rooms')\nawait expect(page.locator('.room')).toHaveCount(4)",
+   "steps": [
+    "open /rooms",
+    "count .room"
+   ],
+   "network": [
+    "GET /assets/rooms.js -> net::ERR_CONNECTION_RESET",
+    "GET metrics.app.test/v1/beat -> net::ERR_BLOCKED_BY_CLIENT.Inspector"
+   ],
+   "console": [
+    "[ui] date-picker v1 is deprecated",
+    "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "5d7737191e55",
+   "title": "dashboard lists recent activity",
+   "error": "#activity li: expected 3, received 0 after 2000ms",
+   "stack": "at test (tests.mjs:73:13)",
+   "code": "await page.goto('/dashboard')\nawait expect(page.locator('#activity li')).toHaveCount(3)",
+   "steps": [
+    "open /dashboard",
+    "count #activity li"
+   ],
+   "network": [
+    "GET metrics.app.test/v1/beat -> net::ERR_ABORTED",
+    "GET /api/stats -> 200 {\"occupancy\":62,\"tickets\":3}"
+   ],
+   "console": [],
+   "attempts": [
+    "pass",
+    "fail",
+    "pass"
+   ]
+  },
+  {
+   "id": "5e386eb35125",
+   "title": "dark theme can be selected",
+   "error": "#display: expected 'Robin', received '' after 2000ms",
+   "stack": "at test (tests.mjs:129:13)",
+   "code": "await page.goto('/settings')\nawait expect(page.locator('#display')).toHaveValue('Robin')",
+   "steps": [
+    "open /settings",
+    "check value of #display"
+   ],
+   "network": [
+    "GET /assets/settings.js -> net::ERR_CONNECTION_CLOSED",
+    "GET metrics.app.test/v1/beat -> net::ERR_ABORTED"
+   ],
+   "console": [
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "[ui] date-picker v1 is deprecated"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "65a98b33e257",
+   "title": "dashboard shows current occupancy",
+   "error": "#occupancy: expected '62%', received '<element not found>' after 2000ms",
+   "stack": "at test (tests.mjs:65:13)",
+   "code": "await page.goto('/dashbord')\nawait expect(page.locator('#occupancy')).toHaveText('62%')",
+   "steps": [
+    "open /dashbord",
+    "check text of #occupancy"
+   ],
+   "network": [
+    "GET /dashbord -> 404 Not Found"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "71db990a9d7d",
+   "title": "a booking without a title is rejected",
+   "error": "#flash: expected 'Title is required', received 'Booking saved' after 2000ms",
+   "stack": "at test (tests.mjs:61:13)",
+   "code": "await page.goto('/bookings')\nawait expect(page.locator('#list li')).toHaveCount(1)\nawait page.locator('#accept').click()\nawait page.locator('#save').click()\nawait expect(page.locator('#flash')).toHaveText('Title is required')",
+   "steps": [
+    "open /bookings",
+    "count #list li",
+    "click #accept",
+    "click #save",
+    "check text of #flash"
+   ],
+   "network": [
+    "GET /api/bookings -> 200 {\"bookings\":[{\"id\":\"b1\",\"title\":\"Kickoff\",\"date\":\"2027-03-0…",
+    "GET metrics.app.test/v1/beat -> net::ERR_ABORTED",
+    "POST /api/bookings -> 200 {\"bookings\":[{\"id\":\"b1\",\"title\":\"Kickoff\",\"date\":\"2027-03-0…"
+   ],
+   "console": [
+    "[ui] date-picker v1 is deprecated"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "7a180c27d544",
+   "title": "inviting a colleague adds them to the team",
+   "error": ".member: expected 3, received 0 after 2000ms",
+   "stack": "at test (tests.mjs:19:32)",
+   "code": "await page.goto('/team')\nawait expect(page.locator('.member')).toHaveCount(3)",
+   "steps": [
+    "open /team",
+    "count .member"
+   ],
+   "network": [
+    "GET metrics.app.test/v1/beat -> net::ERR_BLOCKED_BY_CLIENT.Inspector",
+    "GET /api/team -> 200 {\"members\":[{\"id\":\"ana\",\"name\":\"Ana\",\"role\":\"Member\"},{\"id\"…"
+   ],
+   "console": [
+    "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "7d9e40ac7403",
+   "title": "settings show the account timezone",
+   "error": "#tz: expected 'Europe/Berlin', received '…' after 2000ms",
+   "stack": "at test (tests.mjs:135:13)",
+   "code": "await page.goto('/settings')\nawait expect(page.locator('#tz')).toHaveText('Europe/Berlin')",
+   "steps": [
+    "open /settings",
+    "check text of #tz"
+   ],
+   "network": [
+    "GET /assets/settings.js -> net::ERR_CONNECTION_CLOSED",
+    "GET metrics.app.test/v1/beat -> net::ERR_ABORTED"
+   ],
+   "console": [
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "8ae137a0e256",
+   "title": "a saved display name survives reload",
+   "error": "#display: expected 'Robin Hale', received 'Robin' after 2000ms",
+   "stack": "at test (tests.mjs:125:13)",
+   "code": "await page.locator('#display').fill('Robin Hale')\nawait page.locator('#save-profile').click()\nawait expect(page.locator('#profile-flash')).toHaveText('Saved')\nawait page.reload()\nawait expect(page.locator('#display')).toHaveValue('Robin Hale')",
+   "steps": [
+    "check value of #display",
+    "fill #display",
+    "click #save-profile",
+    "check text of #profile-flash",
+    "reload",
+    "check value of #display"
+   ],
+   "network": [
+    "PUT /api/profile -> 200 {\"name\":\"Robin\",\"timezone\":\"Europe/Berlin\"}",
+    "GET metrics.app.test/v1/beat -> net::ERR_ABORTED",
+    "GET /api/profile -> 200 {\"name\":\"Robin\",\"timezone\":\"Europe/Berlin\"}"
+   ],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "8c69e62c3712",
+   "title": "a member can be promoted to admin",
+   "error": "locator.click: Timeout 2000ms exceeded.;   - waiting for locator('#promote-ana')",
+   "stack": "at test (tests.mjs:113:13)",
+   "code": "await page.goto('/team')\nawait page.locator('#promote-ana').click()",
+   "steps": [
+    "open /team",
+    "click #promote-ana"
+   ],
+   "network": [
+    "GET metrics.app.test/v1/beat -> net::ERR_ABORTED",
+    "GET /api/team -> 504 Gateway Timeout"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)",
+    "GET /api/team failed with 504"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "8e94f21543c9",
+   "title": "dashboard shows the open ticket count",
+   "error": "#open-tickets: expected '3', received '…' after 2000ms",
+   "stack": "at test (tests.mjs:69:13)",
+   "code": "await page.goto('/dashboard')\nawait expect(page.locator('#open-tickets')).toHaveText('3')",
+   "steps": [
+    "open /dashboard",
+    "check text of #open-tickets"
+   ],
+   "network": [
+    "GET metrics.app.test/v1/beat -> net::ERR_ABORTED",
+    "GET /api/stats -> 502 Bad Gateway",
+    "GET /api/activity -> 200 {\"entries\":[\"Oak booked\",\"Elm released\",\"Fir cleaned\"]}"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+    "GET /api/stats failed with 502"
+   ],
+   "attempts": [
+    "fail",
+    "pass",
+    "fail"
+   ]
+  },
+  {
+   "id": "8efe088028a7",
+   "title": "a new booking is saved and listed",
+   "error": "#flash: expected 'Booking saved', received 'Could not save' after 2000ms",
+   "stack": "at test (tests.mjs:16:11)",
+   "code": "await page.locator('#title').fill('Design review')\nawait page.locator('#date').fill('2027-03-02')\nawait page.locator('#accept').click()\nawait page.locator('#save').click()\nawait expect(page.locator('#flash')).toHaveText('Booking saved')",
+   "steps": [
+    "count #list li",
+    "fill #title",
+    "fill #date",
+    "click #accept",
+    "click #save",
+    "check text of #flash"
+   ],
+   "network": [
+    "GET metrics.app.test/v1/beat -> net::ERR_BLOCKED_BY_CLIENT.Inspector",
+    "GET /api/bookings -> 200 {\"bookings\":[{\"id\":\"b1\",\"title\":\"Kickoff\",\"date\":\"2027-03-0…",
+    "POST /api/bookings -> net::ERR_TIMED_OUT"
+   ],
+   "console": [
+    "Failed to load resource: net::ERR_TIMED_OUT",
+    "POST /api/bookings: Failed to fetch"
+   ],
+   "attempts": [
+    "pass",
+    "fail",
+    "pass"
+   ]
+  },
+  {
+   "id": "95527ba63ba0",
+   "title": "large filter keeps the two large rooms",
+   "error": ".room: expected 2, received 1 after 2000ms",
+   "stack": "at test (tests.mjs:29:13)",
+   "code": "await page.goto('/rooms')\nawait expect(page.locator('.room')).toHaveCount(4)\nawait page.locator('#filter-small').click()\nawait expect(page.locator('.room')).toHaveCount(2)",
+   "steps": [
+    "open /rooms",
+    "count .room",
+    "click #filter-small",
+    "count .room"
+   ],
+   "network": [
+    "GET metrics.app.test/v1/beat -> net::ERR_ABORTED",
+    "GET /api/rooms -> 200 {\"rooms\":[{\"id\":\"oak\",\"name\":\"Oak\",\"size\":\"large\",\"rate\":40…"
+   ],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "a2728e72de2b",
+   "title": "inviting a colleague adds them to the team",
+   "error": "#members li: expected 3, received 0 after 2000ms",
+   "stack": "at test (tests.mjs:19:32)",
+   "code": "await page.goto('/team')\nawait expect(page.locator('#members li')).toHaveCount(3)",
+   "steps": [
+    "open /team",
+    "count #members li"
+   ],
+   "network": [
+    "GET metrics.app.test/v1/beat -> net::ERR_BLOCKED_BY_CLIENT.Inspector",
+    "GET /api/team -> 504 Gateway Timeout"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 504 (Gateway Timeout)",
+    "GET /api/team failed with 504"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "af9d7dcc45e2",
+   "title": "Saturday adds a 25% surcharge to the €40.00 Oak rate",
+   "error": "#rate-oak: expected '€50.00/h', received '€50/h' after 2000ms",
+   "stack": "at test (tests.mjs:38:13)",
+   "code": "await page.goto('/rooms')\nawait expect(page.locator('.room')).toHaveCount(4)\nawait page.locator('#day-sat').click()\nawait expect(page.locator('#rate-oak')).toHaveText('€50.00/h')",
+   "steps": [
+    "open /rooms",
+    "count .room",
+    "click #day-sat",
+    "check text of #rate-oak"
+   ],
+   "network": [
+    "GET /api/rooms -> 200 {\"rooms\":[{\"id\":\"oak\",\"name\":\"Oak\",\"size\":\"large\",\"rate\":40…",
+    "GET metrics.app.test/v1/beat -> net::ERR_ABORTED"
+   ],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "b8c79bbfccbf",
+   "title": "cancelling the only booking empties the list",
+   "error": "#list li: expected 0, received 1 after 2000ms",
+   "stack": "at test (tests.mjs:54:13)",
+   "code": "await page.goto('/bookings')\nawait page.locator('li[data-id=\"b1\"] button').click()\nawait expect(page.locator('#list li')).toHaveCount(0)",
+   "steps": [
+    "open /bookings",
+    "click li[data-id=\"b1\"] button",
+    "count #list li"
+   ],
+   "network": [
+    "GET metrics.app.test/v1/beat -> 503 collector busy",
+    "GET /api/bookings -> 200 {\"bookings\":[{\"id\":\"b1\",\"title\":\"Kickoff\",\"date\":\"2027-03-0…",
+    "DELETE /api/bookings/b1 -> 500 {\"reason\":\"Cannot read property of undefined (booking.owner…"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "DELETE /api/bookings/b1 failed with 500"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "pass"
+   ]
+  },
+  {
+   "id": "c02e0df25e8d",
+   "title": "the Friday slot can be booked",
+   "error": "#flash: expected 'Booking saved', received 'Could not save' after 2000ms",
+   "stack": "at test (tests.mjs:16:11)",
+   "code": "await page.locator('#title').fill('Retro')\nawait page.locator('#date').fill('2027-03-05')\nawait page.locator('#accept').click()\nawait page.locator('#save').click()\nawait expect(page.locator('#flash')).toHaveText('Booking saved')",
+   "steps": [
+    "count #list li",
+    "fill #title",
+    "fill #date",
+    "click #accept",
+    "click #save",
+    "check text of #flash"
+   ],
+   "network": [
+    "GET metrics.app.test/v1/beat -> net::ERR_ABORTED",
+    "GET /api/bookings -> 200 {\"bookings\":[{\"id\":\"b1\",\"title\":\"Kickoff\",\"date\":\"2027-03-0…",
+    "POST /api/bookings -> net::ERR_TIMED_OUT"
+   ],
+   "console": [
+    "Failed to load resource: net::ERR_TIMED_OUT",
+    "POST /api/bookings: Failed to fetch"
+   ],
+   "attempts": [
+    "pass",
+    "fail",
+    "pass"
+   ]
+  },
+  {
+   "id": "caedd1bec3ef",
+   "title": "dark theme can be selected",
+   "error": "locator.click: Error: strict mode violation: locator('.theme') resolved to 2 elements:;   - waiting for locator('.theme')",
+   "stack": "at test (tests.mjs:130:13)",
+   "code": "await page.goto('/settings')\nawait expect(page.locator('#display')).toHaveValue('Robin')\nawait page.locator('.theme').click()",
+   "steps": [
+    "open /settings",
+    "check value of #display",
+    "click .theme"
+   ],
+   "network": [
+    "GET metrics.app.test/v1/beat -> 503 collector busy",
+    "GET /api/profile -> 200 {\"name\":\"Robin\",\"timezone\":\"Europe/Berlin\"}"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "d8fbf3dd557c",
+   "title": "amount due is €156.00 of invoices plus €30.00 tax",
+   "error": "#due: expected '€186.00', received '€186' after 2000ms",
+   "stack": "at test (tests.mjs:82:13)",
+   "code": "await page.goto('/billing')\nawait expect(page.locator('#due')).toHaveText('€186.00')",
+   "steps": [
+    "open /billing",
+    "check text of #due"
+   ],
+   "network": [
+    "GET metrics.app.test/v1/beat -> 503 collector busy",
+    "GET /api/invoices -> 200 {\"paid\":false,\"tax\":30,\"invoices\":[{\"ref\":\"INV-7\",\"amount\":…"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "dcf8cf1c548f",
+   "title": "invoices can be exported",
+   "error": "#export-status: expected 'Export ready', received 'Export failed' after 2000ms",
+   "stack": "at test (tests.mjs:97:13)",
+   "code": "await page.goto('/billing')\nawait page.locator('#export').click()\nawait expect(page.locator('#export-status')).toHaveText('Export ready')",
+   "steps": [
+    "open /billing",
+    "click #export",
+    "check text of #export-status"
+   ],
+   "network": [
+    "GET metrics.app.test/v1/beat -> net::ERR_BLOCKED_BY_CLIENT.Inspector",
+    "GET /api/invoices -> 200 {\"paid\":false,\"tax\":30,\"invoices\":[{\"ref\":\"INV-7\",\"amount\":…",
+    "GET files.app.test/export -> net::ERR_NAME_NOT_RESOLVED"
+   ],
+   "console": [
+    "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+    "GET http://files.app.test/export: Failed to fetch"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "de785637a551",
+   "title": "a new booking is saved and listed",
+   "error": "#flash: expected 'Booking saved', received 'Terms must be accepted' after 2000ms",
+   "stack": "at test (tests.mjs:16:11)",
+   "code": "await expect(page.locator('#list li')).toHaveCount(1)\nawait page.locator('#title').fill('Design review')\nawait page.locator('#date').fill('2027-03-02')\nawait page.locator('#save').click()\nawait expect(page.locator('#flash')).toHaveText('Booking saved')",
+   "steps": [
+    "open /bookings",
+    "count #list li",
+    "fill #title",
+    "fill #date",
+    "click #save",
+    "check text of #flash"
+   ],
+   "network": [
+    "GET /api/bookings -> 200 {\"bookings\":[{\"id\":\"b1\",\"title\":\"Kickoff\",\"date\":\"2027-03-0…",
+    "GET metrics.app.test/v1/beat -> net::ERR_ABORTED",
+    "POST /api/bookings -> 422 {\"reason\":\"Terms must be accepted\"}"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)",
+    "POST /api/bookings failed with 422"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "e195ca7df8d2",
+   "title": "a booking without a title is rejected",
+   "error": "#flash: expected 'Title is required', received 'Could not save' after 2000ms",
+   "stack": "at test (tests.mjs:61:13)",
+   "code": "await page.goto('/bookings')\nawait expect(page.locator('#list li')).toHaveCount(1)\nawait page.locator('#accept').click()\nawait page.locator('#save').click()\nawait expect(page.locator('#flash')).toHaveText('Title is required')",
+   "steps": [
+    "open /bookings",
+    "count #list li",
+    "click #accept",
+    "click #save",
+    "check text of #flash"
+   ],
+   "network": [
+    "GET metrics.app.test/v1/beat -> net::ERR_BLOCKED_BY_CLIENT.Inspector",
+    "GET /api/bookings -> 200 {\"bookings\":[{\"id\":\"b1\",\"title\":\"Kickoff\",\"date\":\"2027-03-0…",
+    "POST /api/bookings -> net::ERR_TIMED_OUT"
+   ],
+   "console": [
+    "Failed to load resource: net::ERR_TIMED_OUT",
+    "POST /api/bookings: Failed to fetch"
+   ],
+   "attempts": [
+    "pass",
+    "fail",
+    "pass"
+   ]
+  },
+  {
+   "id": "ef821ac72b62",
+   "title": "Saturday adds a 25% surcharge to the €40.00 Oak rate",
+   "error": "#rate-oak: expected '€50.00/h', received '€48.00/h' after 2000ms",
+   "stack": "at test (tests.mjs:38:13)",
+   "code": "await page.goto('/rooms')\nawait expect(page.locator('.room')).toHaveCount(4)\nawait page.locator('#day-sat').click()\nawait expect(page.locator('#rate-oak')).toHaveText('€50.00/h')",
+   "steps": [
+    "open /rooms",
+    "count .room",
+    "click #day-sat",
+    "check text of #rate-oak"
+   ],
+   "network": [
+    "GET metrics.app.test/v1/beat -> 503 collector busy",
+    "GET /api/rooms -> 200 {\"rooms\":[{\"id\":\"oak\",\"name\":\"Oak\",\"size\":\"large\",\"rate\":40…"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "f457418ccfc4",
+   "title": "team page lists three members",
+   "error": ".member: expected 3, received 0 after 2000ms",
+   "stack": "at test (tests.mjs:19:32)",
+   "code": "await page.goto('/team')\nawait expect(page.locator('.member')).toHaveCount(3)",
+   "steps": [
+    "open /team",
+    "count .member"
+   ],
+   "network": [
+    "GET /api/team -> 200 {\"members\":[{\"id\":\"ana\",\"name\":\"Ana\",\"role\":\"Member\"},{\"id\"…",
+    "GET metrics.app.test/v1/beat -> net::ERR_ABORTED"
+   ],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "f4ed6f149941",
+   "title": "dashboard lists recent activity",
+   "error": "#activity li: expected 3, received 0 after 2000ms",
+   "stack": "at test (tests.mjs:73:13)",
+   "code": "await page.goto('/dashboard')\nawait expect(page.locator('#activity li')).toHaveCount(3)",
+   "steps": [
+    "open /dashboard",
+    "count #activity li"
+   ],
+   "network": [
+    "GET metrics.app.test/v1/beat -> net::ERR_ABORTED",
+    "GET /api/stats -> 200 {\"occupancy\":62,\"tickets\":3}"
+   ],
+   "console": [
+    "[ui] date-picker v1 is deprecated",
+    "Uncaught Cannot read properties of undefined (reading 'mount')"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "f95be12df80f",
+   "title": "paying all invoices clears the amount due",
+   "error": "#invoices tr: expected 3, received 0 after 2000ms",
+   "stack": "at test (tests.mjs:90:13)",
+   "code": "await page.goto('/billing')\nawait expect(page.locator('#invoices tr')).toHaveCount(3)",
+   "steps": [
+    "open /billing",
+    "count #invoices tr"
+   ],
+   "network": [
+    "GET /api/invoices -> 503 {\"reason\":\"Database connection pool exhausted\"}",
+    "GET metrics.app.test/v1/beat -> net::ERR_ABORTED"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "GET /api/invoices failed with 503"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "faa34ce45c35",
+   "title": "inviting a colleague adds them to the team",
+   "error": "#team-flash: expected 'Invitation sent', received 'Enter a valid email' after 2000ms",
+   "stack": "at test (tests.mjs:108:13)",
+   "code": "await page.goto('/team')\nawait expect(page.locator('#members li')).toHaveCount(3)\nawait page.locator('#email').fill('sam.example.test')\nawait page.locator('#invite').click()\nawait expect(page.locator('#team-flash')).toHaveText('Invitation sent')",
+   "steps": [
+    "open /team",
+    "count #members li",
+    "fill #email",
+    "click #invite",
+    "check text of #team-flash"
+   ],
+   "network": [
+    "GET metrics.app.test/v1/beat -> 503 collector busy",
+    "GET /api/team -> 200 {\"members\":[{\"id\":\"ana\",\"name\":\"Ana\",\"role\":\"Member\"},{\"id\"…",
+    "POST /api/team/invite -> 422 {\"reason\":\"Enter a valid email\"}"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)",
+    "POST /api/team/invite failed with 422"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "fece3b1d0ddb",
+   "title": "the Friday slot can be booked",
+   "error": "#flash: expected 'Booking saved', received 'Terms must be accepted' after 2000ms",
+   "stack": "at test (tests.mjs:16:11)",
+   "code": "await expect(page.locator('#list li')).toHaveCount(1)\nawait page.locator('#title').fill('Retro')\nawait page.locator('#date').fill('2027-03-05')\nawait page.locator('#save').click()\nawait expect(page.locator('#flash')).toHaveText('Booking saved')",
+   "steps": [
+    "open /bookings",
+    "count #list li",
+    "fill #title",
+    "fill #date",
+    "click #save",
+    "check text of #flash"
+   ],
+   "network": [
+    "GET metrics.app.test/v1/beat -> net::ERR_ABORTED",
+    "GET /api/bookings -> 200 {\"bookings\":[{\"id\":\"b1\",\"title\":\"Kickoff\",\"date\":\"2027-03-0…",
+    "POST /api/bookings -> 422 {\"reason\":\"Terms must be accepted\"}"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)",
+    "POST /api/bookings failed with 422"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "fed0fbe12d29",
+   "title": "rooms page offers the booking action",
+   "error": ".room: expected 4, received 0 after 2000ms",
+   "stack": "at test (tests.mjs:6:11)",
+   "code": "await page.goto('/rooms')\nawait expect(page.locator('.room')).toHaveCount(4)",
+   "steps": [
+    "open /rooms",
+    "count .room"
+   ],
+   "network": [
+    "GET /assets/rooms.js -> net::ERR_CONNECTION_RESET",
+    "GET metrics.app.test/v1/beat -> 503 collector busy"
+   ],
+   "console": [
+    "[ui] date-picker v1 is deprecated",
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  }
+ ]
+}

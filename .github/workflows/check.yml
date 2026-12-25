@@ -17,8 +17,13 @@ jobs:
       - run: npm run verify
       - run: npx playwright install --with-deps chromium
       - run: node tools/check-demo.mjs
+      - run: node tools/check-challenge.mjs
+      - run: npm ci --prefix challenge/upstream --ignore-scripts --no-audit
+      - run: node challenge/upstream.mjs work/upstream
+      - run: git diff --no-index --exit-code records/upstream/evidence.json work/upstream/evidence.json
       - name: Replay controlled browser failures without calling a model
         if: github.event_name == 'workflow_dispatch'
         run: |
           npm run collect -- dev work/dev
           npm run collect -- eval work/eval
+          node challenge/lab.mjs work/challenge

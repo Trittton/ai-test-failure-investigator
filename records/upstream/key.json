@@ -1,0 +1,22 @@
+{
+ "cases": [
+  {
+   "id": "unsupported-year-token",
+   "ids": [
+    "105aa34f08",
+    "d6d70da1c2"
+   ],
+   "cause": "product",
+   "summary": "Formatting renders the unsupported token Y as the time zone offset instead of leaving it literal."
+  },
+  {
+   "id": "interval-bound-ordering",
+   "ids": [
+    "a591ee2dcc",
+    "208dc852de"
+   ],
+   "cause": "product",
+   "summary": "areIntervalsOverlapping orders interval bounds lexicographically, so bounds with different digit counts are swapped."
+  }
+ ]
+}
