@@ -1,0 +1,754 @@
+{
+ "schema": 1,
+ "items": [
+  {
+   "id": "028bee8695",
+   "title": "changed quantity survives reload",
+   "error": "page.fill: Timeout 1500ms exceeded.;   - waiting for locator('#qty-p1')",
+   "stack": "at run (tests.mjs:103:15)",
+   "code": "await expect(page.locator('#badge')).toHaveText('1')\nawait page.goto('/cart')\nawait page.fill('#qty-p1', '3')",
+   "steps": [
+    "open /",
+    "click #add-p1",
+    "check text of #badge",
+    "open /cart",
+    "fill #qty-p1"
+   ],
+   "network": [
+    "GET /cart.js -> net::ERR_CONNECTION_RESET",
+    "GET /api/me -> 200 {\"name\":null}",
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p1\",\"name\":\"Canvas Tote\",\"qty\":1}],\"subtotal\":1800,\"discount\":0,\"deliver…"
+   ],
+   "console": [
+    "Failed to load resource: net::ERR_CONNECTION_RESET"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "05267476aa",
+   "title": "paid order appears in history",
+   "error": "#confirm: expected /^Order A-\\d+ confirmed$/, received '' after 1500ms",
+   "stack": "at placeOrder (tests.mjs:29:11)\nat run (tests.mjs:183:7)",
+   "code": "await page.click('#place')\nawait page.fill('#address', '12 Harbour Street, Copenhagen')\nawait expect(page.locator('#confirm')).toHaveText(/^Order A-\\d+ confirmed$/)",
+   "steps": [
+    "check text of #badge",
+    "open /checkout",
+    "click #place",
+    "fill #address",
+    "check text of #confirm"
+   ],
+   "network": [
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p2\",\"name\":\"Steel Bottle\",\"qty\":1}],\"subtotal\":2450,\"discount\":0,\"delive…",
+    "GET /api/profile -> 200 {\"address\":\"\"}",
+    "POST /api/orders -> 400 {\"reason\":\"Address is required\"}"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "POST /api/orders returned 400"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "22ce132eec",
+   "title": "coupon reduces the total",
+   "error": "#status: expected 'Coupon applied', received 'Database connection pool exhausted' after 1500ms",
+   "stack": "at run (tests.mjs:149:15)",
+   "code": "await page.fill('#coupon', 'SAVE10')\nawait page.click('#apply')\nawait expect(page.locator('#status')).toHaveText('Coupon applied')",
+   "steps": [
+    "check text of #badge",
+    "open /cart",
+    "fill #coupon",
+    "click #apply",
+    "check text of #status"
+   ],
+   "network": [
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p3\",\"name\":\"Desk Lamp\",\"qty\":1}],\"subtotal\":3900,\"discount\":0,\"delivery\"…",
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p3\",\"name\":\"Desk Lamp\",\"qty\":1}],\"subtotal\":3900,\"discount\":0,\"delivery\"…",
+    "POST /api/coupon -> 503 {\"reason\":\"Database connection pool exhausted\"}"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "POST /api/coupon returned 503"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "2498e37d93",
+   "title": "cart total includes delivery fee",
+   "error": "#subtotal: expected '€24.50', received '€24.5' after 1500ms",
+   "stack": "at run (tests.mjs:127:15)",
+   "code": "await expect(page.locator('#badge')).toHaveText('1')\nawait page.goto('/cart')\nawait expect(page.locator('#subtotal')).toHaveText('€24.50')",
+   "steps": [
+    "open /",
+    "click #add-p2",
+    "check text of #badge",
+    "open /cart",
+    "check text of #subtotal"
+   ],
+   "network": [
+    "GET /api/me -> 200 {\"name\":null}",
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p2\",\"name\":\"Steel Bottle\",\"qty\":1}],\"subtotal\":2450,\"discount\":0,\"delive…",
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p2\",\"name\":\"Steel Bottle\",\"qty\":1}],\"subtotal\":2450,\"discount\":0,\"delive…"
+   ],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "2683ab8df7",
+   "title": "product page shows price and stock",
+   "error": "#stock: expected 'In stock: 8', received 'Stock unavailable' after 1500ms",
+   "stack": "at run (tests.mjs:46:15)",
+   "code": "await page.goto('/product?id=p2')\nawait expect(page.locator('#price')).toHaveText('€24.50')\nawait expect(page.locator('#stock')).toHaveText('In stock: 8')",
+   "steps": [
+    "open /product?id=p2",
+    "check text of #price",
+    "check text of #stock"
+   ],
+   "network": [
+    "GET /api/cart -> 200 {\"lines\":[],\"subtotal\":0,\"discount\":0,\"delivery\":0,\"total\":0}",
+    "GET inventory.shop.test/stock/p2 -> net::ERR_NAME_NOT_RESOLVED",
+    "GET /api/products/p2 -> 200 {\"id\":\"p2\",\"price\":2450}"
+   ],
+   "console": [
+    "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+    "GET http://inventory.shop.test/stock/p2 failed: Failed to fetch"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "2e28cd0e83",
+   "title": "checkout confirms the order",
+   "error": "#confirm: expected /^Order A-\\d+ confirmed$/, received '' after 1500ms",
+   "stack": "at run (tests.mjs:167:15)",
+   "code": "await page.click('#place')\nawait page.fill('#address', '12 Harbour Street, Copenhagen')\nawait expect(page.locator('#confirm')).toHaveText(/^Order A-\\d+ confirmed$/)",
+   "steps": [
+    "check text of #badge",
+    "open /checkout",
+    "click #place",
+    "fill #address",
+    "check text of #confirm"
+   ],
+   "network": [
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p1\",\"name\":\"Canvas Tote\",\"qty\":1}],\"subtotal\":1800,\"discount\":0,\"deliver…",
+    "GET /api/profile -> 200 {\"address\":\"\"}",
+    "POST /api/orders -> 400 {\"reason\":\"Address is required\"}"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "POST /api/orders returned 400"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "3f6b6300a6",
+   "title": "checkout requires an address",
+   "error": "#checkout-error: expected 'Address is required', received '' after 1500ms",
+   "stack": "at run (tests.mjs:177:15)",
+   "code": "await page.goto('/checkout')\nawait page.click('#place')\nawait expect(page.locator('#checkout-error')).toHaveText('Address is required')",
+   "steps": [
+    "click #add-p1",
+    "check text of #badge",
+    "open /checkout",
+    "click #place",
+    "check text of #checkout-error"
+   ],
+   "network": [
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p1\",\"name\":\"Canvas Tote\",\"qty\":1}],\"subtotal\":1800,\"discount\":0,\"deliver…",
+    "GET /api/profile -> 200 {\"address\":\"\"}",
+    "POST /api/orders -> 201 {\"id\":\"A-1001\",\"total\":2299}"
+   ],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "471038db9d",
+   "title": "saved address is kept",
+   "error": "#address: expected '12 Harbour Street, Copenhagen', received '12 Harbour Street, C' after 1500ms",
+   "stack": "at run (tests.mjs:207:15)",
+   "code": "await expect(page.locator('#saved')).toHaveText('Saved')\nawait page.reload()\nawait expect(page.locator('#address')).toHaveValue('12 Harbour Street, Copenhagen')",
+   "steps": [
+    "fill #address",
+    "click #save",
+    "check text of #saved",
+    "reload",
+    "check value of #address"
+   ],
+   "network": [
+    "GET /api/me -> 200 {\"name\":\"Dana\"}",
+    "GET /api/cart -> 200 {\"lines\":[],\"subtotal\":0,\"discount\":0,\"delivery\":0,\"total\":0}",
+    "GET /api/profile -> 200 {\"address\":\"12 Harbour Street, C\"}"
+   ],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "47296fcea3",
+   "title": "catalog lists current prices",
+   "error": "#price-p1: expected '€18.00', received '€18' after 1500ms",
+   "stack": "at run (tests.mjs:37:15)",
+   "code": "await page.goto('/')\nawait expect(page.locator('#price-p1')).toHaveText('€18.00')",
+   "steps": [
+    "open /",
+    "check text of #price-p1"
+   ],
+   "network": [
+    "GET /api/me -> 200 {\"name\":null}",
+    "GET /api/cart -> 200 {\"lines\":[],\"subtotal\":0,\"discount\":0,\"delivery\":0,\"total\":0}",
+    "GET /api/products -> 200 {\"items\":[{\"id\":\"p1\",\"name\":\"Canvas Tote\",\"price\":1800},{\"id\":\"p2\",\"name\":\"Steel Bottle\",…"
+   ],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "4f249521c4",
+   "title": "removed line leaves the cart",
+   "error": "page.click: Timeout 1500ms exceeded.;   - waiting for locator('#remove-p1')",
+   "stack": "at run (tests.mjs:116:15)",
+   "code": "await expect(page.locator('#badge')).toHaveText('2')\nawait page.goto('/cart')\nawait page.click('#remove-p1')",
+   "steps": [
+    "open /",
+    "click #add-p4",
+    "check text of #badge",
+    "open /cart",
+    "click #remove-p1"
+   ],
+   "network": [
+    "GET /cart.js -> net::ERR_CONNECTION_RESET",
+    "GET /api/me -> 200 {\"name\":null}",
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p1\",\"name\":\"Canvas Tote\",\"qty\":1},{\"id\":\"p4\",\"name\":\"Notebook Set\",\"qty\"…"
+   ],
+   "console": [
+    "Failed to load resource: net::ERR_CONNECTION_RESET"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "57b6a42d0b",
+   "title": "large orders ship free",
+   "error": "#delivery: expected '€0.00', received '€0' after 1500ms",
+   "stack": "at run (tests.mjs:138:15)",
+   "code": "await expect(page.locator('#badge')).toHaveText('2')\nawait page.goto('/cart')\nawait expect(page.locator('#delivery')).toHaveText('€0.00')",
+   "steps": [
+    "open /",
+    "click #add-p3",
+    "check text of #badge",
+    "open /cart",
+    "check text of #delivery"
+   ],
+   "network": [
+    "GET /api/me -> 200 {\"name\":null}",
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p3\",\"name\":\"Desk Lamp\",\"qty\":2}],\"subtotal\":7800,\"discount\":0,\"delivery\"…",
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p3\",\"name\":\"Desk Lamp\",\"qty\":2}],\"subtotal\":7800,\"discount\":0,\"delivery\"…"
+   ],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "5c14f98ba6",
+   "title": "coupon reduces the total",
+   "error": "#status: expected 'Coupon applied', received '' after 1500ms",
+   "stack": "at run (tests.mjs:149:15)",
+   "code": "await page.fill('#coupon', 'SAVE10')\nawait page.click('#apply')\nawait expect(page.locator('#status')).toHaveText('Coupon applied')",
+   "steps": [
+    "check text of #badge",
+    "open /cart",
+    "fill #coupon",
+    "click #apply",
+    "check text of #status"
+   ],
+   "network": [
+    "GET /cart.js -> net::ERR_CONNECTION_RESET",
+    "GET /api/me -> 200 {\"name\":null}",
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p3\",\"name\":\"Desk Lamp\",\"qty\":1}],\"subtotal\":3900,\"discount\":0,\"delivery\"…"
+   ],
+   "console": [
+    "Failed to load resource: net::ERR_CONNECTION_RESET"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "7588793571",
+   "title": "large orders ship free",
+   "error": "#delivery: expected '€0.00', received '<element not found>' after 1500ms",
+   "stack": "at run (tests.mjs:138:15)",
+   "code": "await expect(page.locator('#badge')).toHaveText('2')\nawait page.goto('/cart')\nawait expect(page.locator('#delivery')).toHaveText('€0.00')",
+   "steps": [
+    "open /",
+    "click #add-p3",
+    "check text of #badge",
+    "open /cart",
+    "check text of #delivery"
+   ],
+   "network": [
+    "GET /cart.js -> net::ERR_CONNECTION_RESET",
+    "GET /api/me -> 200 {\"name\":null}",
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p3\",\"name\":\"Desk Lamp\",\"qty\":2}],\"subtotal\":7800,\"discount\":0,\"delivery\"…"
+   ],
+   "console": [
+    "Failed to load resource: net::ERR_CONNECTION_RESET"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "7d9d18b828",
+   "title": "checkout confirms the order",
+   "error": "#confirm: expected 'Order A-1001 confirmed', received 'Order A-1002 confirmed' after 1500ms",
+   "stack": "at run (tests.mjs:167:15)",
+   "code": "await page.fill('#address', '12 Harbour Street, Copenhagen')\nawait page.click('#place')\nawait expect(page.locator('#confirm')).toHaveText('Order A-1001 confirmed')",
+   "steps": [
+    "check text of #badge",
+    "open /checkout",
+    "fill #address",
+    "click #place",
+    "check text of #confirm"
+   ],
+   "network": [
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p1\",\"name\":\"Canvas Tote\",\"qty\":1}],\"subtotal\":1800,\"discount\":0,\"deliver…",
+    "GET /api/profile -> 200 {\"address\":\"\"}",
+    "POST /api/orders -> 201 {\"id\":\"A-1002\",\"total\":2299}"
+   ],
+   "console": [],
+   "attempts": [
+    "pass",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "837db10ff6",
+   "title": "empty cart is explained",
+   "error": "#empty: expected 'Your basket is empty', received 'Your cart is empty' after 1500ms",
+   "stack": "at run (tests.mjs:158:15)",
+   "code": "await page.goto('/cart')\nawait expect(page.locator('#empty')).toHaveText('Your basket is empty')",
+   "steps": [
+    "open /cart",
+    "check text of #empty"
+   ],
+   "network": [
+    "GET /api/me -> 200 {\"name\":null}",
+    "GET /api/cart -> 200 {\"lines\":[],\"subtotal\":0,\"discount\":0,\"delivery\":0,\"total\":0}",
+    "GET /api/cart -> 200 {\"lines\":[],\"subtotal\":0,\"discount\":0,\"delivery\":0,\"total\":0}"
+   ],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "8559f28c2e",
+   "title": "search narrows the catalog",
+   "error": ".card: expected 1, received 0 after 1500ms",
+   "stack": "at run (tests.mjs:56:15)",
+   "code": "await page.fill('#search', 'lamp')\nawait page.click('#search-btn')\nawait expect(page.locator('.card')).toHaveCount(1)",
+   "steps": [
+    "open /",
+    "count .card",
+    "fill #search",
+    "click #search-btn",
+    "count .card"
+   ],
+   "network": [
+    "GET /api/cart -> 200 {\"lines\":[],\"subtotal\":0,\"discount\":0,\"delivery\":0,\"total\":0}",
+    "GET /api/products -> 200 {\"items\":[{\"id\":\"p1\",\"name\":\"Canvas Tote\",\"price\":1800},{\"id\":\"p2\",\"name\":\"Steel Bottle\",…",
+    "GET /api/products?q=lamp -> net::ERR_TIMED_OUT"
+   ],
+   "console": [
+    "Failed to load resource: net::ERR_TIMED_OUT",
+    "GET /api/products?q=lamp failed: Failed to fetch"
+   ],
+   "attempts": [
+    "pass",
+    "fail",
+    "pass"
+   ]
+  },
+  {
+   "id": "878fa2dd66",
+   "title": "empty cart is explained",
+   "error": "#empty: expected 'Your cart is empty', received '<element not found>' after 1500ms",
+   "stack": "at run (tests.mjs:158:15)",
+   "code": "await page.goto('/cart')\nawait expect(page.locator('#empty')).toHaveText('Your cart is empty')",
+   "steps": [
+    "open /cart",
+    "check text of #empty"
+   ],
+   "network": [
+    "GET /cart.js -> net::ERR_CONNECTION_RESET",
+    "GET /api/me -> 200 {\"name\":null}",
+    "GET /api/cart -> 200 {\"lines\":[],\"subtotal\":0,\"discount\":0,\"delivery\":0,\"total\":0}"
+   ],
+   "console": [
+    "Failed to load resource: net::ERR_CONNECTION_RESET"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "90c000fce4",
+   "title": "checkout prefills the saved address",
+   "error": "#saved: expected 'Saved', received 'Request failed (504)' after 1500ms",
+   "stack": "at run (tests.mjs:217:15)",
+   "code": "await page.fill('#address', '12 Harbour Street, Copenhagen')\nawait page.click('#save')\nawait expect(page.locator('#saved')).toHaveText('Saved')",
+   "steps": [
+    "check text of #greeting",
+    "open /profile",
+    "fill #address",
+    "click #save",
+    "check text of #saved"
+   ],
+   "network": [
+    "GET /api/cart -> 200 {\"lines\":[],\"subtotal\":0,\"discount\":0,\"delivery\":0,\"total\":0}",
+    "GET /api/profile -> 504 Gateway Timeout",
+    "PUT /api/profile -> 504 Gateway Timeout"
+   ],
+   "console": [
+    "GET /api/profile returned 504",
+    "PUT /api/profile returned 504"
+   ],
+   "attempts": [
+    "fail",
+    "pass",
+    "fail"
+   ]
+  },
+  {
+   "id": "94b22ea737",
+   "title": "removed line leaves the cart",
+   "error": "#qty-p4: expected true, received false after 1500ms",
+   "stack": "at run (tests.mjs:119:15)",
+   "code": "await expect(page.locator('#status')).toHaveText('Item removed')\nawait expect(page.locator('.line')).toHaveCount(1)\nawait expect(page.locator('#qty-p4')).toBeVisible()",
+   "steps": [
+    "open /cart",
+    "click #remove-p1",
+    "check text of #status",
+    "count .line",
+    "check #qty-p4 is visible"
+   ],
+   "network": [
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p1\",\"name\":\"Canvas Tote\",\"qty\":1},{\"id\":\"p4\",\"name\":\"Notebook Set\",\"qty\"…",
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p1\",\"name\":\"Canvas Tote\",\"qty\":1},{\"id\":\"p4\",\"name\":\"Notebook Set\",\"qty\"…",
+    "DELETE /api/cart -> 200 {\"lines\":[{\"id\":\"p1\",\"name\":\"Canvas Tote\",\"qty\":1}],\"subtotal\":1800,\"discount\":0,\"deliver…"
+   ],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "a6803d6c09",
+   "title": "checkout prefills the saved address",
+   "error": "#address: expected '12 Harbour Street, Copenhagen', received '12 Harbour Street, C' after 1500ms",
+   "stack": "at run (tests.mjs:219:15)",
+   "code": "await expect(page.locator('#saved')).toHaveText('Saved')\nawait page.goto('/checkout')\nawait expect(page.locator('#address')).toHaveValue('12 Harbour Street, Copenhagen')",
+   "steps": [
+    "fill #address",
+    "click #save",
+    "check text of #saved",
+    "open /checkout",
+    "check value of #address"
+   ],
+   "network": [
+    "GET /api/me -> 200 {\"name\":\"Dana\"}",
+    "GET /api/cart -> 200 {\"lines\":[],\"subtotal\":0,\"discount\":0,\"delivery\":0,\"total\":0}",
+    "GET /api/profile -> 200 {\"address\":\"12 Harbour Street, C\"}"
+   ],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "adb1707aa1",
+   "title": "coupon reduces the total",
+   "error": "#discount: expected '-€3.90', received '-€3.9' after 1500ms",
+   "stack": "at run (tests.mjs:150:15)",
+   "code": "await page.click('#apply')\nawait expect(page.locator('#status')).toHaveText('Coupon applied')\nawait expect(page.locator('#discount')).toHaveText('-€3.90')",
+   "steps": [
+    "open /cart",
+    "fill #coupon",
+    "click #apply",
+    "check text of #status",
+    "check text of #discount"
+   ],
+   "network": [
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p3\",\"name\":\"Desk Lamp\",\"qty\":1}],\"subtotal\":3900,\"discount\":0,\"delivery\"…",
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p3\",\"name\":\"Desk Lamp\",\"qty\":1}],\"subtotal\":3900,\"discount\":0,\"delivery\"…",
+    "POST /api/coupon -> 200 {\"lines\":[{\"id\":\"p3\",\"name\":\"Desk Lamp\",\"qty\":1}],\"subtotal\":3900,\"discount\":390,\"deliver…"
+   ],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "b2652827b5",
+   "title": "product page shows price and stock",
+   "error": "#price: expected '€24.50', received '€24.5' after 1500ms",
+   "stack": "at run (tests.mjs:45:15)",
+   "code": "await page.goto('/product?id=p2')\nawait expect(page.locator('#price')).toHaveText('€24.50')",
+   "steps": [
+    "open /product?id=p2",
+    "check text of #price"
+   ],
+   "network": [
+    "GET /api/cart -> 200 {\"lines\":[],\"subtotal\":0,\"discount\":0,\"delivery\":0,\"total\":0}",
+    "GET inventory.shop.test/stock/p2 -> 200 {\"count\":8}",
+    "GET /api/products/p2 -> 200 {\"id\":\"p2\",\"price\":2450}"
+   ],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "ba71bf8bb0",
+   "title": "search narrows the catalog",
+   "error": ".card: expected 1, received 0 after 1500ms",
+   "stack": "at run (tests.mjs:56:15)",
+   "code": "await page.fill('#search', 'lamps')\nawait page.click('#search-btn')\nawait expect(page.locator('.card')).toHaveCount(1)",
+   "steps": [
+    "open /",
+    "count .card",
+    "fill #search",
+    "click #search-btn",
+    "count .card"
+   ],
+   "network": [
+    "GET /api/cart -> 200 {\"lines\":[],\"subtotal\":0,\"discount\":0,\"delivery\":0,\"total\":0}",
+    "GET /api/products -> 200 {\"items\":[{\"id\":\"p1\",\"name\":\"Canvas Tote\",\"price\":1800},{\"id\":\"p2\",\"name\":\"Steel Bottle\",…",
+    "GET /api/products?q=lamps -> 200 {\"items\":[]}"
+   ],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "bf3520d692",
+   "title": "cart is emptied after payment",
+   "error": "#empty: expected 'Your cart is empty', received '<element not found>' after 1500ms",
+   "stack": "at run (tests.mjs:195:15)",
+   "code": "await expect(page.locator('#confirm')).toHaveText(/^Order A-\\d+ confirmed$/)\nawait page.goto('/cart')\nawait expect(page.locator('#empty')).toHaveText('Your cart is empty')",
+   "steps": [
+    "fill #address",
+    "click #place",
+    "check text of #confirm",
+    "open /cart",
+    "check text of #empty"
+   ],
+   "network": [
+    "GET /cart.js -> net::ERR_CONNECTION_RESET",
+    "GET /api/me -> 200 {\"name\":\"Dana\"}",
+    "GET /api/cart -> 200 {\"lines\":[],\"subtotal\":0,\"discount\":0,\"delivery\":0,\"total\":0}"
+   ],
+   "console": [
+    "Failed to load resource: net::ERR_CONNECTION_RESET"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "c810cae70e",
+   "title": "cart is emptied after payment",
+   "error": "#confirm: expected /^Order A-\\d+ confirmed$/, received '' after 1500ms",
+   "stack": "at placeOrder (tests.mjs:29:11)\nat run (tests.mjs:193:7)",
+   "code": "await page.click('#place')\nawait page.fill('#address', '12 Harbour Street, Copenhagen')\nawait expect(page.locator('#confirm')).toHaveText(/^Order A-\\d+ confirmed$/)",
+   "steps": [
+    "check text of #badge",
+    "open /checkout",
+    "click #place",
+    "fill #address",
+    "check text of #confirm"
+   ],
+   "network": [
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p1\",\"name\":\"Canvas Tote\",\"qty\":1}],\"subtotal\":1800,\"discount\":0,\"deliver…",
+    "GET /api/profile -> 200 {\"address\":\"\"}",
+    "POST /api/orders -> 400 {\"reason\":\"Address is required\"}"
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "POST /api/orders returned 400"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "d100e9d184",
+   "title": "category filter shows office products",
+   "error": "#name-p3: expected true, received false after 1500ms",
+   "stack": "at run (tests.mjs:67:15)",
+   "code": "await page.click('#cat-home')\nawait expect(page.locator('.card')).toHaveCount(2)\nawait expect(page.locator('#name-p3')).toBeVisible()",
+   "steps": [
+    "open /",
+    "count .card",
+    "click #cat-home",
+    "count .card",
+    "check #name-p3 is visible"
+   ],
+   "network": [
+    "GET /api/cart -> 200 {\"lines\":[],\"subtotal\":0,\"discount\":0,\"delivery\":0,\"total\":0}",
+    "GET /api/products -> 200 {\"items\":[{\"id\":\"p1\",\"name\":\"Canvas Tote\",\"price\":1800},{\"id\":\"p2\",\"name\":\"Steel Bottle\",…",
+    "GET /api/products?category=home -> 200 {\"items\":[{\"id\":\"p1\",\"name\":\"Canvas Tote\",\"price\":1800},{\"id\":\"p2\",\"name\":\"Steel Bottle\",…"
+   ],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "f1960eaaeb",
+   "title": "saved address is kept",
+   "error": "#saved: expected 'Saved', received 'Request failed (504)' after 1500ms",
+   "stack": "at run (tests.mjs:205:15)",
+   "code": "await page.fill('#address', '12 Harbour Street, Copenhagen')\nawait page.click('#save')\nawait expect(page.locator('#saved')).toHaveText('Saved')",
+   "steps": [
+    "check text of #greeting",
+    "open /profile",
+    "fill #address",
+    "click #save",
+    "check text of #saved"
+   ],
+   "network": [
+    "GET /api/cart -> 200 {\"lines\":[],\"subtotal\":0,\"discount\":0,\"delivery\":0,\"total\":0}",
+    "GET /api/profile -> 504 Gateway Timeout",
+    "PUT /api/profile -> 504 Gateway Timeout"
+   ],
+   "console": [
+    "GET /api/profile returned 504",
+    "PUT /api/profile returned 504"
+   ],
+   "attempts": [
+    "fail",
+    "pass",
+    "fail"
+   ]
+  },
+  {
+   "id": "f39bf32658",
+   "title": "search narrows the catalog",
+   "error": ".card: expected 1, received 4 after 1500ms",
+   "stack": "at run (tests.mjs:56:15)",
+   "code": "await page.fill('#search', 'lamp')\nawait page.click('#search-btn')\nawait expect(page.locator('.card')).toHaveCount(1)",
+   "steps": [
+    "open /",
+    "count .card",
+    "fill #search",
+    "click #search-btn",
+    "count .card"
+   ],
+   "network": [
+    "GET /api/cart -> 200 {\"lines\":[],\"subtotal\":0,\"discount\":0,\"delivery\":0,\"total\":0}",
+    "GET /api/products -> 200 {\"items\":[{\"id\":\"p1\",\"name\":\"Canvas Tote\",\"price\":1800},{\"id\":\"p2\",\"name\":\"Steel Bottle\",…",
+    "GET /api/products?q=lamp -> 200 {\"items\":[{\"id\":\"p1\",\"name\":\"Canvas Tote\",\"price\":1800},{\"id\":\"p2\",\"name\":\"Steel Bottle\",…"
+   ],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "f6dab54c16",
+   "title": "cart total includes delivery fee",
+   "error": "#subtotal: expected '€24.50', received '<element not found>' after 1500ms",
+   "stack": "at run (tests.mjs:127:15)",
+   "code": "await expect(page.locator('#badge')).toHaveText('1')\nawait page.goto('/cart')\nawait expect(page.locator('#subtotal')).toHaveText('€24.50')",
+   "steps": [
+    "open /",
+    "click #add-p2",
+    "check text of #badge",
+    "open /cart",
+    "check text of #subtotal"
+   ],
+   "network": [
+    "GET /cart.js -> net::ERR_CONNECTION_RESET",
+    "GET /api/me -> 200 {\"name\":null}",
+    "GET /api/cart -> 200 {\"lines\":[{\"id\":\"p2\",\"name\":\"Steel Bottle\",\"qty\":1}],\"subtotal\":2450,\"discount\":0,\"delive…"
+   ],
+   "console": [
+    "Failed to load resource: net::ERR_CONNECTION_RESET"
+   ],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  }
+ ]
+}

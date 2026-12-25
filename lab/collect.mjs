@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Usage: node lab/collect.mjs <dev|eval> <output-directory>
+// Usage: node lab/collect.mjs <dev|eval> <output-directory> [--screens]
 import { createHash } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
@@ -10,6 +10,8 @@ import { DEV, EVAL } from './faults.mjs';
 
 const ATTEMPTS = 3;
 const TIMEOUT = 1500;
+const VIEWPORT = { width: 900, height: 560 }; // used only with --screens
+const SHOT_TIMEOUT = 5000;
 const SHOP_HOSTS = new Set([new URL(ORIGIN).host, new URL(INVENTORY).host]);
 
 const clip = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
@@ -72,11 +74,11 @@ function driver(page, log) {
   };
 }
 
-async function attempt(browser, name, fault, n) {
+async function attempt(browser, name, fault, n, screens) {
   const active = fault && (!fault.on || fault.on.includes(n));
   const handle = createShop(fault?.shop, n);
   const log = { code: [], steps: [], network: [], console: [] };
-  const context = await browser.newContext({ serviceWorkers: 'block' });
+  const context = await browser.newContext({ serviceWorkers: 'block', ...(screens && { viewport: VIEWPORT }) });
   try {
     await context.route('**/*', async (route) => {
       const request = route.request();
@@ -110,25 +112,28 @@ async function attempt(browser, name, fault, n) {
       await TESTS[name].run(driver(page, log), fault?.variant ?? {});
       return { passed: true };
     } catch (e) {
-      return {
-        passed: false,
-        evidence: {
-          title: TESTS[name].title,
-          error: clip(clean(e.message), 220),
-          stack: frames(e.trace ?? e.stack ?? ''),
-          code: log.code.slice(-3).join('\n'),
-          steps: log.steps.slice(-5),
-          network: log.network.slice(-3),
-          console: [...new Set(log.console)].slice(-2),
-        },
+      // Freeze the text evidence before the screenshot, so late events cannot change it.
+      const evidence = {
+        title: TESTS[name].title,
+        error: clip(clean(e.message), 220),
+        stack: frames(e.trace ?? e.stack ?? ''),
+        code: log.code.slice(-3).join('\n'),
+        steps: log.steps.slice(-5),
+        network: log.network.slice(-3),
+        console: [...new Set(log.console)].slice(-2),
       };
+      // The image stays in memory, outside the evidence, until validation passes.
+      const image = screens
+        ? await page.screenshot({ type: 'png', animations: 'disabled', timeout: SHOT_TIMEOUT })
+        : undefined;
+      return { passed: false, evidence, image };
     }
   } finally {
     await context.close();
   }
 }
 
-async function runSuite(browser, fault) {
+async function runSuite(browser, fault, screens) {
   const results = {};
   // Isolate every attempt in its own browser context. Collect in declaration
   // order even when the independent checks complete out of order.
@@ -140,7 +145,7 @@ async function runSuite(browser, fault) {
   await Promise.all(Array.from({ length: 5 }, async () => {
     while (queue.length) {
       const { name, n } = queue.shift();
-      results[name][n - 1] = await attempt(browser, name, fault, n);
+      results[name][n - 1] = await attempt(browser, name, fault, n, screens);
     }
   }));
   return results;
@@ -154,9 +159,10 @@ const tally = (results) => {
 };
 
 async function main() {
-  const [split, outArg] = process.argv.slice(2);
-  if (!['dev', 'eval'].includes(split) || !outArg) {
-    console.error('Usage: node lab/collect.mjs <dev|eval> <output-directory>');
+  const [split, outArg, ...flags] = process.argv.slice(2);
+  const screens = flags.includes('--screens');
+  if (!['dev', 'eval'].includes(split) || !outArg || flags.length !== Number(screens)) {
+    console.error('Usage: node lab/collect.mjs <dev|eval> <output-directory> [--screens]');
     process.exitCode = 2;
     return;
   }
@@ -167,9 +173,10 @@ async function main() {
   const checks = { schema: 1, split, ok: false, controls: null, faults: [], unexpected: [] };
   const items = [];
   const cases = [];
+  const images = new Map(); // item id -> PNG buffer
   const browser = await chromium.launch();
   try {
-    const controls = await runSuite(browser);
+    const controls = await runSuite(browser, undefined, screens);
     checks.controls = { tests: Object.keys(TESTS).length, ...tally(controls) };
     for (const [name, runs] of Object.entries(controls)) {
       if (pattern(runs) !== 'PPP') {
@@ -179,7 +186,7 @@ async function main() {
     // Faults run only against a clean baseline.
     for (const [index, fault] of checks.unexpected.length ? [] : faults.entries()) {
       const caseId = `${split}-${index + 1}`;
-      const results = await runSuite(browser, fault);
+      const results = await runSuite(browser, fault, screens);
       const ids = [];
       for (const [name, runs] of Object.entries(results)) {
         const actual = pattern(runs);
@@ -189,6 +196,8 @@ async function main() {
         if (!failed) continue;
         const id = createHash('sha256').update(`${split}/${index}/${name}`).digest('hex').slice(0, 10);
         ids.push(id);
+        // Same attempt as the text evidence below.
+        if (failed.image) images.set(id, failed.image);
         items.push({ id, ...failed.evidence, attempts: runs.map((r) => (r.passed ? 'pass' : 'fail')) });
       }
       cases.push({ id: caseId, cause: fault.cause, summary: fault.summary, ids: ids.sort() });
@@ -207,6 +216,10 @@ async function main() {
     console.error(JSON.stringify(checks.unexpected, null, 1));
     process.exitCode = 1;
     return;
+  }
+  if (screens) {
+    await mkdir(join(out, 'images'), { recursive: true });
+    for (const [id, image] of images) await writeFile(join(out, 'images', `${id}.png`), image);
   }
   // Ordering by hash shuffles items so that neighbours do not reveal a shared cause.
   items.sort((a, b) => a.id.localeCompare(b.id));

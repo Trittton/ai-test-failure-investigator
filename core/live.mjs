@@ -1,6 +1,7 @@
 // Live call to an OpenAI-compatible /chat/completions endpoint chosen by the user.
 // Error messages never include the key, the URL or provider response text.
 import { prompt, validateResponse } from './investigate.mjs';
+import { visualText } from '../vision/attach.mjs';
 
 const DEFAULT_BASE_URL = 'http://127.0.0.1:11434/v1';
 const DEFAULT_TIMEOUT_MS = 180_000;
@@ -51,9 +52,28 @@ function parseJson(text, message) {
   }
 }
 
-export async function generate(bundle, { env = process.env, timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
-  const content = prompt(bundle);
+// Each image must belong to the item at the same position, so labels cannot be mismatched.
+function visualContent(bundle, images) {
+  const text = visualText(bundle);
+  const paired = Array.isArray(images) && images.length === bundle.items.length
+    && bundle.items.every((item, i) => images[i]?.id === item.id && typeof images[i].base64 === 'string');
+  if (!paired) throw new Error('Screenshots do not match the evidence items');
+  return [
+    { type: 'text', text },
+    ...images.flatMap(({ id, base64 }) => [
+      { type: 'text', text: `Screenshot for ${id}` },
+      { type: 'image_url', image_url: { url: `data:image/png;base64,${base64}` } },
+    ]),
+  ];
+}
+
+// Images are sent only when the caller passes `screenshots`; otherwise the request is text only.
+export async function generate(bundle, { env = process.env, timeoutMs = DEFAULT_TIMEOUT_MS, screenshots } = {}) {
+  const content = screenshots === undefined ? prompt(bundle) : visualContent(bundle, screenshots);
   const { url, model, apiKey } = config(env);
+  if (screenshots && url.protocol === 'http:' && !isLoopback(url.hostname)) {
+    throw new Error('Screenshots require HTTPS outside loopback');
+  }
   const headers = { 'content-type': 'application/json' };
   if (apiKey) headers.authorization = `Bearer ${apiKey}`;
 

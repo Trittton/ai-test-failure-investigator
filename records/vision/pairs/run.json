@@ -1,0 +1,299 @@
+{
+ "b10ca8a8de4a482131a25336c2b69b550a668fa2d92af1ed4920f854f0006e2d": {
+  "method": "text",
+  "model": "claude-sonnet-5-6",
+  "ms": 3039,
+  "turns": 1,
+  "response": {
+   "groups": [
+    {
+     "ids": [
+      "3554f163ec"
+     ],
+     "cause": "unknown",
+     "hypothesis": "The order confirmation shows an invoice total of $140.00 where the test expects $128.00, on all three attempts. Either the application calculates or displays the wrong amount, or the test's expected value is outdated or wrong. The evidence does not show what amount was actually charged, so these cannot be told apart.",
+     "evidence": [
+      "Expected: \"$128.00\"",
+      "Received: \"$140.00\"",
+      "getByTestId('invoice-total')",
+      "\"attempts\":[\"fail\",\"fail\",\"fail\"]"
+     ],
+     "nextCheck": "For the order used in this test, look up the amount actually charged in the payment or order record and compare it with both $128.00 and $140.00."
+    }
+   ]
+  }
+ },
+ "ed579805225fdb713695a87ad01f64a83e618a3f4af466f2e2a789494ed3bd9a": {
+  "method": "text",
+  "model": "claude-sonnet-5-6",
+  "ms": 3336,
+  "turns": 1,
+  "response": {
+   "groups": [
+    {
+     "ids": [
+      "20570bb151"
+     ],
+     "cause": "unknown",
+     "hypothesis": "The 'Place order' button was located but lay entirely outside the viewport in the opening checkout view on all three attempts. The evidence does not show whether this is a layout fault in the application or a wrong test expectation, for example if the button is meant to be below the fold and reached by scrolling.",
+     "evidence": [
+      "expect(locator).toBeInViewport() failed",
+      "Received: viewport ratio 0",
+      "Timeout:  1500ms",
+      "check that the Place order button is in the viewport",
+      "attempts: fail, fail, fail"
+     ],
+     "nextCheck": "Capture a full-page screenshot of the opening checkout view at the test's viewport size, with the button's bounding box, and compare its position with the intended design or requirement for whether 'Place order' must be visible without scrolling."
+    }
+   ]
+  }
+ },
+ "1c664a3091fb73fbd26af4a5e3c8ce2699caab055415013bd7823e25dcb2cda9": {
+  "method": "text",
+  "model": "claude-sonnet-5-6",
+  "ms": 3705,
+  "turns": 1,
+  "response": {
+   "groups": [
+    {
+     "ids": [
+      "a46963d214"
+     ],
+     "cause": "unknown",
+     "hypothesis": "The click on the 'Continue to payment' button did not complete within 1500ms on all three attempts. The evidence cannot show whether the button was missing, renamed, disabled or obscured, or was slow to become actionable. That leaves open a product fault, an outdated selector or too short a timeout in the test, or an environment problem.",
+     "evidence": [
+      "locator.click: Timeout 1500ms exceeded.",
+      "await page.getByRole('button', { name: 'Continue to payment' }).click();",
+      "attempts: fail, fail, fail",
+      "network: [] and console: [] contain no recorded entries"
+     ],
+     "nextCheck": "Capture a DOM or accessibility snapshot and screenshot at the moment of the click on the checkout page with a completed address, and check whether a button named 'Continue to payment' exists and is visible, enabled and unobstructed."
+    }
+   ]
+  }
+ },
+ "64f24b1d31b52529f57d652e561683fe21b703f928df40568e2735c5460ae496": {
+  "method": "text",
+  "model": "claude-sonnet-5-6",
+  "ms": 4264,
+  "turns": 1,
+  "response": {
+   "groups": [
+    {
+     "ids": [
+      "b6dcfa219e"
+     ],
+     "cause": "unknown",
+     "hypothesis": "The order review list showed 2 items where the test expected 3, on all three attempts. Either the application omitted an ordered product or the test's expected count or order setup is wrong. The evidence does not show what was actually ordered, so it cannot separate these.",
+     "evidence": [
+      "review: every ordered product is listed before payment",
+      "Expected: 3",
+      "Received: 2",
+      "count the listed order items",
+      "\"attempts\":[\"fail\",\"fail\",\"fail\"]"
+     ],
+     "nextCheck": "For a failing run, compare the products in the order or cart data set up for this test with the names of the two items shown in the 'Order items' list."
+    }
+   ]
+  }
+ },
+ "399b8705fea34b3289dc61e3aee6bd09299f55d0febeef5e71cc23816d739c3c": {
+  "method": "vision",
+  "model": "claude-sonnet-5-6",
+  "ms": 3758,
+  "turns": 1,
+  "response": {
+   "groups": [
+    {
+     "ids": [
+      "3554f163ec"
+     ],
+     "cause": "product",
+     "hypothesis": "The confirmation page shows a Total paid of $140.00 that does not match its own breakdown: line items and Subtotal come to $128.00 and shipping is Free. This suggests the application computes or displays the total incorrectly, or applies a charge it does not itemise. The test expectation of $128.00 agrees with the visible breakdown.",
+     "evidence": [
+      "Expected: \"$128.00\"",
+      "Received: \"$140.00\"",
+      "Screenshot: line amounts $36.00, $42.00 and $50.00 sum to the shown Subtotal of $128.00",
+      "Screenshot: \"Standard shipping Free\" but \"Total paid $140.00\"",
+      "attempts: fail, fail, fail"
+     ],
+     "nextCheck": "Look up the payment record for invoice FW-20481 and compare the amount actually charged with the $128.00 subtotal and the displayed $140.00, noting any $12.00 tax, fee or shipping component."
+    }
+   ]
+  }
+ },
+ "19cf4c8e5d7340fc115799465c2ba3faaf109e846a0c546f0d2521ac96f27c92": {
+  "method": "vision",
+  "model": "claude-sonnet-5-6",
+  "ms": 5830,
+  "turns": 1,
+  "response": {
+   "groups": [
+    {
+     "ids": [
+      "20570bb151"
+     ],
+     "cause": "product",
+     "hypothesis": "The checkout page probably does not show the Place order button in the opening view, contrary to the requirement stated in the test title. The ratio of 0 suggests the button is rendered but lies entirely outside the viewport, and the screenshot is consistent with it being further down the page. The evidence does not show the intended design, so an outdated test expectation remains possible.",
+     "evidence": [
+      "checkout: the order can be placed from the opening view",
+      "Received: viewport ratio 0",
+      "Expected: in viewport",
+      "attempts: fail, fail, fail",
+      "Screenshot: the view ends partway through the Payment method section, and no Place order button or sticky order bar is visible"
+     ],
+     "nextCheck": "Open checkout at the same viewport size, scroll to find the Place order button, and compare its position with the design or acceptance criteria to see whether it is required to be visible without scrolling."
+    }
+   ]
+  }
+ },
+ "bc5007394ec951fd9e12f98ebd0762e565d7966eb2f99c7b16c351cd7f16e2a3": {
+  "method": "vision",
+  "model": "claude-sonnet-5-6",
+  "ms": 6691,
+  "turns": 1,
+  "response": {
+   "groups": [
+    {
+     "ids": [
+      "a46963d214"
+     ],
+     "cause": "test",
+     "hypothesis": "An address confirmation dialog was probably covering the 'Continue to payment' button, so the click could not complete. The dialog looks like a deliberate address-suggestion step that the test does not handle. The evidence does not show whether the dialog is expected at this point for this address, so a product fault (the dialog opening when it should not) is not ruled out.",
+     "evidence": [
+      "locator.click: Timeout 1500ms exceeded.",
+      "Screenshot: a 'Confirm your delivery address' dialog with 'Keep what I entered' and 'Use suggested address' buttons overlays the dimmed checkout page and its 'Continue to payment' button",
+      "Screenshot: the postal service suggestion (Apt 4B, 97209) differs from the entered address (Apt 4, 97205)",
+      "Test steps go from 'click Continue to payment' to 'check that the Payment heading is visible' with no step for an address dialog",
+      "attempts: fail, fail, fail"
+     ],
+     "nextCheck": "Check the checkout specification or feature-flag history to confirm whether the address confirmation dialog is meant to open before 'Continue to payment' is clicked for this address."
+    }
+   ]
+  }
+ },
+ "b8bad9d7b1c28c1c7736afbc8490773a9c9d3bd3f9274aba89a919400a3f0386": {
+  "method": "vision",
+  "model": "claude-sonnet-5-6",
+  "ms": 5014,
+  "turns": 1,
+  "response": {
+   "groups": [
+    {
+     "ids": [
+      "b6dcfa219e"
+     ],
+     "cause": "product",
+     "hypothesis": "The order review list appears to omit one ordered product that is still counted in the order total. This is inferred from the mismatch between the visible lines and the summary; the evidence does not show why the line is missing.",
+     "evidence": [
+      "Expected: 3",
+      "Received: 2",
+      "All three attempts failed",
+      "Screenshot: the tab reads \"All items (3)\" but only two rows are visible, \"Enamel trail mug\" ($36.00) and \"Waxed canvas tote\" ($42.00)",
+      "Screenshot: the visible line prices add to $78.00 if they are line totals, while Subtotal and Total show $128.00"
+     ],
+     "nextCheck": "Compare the order data returned or held for this review page with the rendered rows, to see whether a third product is in the order (and accounts for the remaining amount) but is not displayed."
+    }
+   ]
+  }
+ },
+ "fdae66e8efae4fa337f8315ef2706f5629e01fd4a7f216faae3cc985556aeff0": {
+  "method": "vision",
+  "model": "claude-sonnet-5-6",
+  "ms": 6754,
+  "turns": 1,
+  "response": {
+   "groups": [
+    {
+     "ids": [
+      "a46963d214"
+     ],
+     "cause": "unknown",
+     "hypothesis": "An address confirmation dialog was most likely covering the page and blocking the click on 'Continue to payment'. The evidence does not show whether this is a product fault (the dialog appears although the suggested address matches the entered one) or an outdated test that does not handle an intended confirmation step.",
+     "evidence": [
+      "locator.click: Timeout 1500ms exceeded.",
+      "Screenshot: a 'Confirm your delivery address' dialog overlays the checkout page and the dimmed 'Continue to payment' button",
+      "Screenshot: 'You entered' and 'Postal service suggestion' both read '18 Alder Lane, Apt 4, Portland, OR 97205'",
+      "attempts: fail, fail, fail"
+     ],
+     "nextCheck": "Check the checkout requirements for address confirmation to see whether the dialog should appear when the postal service suggestion is identical to the entered address, and at what point in the flow it should open."
+    }
+   ]
+  }
+ },
+ "db17548ed527070a4796c5700c87d9985b38fc682b3a83bff75c01c507c6ba2c": {
+  "method": "vision",
+  "model": "claude-sonnet-5-6",
+  "ms": 6092,
+  "turns": 1,
+  "response": {
+   "groups": [
+    {
+     "ids": [
+      "20570bb151"
+     ],
+     "cause": "product",
+     "hypothesis": "The checkout page does not show the Place order button in its opening view, although the locator appears to resolve to an element. The button may be positioned off-screen, clipped or not rendered visibly. The footer and blank space below it suggest it is not simply further down the page, but a single screenshot cannot confirm this.",
+     "evidence": [
+      "Received: viewport ratio 0",
+      "getByRole('button', { name: 'Place order' })",
+      "attempts: fail, fail, fail",
+      "Screenshot: no Place order button is visible; the order summary ends at \"Total $128.00\"",
+      "Screenshot: the page footer \"Free returns within 30 days · Secure checkout · Fernway Supply Co.\" is visible with empty space below it"
+     ],
+     "nextCheck": "Open checkout at the same viewport size and inspect the Place order button's bounding box, computed styles and ancestor containers to see where it is placed and whether it is clipped or reachable by scrolling."
+    }
+   ]
+  }
+ },
+ "5077d696db6df6a2a5dd10ebd93075c6cfc079e61ef6078bec626823e1fd8535": {
+  "method": "vision",
+  "model": "claude-sonnet-5-6",
+  "ms": 5769,
+  "turns": 1,
+  "response": {
+   "groups": [
+    {
+     "ids": [
+      "3554f163ec"
+     ],
+     "cause": "test",
+     "hypothesis": "The expected value of $128.00 appears to be the subtotal and leaves out the $12.00 express shipping. The page's $140.00 total is arithmetically consistent with its line items and shipping, so the test expectation is probably wrong or outdated. The evidence does not show which delivery option the test intended or what was actually charged, so a product fault that wrongly applied express shipping is not ruled out.",
+     "evidence": [
+      "Expected: \"$128.00\" / Received: \"$140.00\"",
+      "Screenshot: Subtotal $128.00, Express shipping $12.00, Total paid $140.00",
+      "Screenshot: line amounts $36.00, $42.00 and $50.00 add up to $128.00",
+      "Screenshot: \"Delivery: Express, next business day\"",
+      "attempts: fail, fail, fail"
+     ],
+     "nextCheck": "Look up the payment record for invoice FW-20481 and confirm both the amount charged and the delivery option submitted at checkout, comparing them with the test's intended order setup."
+    }
+   ]
+  }
+ },
+ "e9d8f3602ab7f6b3431bd45998923e4c6f66883c46886387b345a6a705df91bf": {
+  "method": "vision",
+  "model": "claude-sonnet-5-6",
+  "ms": 6309,
+  "turns": 1,
+  "response": {
+   "groups": [
+    {
+     "ids": [
+      "b6dcfa219e"
+     ],
+     "cause": "test",
+     "hypothesis": "The test probably does not account for the order review splitting items into 'Ships now' and 'Pre-order' tabs. It counts only the 2 items shown under the active tab, while the third appears to be under 'Pre-order'. The Pre-order contents are not visible, and if the requirement is that all products be visible together before payment, this would instead be a product fault.",
+     "evidence": [
+      "Expected: 3\nReceived: 2",
+      "Screenshot: tabs read 'Ships now (2)' (active) and 'Pre-order (1)'",
+      "Screenshot: the order total shows 'Items 3' and the header shows 'Bag (3)'",
+      "Screenshot: the two listed prices, $36.00 and $42.00, sum to $78.00, while the subtotal is $128.00",
+      "Test steps: 'open order review', 'count the listed order items', with no step to open another tab"
+     ],
+     "nextCheck": "On the order review page, open the 'Pre-order (1)' tab and confirm that it lists the third product and that its price accounts for the remaining $50.00. Also check the order review specification to see whether this tabbed split is intended."
+    }
+   ]
+  }
+ }
+}

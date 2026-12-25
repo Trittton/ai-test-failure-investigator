@@ -1,0 +1,151 @@
+{
+ "schema": 1,
+ "items": [
+  {
+   "id": "0bc3cc4a3c",
+   "title": "confirmation: invoice shows the amount charged",
+   "error": "expect(locator).toHaveText(expected) failed\nLocator:  getByTestId('invoice-total')\nExpected: \"$128.00\"\nReceived: \"$140.00\"\nTimeout:  1500ms",
+   "stack": "at test (lab.mjs:62:55)",
+   "code": "await expect(page.getByTestId('invoice-total')).toHaveText('$128.00');",
+   "steps": [
+    "open the order confirmation",
+    "check the invoice total"
+   ],
+   "network": [],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "0f13bed937",
+   "title": "checkout: the order can be placed from the opening view",
+   "error": "expect(locator).toBeInViewport() failed\nLocator:  getByRole('button', { name: 'Place order' })\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  1500ms",
+   "stack": "at test (lab.mjs:27:71)",
+   "code": "await expect(page.getByRole('button', { name: 'Place order' })).toBeInViewport();",
+   "steps": [
+    "open checkout",
+    "check that the Place order button is in the viewport"
+   ],
+   "network": [],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "18effd4d7b",
+   "title": "checkout: shopper continues from details to payment",
+   "error": "locator.click: Timeout 1500ms exceeded.",
+   "stack": "at test (lab.mjs:44:71)",
+   "code": "await page.getByRole('button', { name: 'Continue to payment' }).click();\nawait expect(page.getByRole('heading', { name: 'Payment', exact: true })).toBeVisible();",
+   "steps": [
+    "open checkout with a completed address",
+    "click Continue to payment",
+    "check that the Payment heading is visible"
+   ],
+   "network": [],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "2df73f8d3a",
+   "title": "review: every ordered product is listed before payment",
+   "error": "expect(locator).toHaveCount(expected) failed\nLocator:  getByRole('list', { name: 'Order items' }).getByRole('listitem')\nExpected: 3\nReceived: 2\nTimeout:  1500ms",
+   "stack": "at test (lab.mjs:77:91)",
+   "code": "await expect(page.getByRole('list', { name: 'Order items' }).getByRole('listitem')).toHaveCount(3);",
+   "steps": [
+    "open order review",
+    "count the listed order items"
+   ],
+   "network": [],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "548deef756",
+   "title": "checkout: shopper continues from details to payment",
+   "error": "locator.click: Timeout 1500ms exceeded.",
+   "stack": "at test (lab.mjs:44:71)",
+   "code": "await page.getByRole('button', { name: 'Continue to payment' }).click();\nawait expect(page.getByRole('heading', { name: 'Payment', exact: true })).toBeVisible();",
+   "steps": [
+    "open checkout with a completed address",
+    "click Continue to payment",
+    "check that the Payment heading is visible"
+   ],
+   "network": [],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "a6c6ecc19a",
+   "title": "checkout: the order can be placed from the opening view",
+   "error": "expect(locator).toBeInViewport() failed\nLocator:  getByRole('button', { name: 'Place order' })\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  1500ms",
+   "stack": "at test (lab.mjs:27:71)",
+   "code": "await expect(page.getByRole('button', { name: 'Place order' })).toBeInViewport();",
+   "steps": [
+    "open checkout",
+    "check that the Place order button is in the viewport"
+   ],
+   "network": [],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "bc779b5250",
+   "title": "confirmation: invoice shows the amount charged",
+   "error": "expect(locator).toHaveText(expected) failed\nLocator:  getByTestId('invoice-total')\nExpected: \"$128.00\"\nReceived: \"$140.00\"\nTimeout:  1500ms",
+   "stack": "at test (lab.mjs:62:55)",
+   "code": "await expect(page.getByTestId('invoice-total')).toHaveText('$128.00');",
+   "steps": [
+    "open the order confirmation",
+    "check the invoice total"
+   ],
+   "network": [],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  },
+  {
+   "id": "df33397f58",
+   "title": "review: every ordered product is listed before payment",
+   "error": "expect(locator).toHaveCount(expected) failed\nLocator:  getByRole('list', { name: 'Order items' }).getByRole('listitem')\nExpected: 3\nReceived: 2\nTimeout:  1500ms",
+   "stack": "at test (lab.mjs:77:91)",
+   "code": "await expect(page.getByRole('list', { name: 'Order items' }).getByRole('listitem')).toHaveCount(3);",
+   "steps": [
+    "open order review",
+    "count the listed order items"
+   ],
+   "network": [],
+   "console": [],
+   "attempts": [
+    "fail",
+    "fail",
+    "fail"
+   ]
+  }
+ ]
+}

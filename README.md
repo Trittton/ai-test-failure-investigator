@@ -6,6 +6,19 @@ Seven Playwright checks failed when the browser lost the connection while loadin
 
 The demo opens on this incident. Pick a square to see one failing test, its last actions, network activity and three attempts. Switch between the model and the rule set to see how each grouped the failures. Select **Injected faults** to compare with the answer key.
 
+## When does a screenshot help?
+
+[Compare the screenshots](https://trittton.github.io/ai-test-failure-investigator/vision.html) · [Browse four real CI incidents](https://trittton.github.io/ai-test-failure-investigator/vision.html#incidents) · [Reproduce v1.3](vision/README.md)
+
+A test expects $128 and sees $140. One invoice shows free shipping and a bad total. The other shows a $12 delivery charge the test missed. Both produce the same error.
+
+| Correct cause categories | Revised rules | Sonnet with text | Sonnet with text and screenshots |
+| --- | ---: | ---: | ---: |
+| 4 matched pairs designed to need visual context | 3/8 | 0/8 | 6/8 |
+| 15 previously published shop faults | 12/15 | 15/15 | 15/15 |
+
+The text model abstained on all four distinct prompts. Each answer applies to both cases in its pair. With images, one prediction was wrong and one was uncertain. These are single recordings on synthetic examples. The [GitHub Actions archive](incidents/README.md) tracks public failures and fixes separately.
+
 ## Library bug or a bad test?
 
 [Inspect the 12 public fixes and 12 faulty tests](https://trittton.github.io/ai-test-failure-investigator/field.html) · [Reproduce the v1.2 experiment](field/README.md)
@@ -97,11 +110,11 @@ node tools/score-run.mjs records/eval/evidence.json records/eval/key.json work/a
 
 Create the `work` directory first if you skipped collection. The model must return strict JSON covering every item once. The validator rejects missing, duplicated or invented IDs. A different model can produce a different result.
 
-## How to audit the comparison
+## How to audit the original shop comparison
 
 1. **Capture.** Clean controls passed in both splits. The two collections ran 114 control attempts and 1,254 attempts with a fault enabled. [Development checks](records/dev/checks.json) and [evaluation checks](records/eval/checks.json) record the outcomes.
 2. **Separate.** Keep all symptoms of each defect together. The investigator sees opaque IDs and the same shuffled evidence as the rules. Only the scorer and the replay interface read the key. Test names, browser observations and recorded calls are visible. Fault switches and run-directory names are excluded.
 3. **Record.** Freeze the prompt, rules and scorer. Run one fresh Claude Code session per split, with tools disabled and only the evidence prompt in the user message. The [development](records/dev/run.json) and [evaluation](records/eval/run.json) records include the reported model ID, system instruction, exact parsed responses and hashes. The recorded model used a subscription. No per-request dollar cost was measured. Rules ran locally. Timing includes CLI startup and inference for the model, and just local computation for the rules. It excludes browser collection.
 4. **Score.** A defect counts as correctly classified only when all its symptoms receive the right cause. Pairwise F1 measures whether pairs of tests that share a fault were grouped together. See [the definitions](core/README.md). These cases are now public. Future comparisons on them should be reported separately from fresh unseen examples.
 
-All experiments use text evidence. Screenshot analysis and trace inspection are planned for later releases.
+For optional image input, see the [screenshot adapter](vision/README.md#live-input). Playwright trace inspection remains a separate future experiment.

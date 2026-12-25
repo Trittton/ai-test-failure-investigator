@@ -1,0 +1,138 @@
+{
+ "cases": [
+  {
+   "id": "eval-1",
+   "cause": "product",
+   "summary": "Money formatting drops trailing zeros.",
+   "ids": [
+    "2498e37d93",
+    "47296fcea3",
+    "57b6a42d0b",
+    "adb1707aa1",
+    "b2652827b5"
+   ]
+  },
+  {
+   "id": "eval-2",
+   "cause": "product",
+   "summary": "The server truncates saved addresses.",
+   "ids": [
+    "471038db9d",
+    "a6803d6c09"
+   ]
+  },
+  {
+   "id": "eval-3",
+   "cause": "product",
+   "summary": "Catalog search ignores the query.",
+   "ids": [
+    "f39bf32658"
+   ]
+  },
+  {
+   "id": "eval-4",
+   "cause": "product",
+   "summary": "Removing a cart line deletes the last line instead of the chosen one.",
+   "ids": [
+    "94b22ea737"
+   ]
+  },
+  {
+   "id": "eval-5",
+   "cause": "product",
+   "summary": "Checkout accepts an order with a blank address.",
+   "ids": [
+    "3f6b6300a6"
+   ]
+  },
+  {
+   "id": "eval-6",
+   "cause": "test",
+   "summary": "The shared payment helper submits before entering the address.",
+   "ids": [
+    "05267476aa",
+    "2e28cd0e83",
+    "c810cae70e"
+   ]
+  },
+  {
+   "id": "eval-7",
+   "cause": "test",
+   "summary": "The checkout test hard-codes an order number that comes from a shared sequence.",
+   "ids": [
+    "7d9d18b828"
+   ]
+  },
+  {
+   "id": "eval-8",
+   "cause": "test",
+   "summary": "The category test clicks the wrong category button.",
+   "ids": [
+    "d100e9d184"
+   ]
+  },
+  {
+   "id": "eval-9",
+   "cause": "test",
+   "summary": "The search test types a term that matches no product name.",
+   "ids": [
+    "ba71bf8bb0"
+   ]
+  },
+  {
+   "id": "eval-10",
+   "cause": "test",
+   "summary": "The empty-cart test asserts outdated wording.",
+   "ids": [
+    "837db10ff6"
+   ]
+  },
+  {
+   "id": "eval-11",
+   "cause": "infrastructure",
+   "summary": "The connection is reset while loading the cart script.",
+   "ids": [
+    "028bee8695",
+    "4f249521c4",
+    "5c14f98ba6",
+    "7588793571",
+    "878fa2dd66",
+    "bf3520d692",
+    "f6dab54c16"
+   ]
+  },
+  {
+   "id": "eval-12",
+   "cause": "infrastructure",
+   "summary": "The profile service intermittently times out at the gateway.",
+   "ids": [
+    "90c000fce4",
+    "f1960eaaeb"
+   ]
+  },
+  {
+   "id": "eval-13",
+   "cause": "infrastructure",
+   "summary": "The inventory host name does not resolve.",
+   "ids": [
+    "2683ab8df7"
+   ]
+  },
+  {
+   "id": "eval-14",
+   "cause": "infrastructure",
+   "summary": "A search request intermittently times out in the network.",
+   "ids": [
+    "8559f28c2e"
+   ]
+  },
+  {
+   "id": "eval-15",
+   "cause": "infrastructure",
+   "summary": "The coupon service database is unavailable.",
+   "ids": [
+    "22ce132eec"
+   ]
+  }
+ ]
+}

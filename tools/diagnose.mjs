@@ -5,9 +5,15 @@ import { prompt, rules, validateBundle, validateResponse } from '../core/investi
 import { improvedRules } from '../challenge/rules.mjs';
 import { mask } from '../challenge/protocol.mjs';
 
-const [path, mode = 'rules', variant = 'full1'] = process.argv.slice(2);
-if (!path || !['rules', 'revised', 'live', 'prompt'].includes(mode)) {
-  console.error('Usage: node tools/diagnose.mjs <evidence.json> [rules|revised|prompt|live] [full1|noCode|noNetwork|noLogs]');
+const args = process.argv.slice(2);
+// Screenshots are uploaded only when this flag names a directory.
+const flag = args.indexOf('--screens');
+const screens = flag === -1 ? undefined : args.splice(flag, 2)[1];
+const [path, mode = 'rules', variant = 'full1'] = args;
+const badScreens = args.some((arg) => arg.startsWith('--screens'))
+  || (flag !== -1 && (mode !== 'live' || !screens || screens.startsWith('--')));
+if (!path || !['rules', 'revised', 'live', 'prompt'].includes(mode) || badScreens) {
+  console.error('Usage: node tools/diagnose.mjs <evidence.json> [rules|revised|prompt|live] [full1|noCode|noNetwork|noLogs] [--screens <directory> (live only)]');
   process.exit(2);
 }
 try {
@@ -15,7 +21,9 @@ try {
   validateBundle(bundle);
   if (mode === 'prompt') console.log(prompt(bundle));
   else {
-    const response = mode === 'rules' ? rules(bundle) : mode === 'revised' ? improvedRules(bundle) : await (await import('../core/live.mjs')).generate(bundle);
+    const options = screens === undefined ? {}
+      : { screenshots: await (await import('../vision/attach.mjs')).screenshots(bundle, screens) };
+    const response = mode === 'rules' ? rules(bundle) : mode === 'revised' ? improvedRules(bundle) : await (await import('../core/live.mjs')).generate(bundle, options);
     validateResponse(bundle, response);
     console.log(JSON.stringify(response, null, 2));
   }

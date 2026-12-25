@@ -1,0 +1,102 @@
+[
+  {
+    "id": "chromium-runner",
+    "repo": "Trittton/ai-test-failure-investigator",
+    "workflow": "Check recorded benchmark",
+    "job": "verify",
+    "failed": {
+      "run": 51855517078,
+      "job": 160318112751,
+      "sha": "44c69d8fac1f7784f4002748fa3d49716c1d103f",
+      "step": "Run npx playwright install --with-deps chromium",
+      "at": "2026-12-25T22:11:08Z"
+    },
+    "passed": {
+      "run": 51855619102,
+      "job": 160318439625,
+      "sha": "20fb8c9331d2fa31b879b0b9531659ac4b48db74",
+      "step": "Run npx playwright install --with-deps chromium",
+      "at": "2026-12-25T22:11:57Z"
+    },
+    "cause": "infrastructure",
+    "summary": "Chromium installation failed on a newer runner",
+    "evidence": "The benchmark tests passed. Playwright 1.57 then rejected the hosted Ubuntu 26.04 image while installing Chromium.",
+    "fix": "The workflow pinned Ubuntu 24.04 and upgraded the checkout and Node setup actions. The install step passed.",
+    "source": "https://github.com/Trittton/ai-test-failure-investigator/commit/20fb8c9331d2fa31b879b0b9531659ac4b48db74"
+  },
+  {
+    "id": "eslint-import",
+    "repo": "eslint/eslint",
+    "workflow": "CI",
+    "job": "Verify Files",
+    "failed": {
+      "run": 50373651578,
+      "job": 155406799171,
+      "sha": "1dbde56e82d6c4b5e42f783c8dd938750f439029",
+      "step": "Lint Files",
+      "at": "2026-12-18T19:39:37Z"
+    },
+    "passed": {
+      "run": 50394764815,
+      "job": 155481777398,
+      "sha": "cc0cee623723f808341830751fa97760cd367c31",
+      "step": "Lint Files",
+      "at": "2026-12-18T21:45:04Z"
+    },
+    "cause": "product",
+    "summary": "A new import broke the lint gate",
+    "evidence": "ESLint flagged the code-path import in source-code.js under the no-restricted-require rule.",
+    "fix": "The change extended a scoped exception to cover the intended import. The lint job then passed.",
+    "source": "https://github.com/eslint/eslint/commit/cc0cee623723f808341830751fa97760cd367c31"
+  },
+  {
+    "id": "flask-types",
+    "repo": "pallets/flask",
+    "workflow": "Tests",
+    "job": "typing",
+    "failed": {
+      "run": 37633292268,
+      "job": 112832844965,
+      "sha": "329c32b916938d33fec41f40eb7ed854bf0b3e2b",
+      "step": "Run uv run --locked --no-default-groups --group dev tox run -e typing",
+      "at": "2026-10-07T14:01:53Z"
+    },
+    "passed": {
+      "run": 37633458715,
+      "job": 112833421770,
+      "sha": "d086db856be187255b8ec61ef409357393020f32",
+      "step": "Run uv run --locked --no-default-groups --group dev tox run -e typing",
+      "at": "2026-10-07T14:03:04Z"
+    },
+    "cause": "product",
+    "summary": "Type checking rejected a configuration annotation",
+    "evidence": "The subclass declared default_config as a Mapping while its parent required a concrete dict. The type checker rejected that assignment.",
+    "fix": "The base class now also accepts a Mapping. The same typing job passed.",
+    "source": "https://github.com/pallets/flask/commit/d086db856be187255b8ec61ef409357393020f32"
+  },
+  {
+    "id": "bun-diagnostic",
+    "repo": "microsoft/playwright",
+    "workflow": "PR: tests 1",
+    "job": "Test Runner - ubuntu-large - bun",
+    "failed": {
+      "run": 50929517677,
+      "job": 157218031243,
+      "sha": "105a27d2562512dac0e95e6d2a8e2d5203b88029",
+      "step": "Run ./.github/actions/run-test",
+      "at": "2026-12-21T23:53:13Z"
+    },
+    "passed": {
+      "run": 50932511858,
+      "job": 157228173195,
+      "sha": "c975143034281879780bca657414b1babcdb8468",
+      "step": "Run ./.github/actions/run-test",
+      "at": "2026-12-22T00:11:32Z"
+    },
+    "cause": "test",
+    "summary": "Bun changed the wording of a runtime error",
+    "evidence": "A UI-mode assertion expected one of two diagnostics for an assignment to a constant. Bun reported an attempt to write a readonly property.",
+    "fix": "The test also accepts the new Bun diagnostic. The same test-runner job passed.",
+    "source": "https://github.com/microsoft/playwright/commit/c975143034281879780bca657414b1babcdb8468"
+  }
+]

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Recorded comparison of test-failure diagnoses from text only and from text plus a screenshot, with a separate archive of real CI incidents.">
+  <title>AI Test Failure Investigator: does a screenshot change the diagnosis?</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="vision.css">
+</head>
+<body>
+  <a class="skip" href="#compare">Skip to the comparison</a>
+
+  <header class="mast">
+    <p class="wordmark"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i></span>AI Test Failure Investigator <small>screenshots</small></p>
+    <nav aria-label="Page">
+      <a href="./index.html">← Demo</a>
+      <a href="#counts">Counts</a>
+      <a href="#incidents">CI incidents</a>
+      <a href="https://github.com/Trittton/ai-test-failure-investigator" rel="noopener noreferrer">Source ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="compare" class="compare-top" aria-labelledby="headline">
+      <h1 id="headline">Does a screenshot <em>change the diagnosis?</em></h1>
+      <p class="lede">A test expected $128 and saw $140. Did the shop overcharge the customer, or did the test forget shipping? Compare Sonnet’s answers with and without a screenshot.</p>
+
+      <noscript><p class="notice">This page needs JavaScript to show the recorded results.</p></noscript>
+      <p id="notice" class="notice" role="alert" hidden></p>
+
+      <div id="vision-root"></div>
+      <p id="announce" class="sr-only" role="status"></p>
+    </section>
+
+    <section class="method" aria-labelledby="m-title">
+      <h2 id="m-title">What this comparison can and cannot show</h2>
+      <ol>
+        <li><b>Synthetic.</b> The failures were created on purpose in small demonstration apps. They are not a sample of production failures.</li>
+        <li><b>Small.</b> The matched set has 4 pairs (8 cases). The shop set has 15 cases with known causes across 29 failing test histories.</li>
+        <li><b>Matched by design.</b> Both cases in a pair share the same text, so text alone cannot reliably tell them apart. The pairs test whether the model uses the image, not how often a screenshot helps in practice.</li>
+        <li><b>Calls.</b> Each pair shares one text-only answer. Each screenshot got its own fresh session. The recorded model was claude-sonnet-5-6. The shop set used one shuffled batch of all 29 histories for each model arm, so clues from one failure could inform another.</li>
+        <li><b>Recorded.</b> This page replays saved answers and calls no model. A single recording per arm cannot separate the effect of the screenshot from run-to-run variation.</li>
+        <li><b>Subscription.</b> The calls ran on a subscription, so no per-request price was measured. Times sum the individual calls including CLI startup and network time. The matched set used four text calls and eight image calls.</li>
+        <li><b>Only the category is graded.</b> “Correct” means the cause category matches the answer key: product, test, infrastructure or unknown. The hypothesis, cited evidence and next check are not graded.</li>
+      </ol>
+    </section>
+
+    <section id="incidents" class="benchmarks incidents" aria-labelledby="i-title">
+      <h2 id="i-title">Real CI incident archive</h2>
+      <p class="sub">Actual GitHub Actions failures, each paired with a later passing run. This archive is separate from the comparison above: no model was scored on it. GitHub may expire older job logs.</p>
+      <div id="incidents-root"></div>
+      <p><a href="https://github.com/Trittton/ai-test-failure-investigator/tree/main/vision">Reproduce the comparison ↗</a> · <a href="./index.html">← Back to the recorded demo</a></p>
+    </section>
+  </main>
+
+  <dialog id="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-bar">
+      <h2 id="lightbox-title">Screenshot</h2>
+      <a id="lightbox-link" target="_blank" rel="noopener">Open image file ↗</a>
+      <form method="dialog"><button>Close</button></form>
+    </div>
+    <div class="lightbox-body" tabindex="0" role="region" aria-label="Full-size screenshot"><img id="lightbox-image" alt=""></div>
+  </dialog>
+
+  <script src="vision-data.js"></script>
+  <script src="vision.js"></script>
+</body>
+</html>

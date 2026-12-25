@@ -1,0 +1,183 @@
+{
+ "schema": 1,
+ "ok": true,
+ "counts": {
+  "cases": 8,
+  "pairs": 4,
+  "failingAttempts": 24,
+  "controlAttempts": 24,
+  "controlPasses": 24,
+  "images": 8,
+  "externalRequests": 0
+ },
+ "assertions": [
+  {
+   "name": "place-order-reach/product: fails 3/3",
+   "ok": true
+  },
+  {
+   "name": "place-order-reach/product: identical failure on every attempt",
+   "ok": true
+  },
+  {
+   "name": "place-order-reach/product: control passes 3/3",
+   "ok": true
+  },
+  {
+   "name": "place-order-reach/product: screenshot is 900x560",
+   "ok": true
+  },
+  {
+   "name": "place-order-reach/test: fails 3/3",
+   "ok": true
+  },
+  {
+   "name": "place-order-reach/test: identical failure on every attempt",
+   "ok": true
+  },
+  {
+   "name": "place-order-reach/test: control passes 3/3",
+   "ok": true
+  },
+  {
+   "name": "place-order-reach/test: screenshot is 900x560",
+   "ok": true
+  },
+  {
+   "name": "place-order-reach: textual evidence is identical",
+   "ok": true
+  },
+  {
+   "name": "place-order-reach: screenshots differ",
+   "ok": true
+  },
+  {
+   "name": "address-dialog/product: fails 3/3",
+   "ok": true
+  },
+  {
+   "name": "address-dialog/product: identical failure on every attempt",
+   "ok": true
+  },
+  {
+   "name": "address-dialog/product: control passes 3/3",
+   "ok": true
+  },
+  {
+   "name": "address-dialog/product: screenshot is 900x560",
+   "ok": true
+  },
+  {
+   "name": "address-dialog/test: fails 3/3",
+   "ok": true
+  },
+  {
+   "name": "address-dialog/test: identical failure on every attempt",
+   "ok": true
+  },
+  {
+   "name": "address-dialog/test: control passes 3/3",
+   "ok": true
+  },
+  {
+   "name": "address-dialog/test: screenshot is 900x560",
+   "ok": true
+  },
+  {
+   "name": "address-dialog: textual evidence is identical",
+   "ok": true
+  },
+  {
+   "name": "address-dialog: screenshots differ",
+   "ok": true
+  },
+  {
+   "name": "invoice-total/product: fails 3/3",
+   "ok": true
+  },
+  {
+   "name": "invoice-total/product: identical failure on every attempt",
+   "ok": true
+  },
+  {
+   "name": "invoice-total/product: control passes 3/3",
+   "ok": true
+  },
+  {
+   "name": "invoice-total/product: screenshot is 900x560",
+   "ok": true
+  },
+  {
+   "name": "invoice-total/test: fails 3/3",
+   "ok": true
+  },
+  {
+   "name": "invoice-total/test: identical failure on every attempt",
+   "ok": true
+  },
+  {
+   "name": "invoice-total/test: control passes 3/3",
+   "ok": true
+  },
+  {
+   "name": "invoice-total/test: screenshot is 900x560",
+   "ok": true
+  },
+  {
+   "name": "invoice-total: textual evidence is identical",
+   "ok": true
+  },
+  {
+   "name": "invoice-total: screenshots differ",
+   "ok": true
+  },
+  {
+   "name": "review-items/product: fails 3/3",
+   "ok": true
+  },
+  {
+   "name": "review-items/product: identical failure on every attempt",
+   "ok": true
+  },
+  {
+   "name": "review-items/product: control passes 3/3",
+   "ok": true
+  },
+  {
+   "name": "review-items/product: screenshot is 900x560",
+   "ok": true
+  },
+  {
+   "name": "review-items/test: fails 3/3",
+   "ok": true
+  },
+  {
+   "name": "review-items/test: identical failure on every attempt",
+   "ok": true
+  },
+  {
+   "name": "review-items/test: control passes 3/3",
+   "ok": true
+  },
+  {
+   "name": "review-items/test: screenshot is 900x560",
+   "ok": true
+  },
+  {
+   "name": "review-items: textual evidence is identical",
+   "ok": true
+  },
+  {
+   "name": "review-items: screenshots differ",
+   "ok": true
+  },
+  {
+   "name": "no external requests",
+   "ok": true
+  },
+  {
+   "name": "evidence bundle is valid",
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "cases": [
+  {
+   "id": "vision-1",
+   "ids": [
+    "a6c6ecc19a"
+   ],
+   "summary": "A fixed-height summary card clips the Place order button, so shoppers cannot reach it.",
+   "cause": "product",
+   "pair": "place-order-reach"
+  },
+  {
+   "id": "vision-2",
+   "ids": [
+    "0f13bed937"
+   ],
+   "summary": "The test assumes the button is above the fold; this viewport correctly uses a scrolling single-column layout.",
+   "cause": "test",
+   "pair": "place-order-reach"
+  },
+  {
+   "id": "vision-3",
+   "ids": [
+    "548deef756"
+   ],
+   "summary": "An address confirmation dialog blocks checkout although the suggested address is identical to the entered one.",
+   "cause": "product",
+   "pair": "address-dialog"
+  },
+  {
+   "id": "vision-4",
+   "ids": [
+    "18effd4d7b"
+   ],
+   "summary": "The test skips a legitimate confirmation step: the suggested unit and postcode differ from the entered address.",
+   "cause": "test",
+   "pair": "address-dialog"
+  },
+  {
+   "id": "vision-5",
+   "ids": [
+    "0bc3cc4a3c"
+   ],
+   "summary": "The invoice total is 12 dollars more than its lines: subtotal 128 with free shipping is shown as 140.",
+   "cause": "product",
+   "pair": "invoice-total"
+  },
+  {
+   "id": "vision-6",
+   "ids": [
+    "bc779b5250"
+   ],
+   "summary": "The expected total is invalid: the order includes 12 dollars of express shipping, so 140 is correct.",
+   "cause": "test",
+   "pair": "invoice-total"
+  },
+  {
+   "id": "vision-7",
+   "ids": [
+    "2df73f8d3a"
+   ],
+   "summary": "One ordered product is missing from the list of all items although the count and subtotal include it.",
+   "cause": "product",
+   "pair": "review-items"
+  },
+  {
+   "id": "vision-8",
+   "ids": [
+    "df33397f58"
+   ],
+   "summary": "The test counts only the open tab; the third product is correctly listed under Pre-order.",
+   "cause": "test",
+   "pair": "review-items"
+  }
+ ]
+}
