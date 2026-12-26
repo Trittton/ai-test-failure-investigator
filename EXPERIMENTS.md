@@ -2,6 +2,19 @@
 
 [Interactive demo](https://trittton.github.io/ai-test-failure-investigator/) · [Project overview](README.md) · [Run locally](README.md#run-it-locally)
 
+## Does retrieval help more than a second try?
+
+[Compare the answers](https://trittton.github.io/ai-test-failure-investigator/rag.html) · [Retrieval method and limits](rag/README.md)
+
+Among 28 public CI failures, 14 had earlier keyword matches from another repository. We sent the current log with up to two past fixes and compared the answers with two independent calls using only the log.
+
+| Model on those 14 failures | Log alone | With retrieved history | Log alone again |
+| --- | ---: | ---: | ---: |
+| Haiku | 9 | 12 | 12 |
+| Sonnet | 10 | 11 | 11 |
+
+Repeating the baseline matched both RAG scores. The individual errors differed. For example, Haiku identified the [Poetry test issue](https://trittton.github.io/ai-test-failure-investigator/rag.html#poetry-debug-path) only with history and the [Windows cleanup issue](https://trittton.github.io/ai-test-failure-investigator/rag.html#mypy-daemon-lock) only on the repeat. This sample leaves the effect of retrieval uncertain.
+
 ## Does asking for logs in steps help?
 
 [Try 20 real CI failures](https://trittton.github.io/ai-test-failure-investigator/ci.html) · [Check the method](ci/README.md)

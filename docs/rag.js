@@ -87,7 +87,7 @@
   // Words the search matched on are highlighted wherever they appear as whole tokens.
   function marked(line, terms) {
     if (!terms.size) return [text(line)];
-    return text(line).split(/([A-Za-z0-9_]+)/).filter(Boolean)
+    return text(line).split(/([A-Za-z0-9]+)/).filter(Boolean)
       .map((part) => (terms.has(part.toLowerCase()) ? el('mark', {}, part) : part));
   }
   const block = (lines, terms, key) => el('pre', { tabindex: '0', 'data-key': key },
