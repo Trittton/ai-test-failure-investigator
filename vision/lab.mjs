@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Usage: node vision/lab.mjs <output-directory>
+// Usage: node vision/lab.mjs <output-directory> [--trace]
 // Eight controlled browser failures in four matched pairs. The two cases of a pair
 // share every textual observation; only the screenshot shows which side is at fault.
 import { createHash } from 'node:crypto';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { chromium } from 'playwright';
 import { expect as baseExpect } from 'playwright/test';
@@ -101,7 +101,20 @@ const frame = (error) => {
   return at ? `at test (lab.mjs:${at[1]}:${at[2]})` : '';
 };
 
-async function attempt(browser, html, test, { capture = false } = {}) {
+// tracing.stop() only writes to a path; go through a temporary file so the zip is held like the PNG.
+async function stopTrace(context) {
+  const { tmpdir } = await import('node:os'); // local import: the line numbers above are evidence
+  const dir = await mkdtemp(join(tmpdir(), 'trace-'));
+  try {
+    const path = join(dir, 'trace.zip');
+    await context.tracing.stop({ path });
+    return await readFile(path);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+}
+
+async function attempt(browser, html, test, { capture = false, trace = false } = {}) {
   const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1, serviceWorkers: 'block' });
   const network = [];
   const logs = [];
@@ -110,6 +123,7 @@ async function attempt(browser, html, test, { capture = false } = {}) {
       network.push(`${route.request().method()} ${route.request().url()} -> blocked`);
       return route.abort('blockedbyclient');
     });
+    if (trace) await context.tracing.start({ snapshots: true, screenshots: true, sources: false });
     const page = await context.newPage();
     page.on('console', (m) => ['error', 'warning'].includes(m.type()) && logs.push(m.text()));
     page.on('pageerror', (e) => logs.push(`Uncaught ${e.message}`));
@@ -121,7 +135,9 @@ async function attempt(browser, html, test, { capture = false } = {}) {
     } catch (error) {
       // The first failing frame, taken while the context is still alive.
       const image = capture ? await page.screenshot({ animations: 'disabled', caret: 'hide' }) : null;
-      return { passed: false, error: errorText(error), stack: frame(error), network, console: logs, image };
+      // A passing attempt never stops its trace, so closing the context discards it.
+      const zip = trace ? await stopTrace(context) : null;
+      return { passed: false, error: errorText(error), stack: frame(error), network, console: logs, image, zip };
     }
   } finally {
     await context.close();
@@ -130,8 +146,9 @@ async function attempt(browser, html, test, { capture = false } = {}) {
 
 async function main() {
   const outArg = process.argv[2];
-  if (!outArg) {
-    console.error('Usage: node vision/lab.mjs <output-directory>');
+  const trace = process.argv.slice(3).includes('--trace');
+  if (!outArg || outArg === '--trace') {
+    console.error('Usage: node vision/lab.mjs <output-directory> [--trace]');
     process.exitCode = 2;
     return;
   }
@@ -144,6 +161,7 @@ async function main() {
   const items = [];
   const cases = [];
   const images = new Map();
+  const traces = new Map();
 
   const browser = await chromium.launch();
   try {
@@ -154,7 +172,7 @@ async function main() {
         const id = shortHash(`vision/${name}`);
         const runs = [];
         for (let n = 0; n < ATTEMPTS; n++) {
-          runs.push(await attempt(browser, SCREENS[scenario.screen](cause), scenario.run, { capture: n === 0 }));
+          runs.push(await attempt(browser, SCREENS[scenario.screen](cause), scenario.run, { capture: n === 0, trace: trace && n === 0 }));
         }
         // Product case: same test on the repaired page. Test case: repaired test on the same page.
         const controls = [];
@@ -183,6 +201,7 @@ async function main() {
         record(`${name}: screenshot is ${VIEWPORT.width}x${VIEWPORT.height}`,
           png.readUInt32BE(16) === VIEWPORT.width && png.readUInt32BE(20) === VIEWPORT.height);
         images.set(id, png);
+        if (first.zip) traces.set(id, first.zip);
 
         const item = {
           id,
@@ -221,6 +240,10 @@ async function main() {
 
   for (const [id, png] of images) await writeFile(join(out, 'images', `${id}.png`), png);
   counts.images = images.size;
+  if (trace) {
+    await mkdir(join(out, 'traces'), { recursive: true });
+    for (const [id, zip] of traces) await writeFile(join(out, 'traces', `${id}.zip`), zip);
+  }
   const ok = assertions.every((a) => a.ok);
   const save = (file, data) => writeFile(join(out, file), `${JSON.stringify(data, null, 1)}\n`);
   await save('checks.json', { schema: 1, ok, counts, assertions });

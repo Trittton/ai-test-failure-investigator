@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// Usage: node lab/collect.mjs <dev|eval> <output-directory> [--screens]
+// Usage: node lab/collect.mjs <dev|eval> <output-directory> [--screens [--trace]]
 import { createHash } from 'node:crypto';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { resolve, join } from 'node:path';
 import { chromium } from 'playwright';
 import { createShop, ORIGIN, INVENTORY } from './shop.mjs';
@@ -74,7 +75,19 @@ function driver(page, log) {
   };
 }
 
-async function attempt(browser, name, fault, n, screens) {
+// tracing.stop() only writes to a path; go through a temporary file so the zip is held like the PNG.
+async function stopTrace(context) {
+  const dir = await mkdtemp(join(tmpdir(), 'trace-'));
+  try {
+    const path = join(dir, 'trace.zip');
+    await context.tracing.stop({ path });
+    return await readFile(path);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+}
+
+async function attempt(browser, name, fault, n, screens, trace) {
   const active = fault && (!fault.on || fault.on.includes(n));
   const handle = createShop(fault?.shop, n);
   const log = { code: [], steps: [], network: [], console: [] };
@@ -104,6 +117,7 @@ async function attempt(browser, name, fault, n, screens) {
       }
       return route.fulfill({ ...response, headers: { 'access-control-allow-origin': '*' } });
     });
+    if (trace) await context.tracing.start({ snapshots: true, screenshots: true, sources: false });
     const page = await context.newPage();
     page.setDefaultTimeout(TIMEOUT);
     page.on('console', (m) => ['error', 'warning'].includes(m.type()) && log.console.push(clip(clean(m.text()), 110)));
@@ -126,14 +140,15 @@ async function attempt(browser, name, fault, n, screens) {
       const image = screens
         ? await page.screenshot({ type: 'png', animations: 'disabled', timeout: SHOT_TIMEOUT })
         : undefined;
-      return { passed: false, evidence, image };
+      const zip = trace ? await stopTrace(context) : undefined;
+      return { passed: false, evidence, image, zip };
     }
   } finally {
     await context.close();
   }
 }
 
-async function runSuite(browser, fault, screens) {
+async function runSuite(browser, fault, screens, trace) {
   const results = {};
   // Isolate every attempt in its own browser context. Collect in declaration
   // order even when the independent checks complete out of order.
@@ -145,7 +160,9 @@ async function runSuite(browser, fault, screens) {
   await Promise.all(Array.from({ length: 5 }, async () => {
     while (queue.length) {
       const { name, n } = queue.shift();
-      results[name][n - 1] = await attempt(browser, name, fault, n, screens);
+      // Trace only the attempt expected to fail first. A different outcome fails the whole run.
+      const traced = trace && fault?.expect[name]?.indexOf('F') === n - 1;
+      results[name][n - 1] = await attempt(browser, name, fault, n, screens, traced);
     }
   }));
   return results;
@@ -161,8 +178,9 @@ const tally = (results) => {
 async function main() {
   const [split, outArg, ...flags] = process.argv.slice(2);
   const screens = flags.includes('--screens');
-  if (!['dev', 'eval'].includes(split) || !outArg || flags.length !== Number(screens)) {
-    console.error('Usage: node lab/collect.mjs <dev|eval> <output-directory> [--screens]');
+  const trace = flags.includes('--trace');
+  if (!['dev', 'eval'].includes(split) || !outArg || flags.length !== Number(screens) + Number(trace) || (trace && !screens)) {
+    console.error('Usage: node lab/collect.mjs <dev|eval> <output-directory> [--screens [--trace]]');
     process.exitCode = 2;
     return;
   }
@@ -174,6 +192,7 @@ async function main() {
   const items = [];
   const cases = [];
   const images = new Map(); // item id -> PNG buffer
+  const traces = new Map(); // item id -> trace zip buffer
   const browser = await chromium.launch();
   try {
     const controls = await runSuite(browser, undefined, screens);
@@ -186,7 +205,7 @@ async function main() {
     // Faults run only against a clean baseline.
     for (const [index, fault] of checks.unexpected.length ? [] : faults.entries()) {
       const caseId = `${split}-${index + 1}`;
-      const results = await runSuite(browser, fault, screens);
+      const results = await runSuite(browser, fault, screens, trace);
       const ids = [];
       for (const [name, runs] of Object.entries(results)) {
         const actual = pattern(runs);
@@ -198,6 +217,7 @@ async function main() {
         ids.push(id);
         // Same attempt as the text evidence below.
         if (failed.image) images.set(id, failed.image);
+        if (failed.zip) traces.set(id, failed.zip);
         items.push({ id, ...failed.evidence, attempts: runs.map((r) => (r.passed ? 'pass' : 'fail')) });
       }
       cases.push({ id: caseId, cause: fault.cause, summary: fault.summary, ids: ids.sort() });
@@ -220,6 +240,10 @@ async function main() {
   if (screens) {
     await mkdir(join(out, 'images'), { recursive: true });
     for (const [id, image] of images) await writeFile(join(out, 'images', `${id}.png`), image);
+  }
+  if (trace) {
+    await mkdir(join(out, 'traces'), { recursive: true });
+    for (const [id, zip] of traces) await writeFile(join(out, 'traces', `${id}.zip`), zip);
   }
   // Ordering by hash shuffles items so that neighbours do not reveal a shared cause.
   items.sort((a, b) => a.id.localeCompare(b.id));

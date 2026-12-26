@@ -1,0 +1,58 @@
+[
+ {
+  "ids": [
+   "028bee8695",
+   "05267476aa",
+   "22ce132eec",
+   "2498e37d93",
+   "2683ab8df7",
+   "2e28cd0e83",
+   "3f6b6300a6",
+   "471038db9d",
+   "47296fcea3",
+   "4f249521c4",
+   "57b6a42d0b",
+   "5c14f98ba6",
+   "7588793571",
+   "7d9d18b828",
+   "837db10ff6",
+   "8559f28c2e",
+   "878fa2dd66",
+   "90c000fce4",
+   "94b22ea737",
+   "a6803d6c09",
+   "adb1707aa1",
+   "b2652827b5",
+   "ba71bf8bb0",
+   "bf3520d692",
+   "c810cae70e",
+   "d100e9d184",
+   "f1960eaaeb",
+   "f39bf32658",
+   "f6dab54c16"
+  ],
+  "calls": [
+   {
+    "hash": "28ef310e6e84dd2c146582dc2e8e5381559d122d48af83983c372e761c371f64",
+    "model": "claude-sonnet-5-6",
+    "ms": 7158,
+    "turns": 1,
+    "reply": "{\"calls\":[{\"id\":\"d100e9d184\",\"tool\":\"network\",\"reason\":\"See the full category=home response to tell whether the filter returns wrong products or the test expects the wrong category.\"},{\"id\":\"94b22ea737\",\"tool\":\"dom\",\"reason\":\"See which line remains after removal, to tell whether the app removed the wrong item or the test locator is wrong.\"},{\"id\":\"471038db9d\",\"tool\":\"network\",\"reason\":\"Compare the saved request body with the stored address to see whether the client or server truncated it, or the test sent a partial value.\"},{\"id\":\"3f6b6300a6\",\"tool\":\"network\",\"reason\":\"Check the order request body to tell whether the server accepted an empty address or the address was already filled.\"},{\"id\":\"f1960eaaeb\",\"tool\":\"network\",\"reason\":\"Check the timing and responses of the 504 profile calls to see whether it is a gateway or service failure.\"},{\"id\":\"7588793571\",\"tool\":\"screen\",\"reason\":\"See how the page rendered when /cart.js was reset, to confirm the missing elements come from the failed script load.\"}]}"
+   },
+   {
+    "hash": "ac44db3556ceb282c092f32c8b0cbf4e16a2e9c5ec2ffb774c63685f25cd5d79",
+    "model": "claude-sonnet-5-6",
+    "ms": 9641,
+    "turns": 1,
+    "reply": "{\"calls\":[{\"id\":\"d100e9d184\",\"tool\":\"dom\",\"reason\":\"See which cards the home filter shows, to separate wrong filtering in the app from a test that expects the wrong product or category.\"},{\"id\":\"3f6b6300a6\",\"tool\":\"actions\",\"reason\":\"Confirm that no address was filled before #place, to tell whether the app accepted an empty address or the test supplied one.\"},{\"id\":\"3f6b6300a6\",\"tool\":\"dom\",\"reason\":\"See the checkout page after the order, to check the address field value and confirmation text.\"}]}"
+   },
+   {
+    "hash": "5ae615e2f112551a463d2f79472374375391b91d7be7c380ff63902350dabe00",
+    "model": "claude-sonnet-5-6",
+    "ms": 26185,
+    "turns": 1,
+    "reply": "{\"groups\":[{\"ids\":[\"028bee8695\",\"4f249521c4\",\"5c14f98ba6\",\"7588793571\",\"878fa2dd66\",\"bf3520d692\",\"f6dab54c16\"],\"cause\":\"infrastructure\",\"hypothesis\":\"The connection was reset while loading /cart.js, so the cart page script never ran. Cart lines, totals, the empty-cart message and the coupon action were therefore missing. The evidence does not show why the connection was reset.\",\"evidence\":[\"GET /cart.js -> net::ERR_CONNECTION_RESET\",\"Failed to load resource: net::ERR_CONNECTION_RESET\",\"page.fill: Timeout 1500ms exceeded.;   - waiting for locator('#qty-p1')\",\"#delivery: expected '€0.00', received '<element not found>' after 1500ms\",\"Screenshot for 7588793571 shows the header, coupon box and Apply button, but no cart lines or totals\"],\"nextCheck\":\"Check the web server or proxy logs for the /cart.js requests at the failure times to find which component reset the connection.\"},{\"ids\":[\"2498e37d93\",\"47296fcea3\",\"57b6a42d0b\",\"adb1707aa1\",\"b2652827b5\"],\"cause\":\"product\",\"hypothesis\":\"The application's price formatting drops trailing zeros, so amounts are not shown with two decimals. The API values themselves look correct.\",\"evidence\":[\"#subtotal: expected '€24.50', received '€24.5'\",\"#price-p1: expected '€18.00', received '€18'\",\"#delivery: expected '€0.00', received '€0'\",\"#discount: expected '-€3.90', received '-€3.9'\",\"GET /api/products/p2 -> 200 {\\\"id\\\":\\\"p2\\\",\\\"price\\\":2450}\"],\"nextCheck\":\"Call the client's price formatting function with 1800, 2450, 390 and 0 and compare the output with the two-decimal format.\"},{\"ids\":[\"05267476aa\",\"2e28cd0e83\",\"c810cae70e\"],\"cause\":\"test\",\"hypothesis\":\"The test clicks Pay before filling the address, so the order is submitted with an empty address and correctly rejected.\",\"evidence\":[\"await page.click('#place')\\nawait page.fill('#address', '12 Harbour Street, Copenhagen')\",\"GET /api/profile -> 200 {\\\"address\\\":\\\"\\\"}\",\"POST /api/orders -> 400 {\\\"reason\\\":\\\"Address is required\\\"}\"],\"nextCheck\":\"Run the flow manually, filling the address before clicking Pay, and confirm that POST /api/orders returns 201.\"},{\"ids\":[\"3f6b6300a6\"],\"cause\":\"product\",\"hypothesis\":\"The application accepted an order with no address, at least for this signed-in user, instead of showing the required-address error. Other tests saw empty-address orders rejected, so validation may depend on the session or on what the client sends.\",\"evidence\":[\"POST /api/orders -> 201 {\\\"id\\\":\\\"A-1001\\\",\\\"total\\\":2299}\",\"textbox #address value=\\\"\\\"\",\"paragraph #confirm \\\"Order A-1001 confirmed\\\"\",\"span #greeting \\\"Hello, Dana\\\"\",\"#checkout-error: expected 'Address is required', received ''\"],\"nextCheck\":\"Capture the POST /api/orders request body in this scenario and check which address value, if any, was sent.\"},{\"ids\":[\"7d9d18b828\"],\"cause\":\"test\",\"hypothesis\":\"The test expects the fixed order number A-1001, but order numbers increase across runs or retries. It passes only when it creates the first order.\",\"evidence\":[\"await expect(page.locator('#confirm')).toHaveText('Order A-1001 confirmed')\",\"received 'Order A-1002 confirmed'\",\"POST /api/orders -> 201 {\\\"id\\\":\\\"A-1002\\\",\\\"total\\\":2299}\",\"\\\"attempts\\\":[\\\"pass\\\",\\\"fail\\\",\\\"fail\\\"]\"],\"nextCheck\":\"Check whether the order store is reset between attempts and what order number each attempt received.\"},{\"ids\":[\"22ce132eec\"],\"cause\":\"infrastructure\",\"hypothesis\":\"The coupon request failed because the backend had no database connections available. An application connection leak cannot be ruled out from this evidence.\",\"evidence\":[\"POST /api/coupon -> 503 {\\\"reason\\\":\\\"Database connection pool exhausted\\\"}\",\"#status: expected 'Coupon applied', received 'Database connection pool exhausted'\"],\"nextCheck\":\"Review database pool usage and server logs at the failure time to see whether load, an outage or unreleased connections exhausted the pool.\"},{\"ids\":[\"2683ab8df7\"],\"cause\":\"infrastructure\",\"hypothesis\":\"The inventory service host name did not resolve, so stock could not be fetched.\",\"evidence\":[\"GET inventory.shop.test/stock/p2 -> net::ERR_NAME_NOT_RESOLVED\",\"received 'Stock unavailable'\"],\"nextCheck\":\"Resolve inventory.shop.test from the test runner and check its DNS or hosts configuration.\"},{\"ids\":[\"8559f28c2e\"],\"cause\":\"infrastructure\",\"hypothesis\":\"The search request intermittently timed out, leaving no result cards.\",\"evidence\":[\"GET /api/products?q=lamp -> net::ERR_TIMED_OUT\",\"\\\"attempts\\\":[\\\"pass\\\",\\\"fail\\\",\\\"pass\\\"]\"],\"nextCheck\":\"Check server and proxy logs for the timed-out search request to see whether it arrived and how long it took.\"},{\"ids\":[\"ba71bf8bb0\"],\"cause\":\"test\",\"hypothesis\":\"The test searches for 'lamps', while the other search tests expecting one card use 'lamp'. The term returns no products, so the test input is probably wrong.\",\"evidence\":[\"await page.fill('#search', 'lamps')\",\"GET /api/products?q=lamps -> 200 {\\\"items\\\":[]}\"],\"nextCheck\":\"Run the same search with 'lamp' and confirm the intended matching rule for plural terms in the search specification.\"},{\"ids\":[\"f39bf32658\"],\"cause\":\"product\",\"hypothesis\":\"The search endpoint does not filter by the query and returns unrelated products for 'lamp'.\",\"evidence\":[\"GET /api/products?q=lamp -> 200 {\\\"items\\\":[{\\\"id\\\":\\\"p1\\\",\\\"name\\\":\\\"Canvas Tote\\\"\",\".card: expected 1, received 4\"],\"nextCheck\":\"Call GET /api/products?q=lamp directly and compare the returned names with the query.\"},{\"ids\":[\"471038db9d\",\"a6803d6c09\"],\"cause\":\"product\",\"hypothesis\":\"The saved address is truncated by the application, either when the client sends it or when the server stores it.\",\"evidence\":[\"#address: expected '12 Harbour Street, Copenhagen', received '12 Harbour Street, C'\",\"GET /api/profile -> 200 {\\\"address\\\":\\\"12 Harbour Street, C\\\"}\",\"PUT /api/profile -> 200\"],\"nextCheck\":\"Capture the PUT /api/profile request body and compare it with the value returned by the next GET to locate where it is cut.\"},{\"ids\":[\"90c000fce4\",\"f1960eaaeb\"],\"cause\":\"infrastructure\",\"hypothesis\":\"The profile endpoint intermittently returned gateway timeouts, so the address could not be loaded or saved.\",\"evidence\":[\"GET /api/profile -> 504 Gateway Timeout\",\"PUT /api/profile -> 504 Gateway Timeout\",\"\\\"attempts\\\":[\\\"fail\\\",\\\"pass\\\",\\\"fail\\\"]\"],\"nextCheck\":\"Check gateway and profile service logs for upstream timeouts at the failed attempt times.\"},{\"ids\":[\"837db10ff6\"],\"cause\":\"test\",\"hypothesis\":\"The test expects outdated or wrong wording. The app shows 'Your cart is empty', which other tests also expect.\",\"evidence\":[\"#empty: expected 'Your basket is empty', received 'Your cart is empty'\",\"await expect(page.locator('#empty')).toHaveText('Your cart is empty')\"],\"nextCheck\":\"Confirm the approved empty-cart wording in the product specification.\"},{\"ids\":[\"94b22ea737\"],\"cause\":\"product\",\"hypothesis\":\"Removing the p1 line actually removed the p4 line, leaving p1 in the cart.\",\"evidence\":[\"click #remove-p1\",\"DELETE /api/cart -> 200 {\\\"lines\\\":[{\\\"id\\\":\\\"p1\\\",\\\"name\\\":\\\"Canvas Tote\\\",\\\"qty\\\":1}]\",\"textbox #qty-p1 value=\\\"1\\\"\",\"#qty-p4: expected true, received false\"],\"nextCheck\":\"Inspect the DELETE /api/cart request payload to see whether the client sent p4 or the server removed the wrong line.\"},{\"ids\":[\"d100e9d184\"],\"cause\":\"test\",\"hypothesis\":\"The test is meant to check office products but clicks the Home filter and then looks for p3, which is not among the home results.\",\"evidence\":[\"category filter shows office products\",\"await page.click('#cat-home')\",\"GET /api/products?category=home\",\"heading #name-p1 \\\"Canvas Tote\\\"\",\"heading #name-p2 \\\"Steel Bottle\\\"\"],\"nextCheck\":\"Click the Office filter manually and check whether p3 is among the two products shown.\"}]}"
+   }
+  ]
+ }
+]

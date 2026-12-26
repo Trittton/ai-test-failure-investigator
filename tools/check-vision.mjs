@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 
+const incidentCount = JSON.parse(readFileSync(new URL('../incidents/records.json',import.meta.url))).length;
 const url = process.argv[2] || new URL('../docs/vision.html',import.meta.url).href;
 const browser = await chromium.launch();
 const errors = [];
@@ -47,11 +49,11 @@ try {
     await key('allgroups').click();
     assert(await fits());
     await page.locator('a[href="#incidents"]').click();
-    assert.equal(await page.locator('.incident').count(),4);
-    assert.equal(await page.locator('.incident a[href*="/actions/runs/"]').count(),8);
-    assert.equal(await page.locator('.incident a[href*="/commit/"]').count(),4);
+    assert.equal(await page.locator('.incident').count(),incidentCount);
+    assert.equal(await page.locator('.incident a[href*="/actions/runs/"]').count(),2*incidentCount);
+    assert.equal(await page.locator('.incident a[href*="/commit/"]').count(),incidentCount);
     assert.deepEqual(errors,[]);
     await page.close();
-    console.log(width+'px: all 37 screenshots, scores, navigation and four incident cards checked');
+    console.log(width+'px: all 37 screenshots, scores, navigation and '+incidentCount+' incident cards checked');
   }
 } finally { await browser.close(); }

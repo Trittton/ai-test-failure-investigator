@@ -98,5 +98,80 @@
     "evidence": "A UI-mode assertion expected one of two diagnostics for an assignment to a constant. Bun reported an attempt to write a readonly property.",
     "fix": "The test also accepts the new Bun diagnostic. The same test-runner job passed.",
     "source": "https://github.com/microsoft/playwright/commit/c975143034281879780bca657414b1babcdb8468"
+  },
+  {
+    "id": "got-redirect-reuse",
+    "repo": "sindresorhus/got",
+    "workflow": "CI",
+    "job": "Node.js 22 on ubuntu-latest",
+    "failed": {
+      "run": 38352237855,
+      "job": 115147006413,
+      "sha": "3ad1694fc786cb862109de3c7901bcf9e9a3287b",
+      "step": "Run npm run test",
+      "at": "2026-10-13T05:36:16Z"
+    },
+    "passed": {
+      "run": 38354821279,
+      "job": 115155130950,
+      "sha": "264ef3c6c7753e03ce0e60c34f1ffe82b610e2af",
+      "step": "Run npm run test",
+      "at": "2026-10-13T06:05:44Z"
+    },
+    "cause": "test",
+    "summary": "An HTTP/2 redirect test failed when ports were reused",
+    "evidence": "The Node 22 job failed on a redirect from HTTP/2 to an HTTP/1.1 origin. The upstream fix identifies port reuse across tests as the source of flakiness.",
+    "fix": "The tests use separate HTTP/2 options for each server. The corresponding Node 22 job passed.",
+    "source": "https://github.com/sindresorhus/got/commit/264ef3c6c7753e03ce0e60c34f1ffe82b610e2af"
+  },
+  {
+    "id": "typescript-eslint-expression",
+    "repo": "typescript-eslint/typescript-eslint",
+    "workflow": "CI",
+    "job": "Lint with build",
+    "failed": {
+      "run": 51625422898,
+      "job": 159572462087,
+      "sha": "188db06c40b0c31cd277d7b0607c2ffa2be650c4",
+      "step": "Run pnpm lint --projects=eslint-plugin --concurrency=auto",
+      "at": "2026-12-24T16:34:49Z"
+    },
+    "passed": {
+      "run": 51634459003,
+      "job": 159602086441,
+      "sha": "082052355f575eeb117757153e68776d40162b6a",
+      "step": "Run pnpm lint --projects=eslint-plugin --concurrency=auto",
+      "at": "2026-12-24T17:28:55Z"
+    },
+    "cause": "product",
+    "summary": "The linter inferred an impossible expression type",
+    "evidence": "The lint job reported a value typed as never where the rule expected an Expression. The report pointed to the JSX handler in no-base-to-string.",
+    "fix": "The handler now declares its input as a TypeScript ESTree expression. The plugin lint step passed.",
+    "source": "https://github.com/typescript-eslint/typescript-eslint/commit/082052355f575eeb117757153e68776d40162b6a"
+  },
+  {
+    "id": "typescript-eslint-realpath",
+    "repo": "typescript-eslint/typescript-eslint",
+    "workflow": "CI",
+    "job": "Lint with build",
+    "failed": {
+      "run": 50319496308,
+      "job": 155219121680,
+      "sha": "f6cf2dbae02bed0911034b5098a6f37edeb33dc5",
+      "step": "Typecheck",
+      "at": "2026-12-18T14:51:02Z"
+    },
+    "passed": {
+      "run": 50417454459,
+      "job": 155559585926,
+      "sha": "bb19facaf4bac858fd8f3533dfeb3755c2bb26f4",
+      "step": "Typecheck",
+      "at": "2026-12-19T00:24:27Z"
+    },
+    "cause": "product",
+    "summary": "An optional host function broke the type check",
+    "evidence": "The tsconfig-utils package failed with TS2379. The host object included realpath even when the underlying system provided no implementation.",
+    "fix": "The host includes realpath only when available. The patch also tests the missing-function case. The type check passed.",
+    "source": "https://github.com/typescript-eslint/typescript-eslint/commit/bb19facaf4bac858fd8f3533dfeb3755c2bb26f4"
   }
 ]

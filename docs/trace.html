@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Replay of recorded AI investigations of failed tests: what the agent asked to see, why, and what it concluded.">
+  <title>AI Test Failure Investigator: follow an investigation</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="trace.css">
+</head>
+<body>
+  <a class="skip" href="#replay">Skip to the investigation</a>
+
+  <header class="mast">
+    <p class="wordmark"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i></span>AI Test Failure Investigator <small>agent trace</small></p>
+    <nav aria-label="Page">
+      <a href="./index.html">← Demo</a>
+      <a href="./vision.html">Screenshots</a>
+      <a href="#comparison">Comparison</a>
+      <a href="./vision.html#incidents" data-key="incidents-link">CI incident archive</a>
+      <a href="https://github.com/Trittton/ai-test-failure-investigator" rel="noopener noreferrer" data-key="source-link">Source ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="replay" class="replay" aria-labelledby="headline">
+      <h1 id="headline">A test failed. <em>What would you check next?</em></h1>
+      <p class="lede">Checkout stalled. The shop asked a customer to choose between two identical addresses. See how the agent investigated the failure using a screenshot and a Playwright trace.</p>
+      <p class="rules">Recorded replay · 7 of 8 matched cases correct · 1 unresolved · 15 of 15 shop cases correct</p>
+
+      <noscript><p class="notice">This page needs JavaScript to show the recorded investigations.</p></noscript>
+      <p id="notice" class="notice" role="alert" hidden></p>
+
+      <div id="trace-root"></div>
+      <p id="announce" class="sr-only" role="status"></p>
+    </section>
+
+    <section id="comparison" class="benchmarks" aria-labelledby="c-title">
+      <h2 id="c-title">How the four methods answered</h2>
+      <p class="sub">The agent classified one more matched case correctly than the screenshot model and took about twice as much model time. Both classified all 15 shop cases correctly.</p>
+      <div id="tables-root"></div>
+    </section>
+
+    <section class="method" aria-labelledby="m-title">
+      <h2 id="m-title">Before you draw conclusions</h2>
+      <ol>
+        <li><b>Synthetic and small.</b> The failures were created on purpose in demonstration apps. They do not represent production failures.</li>
+        <li><b>Recorded.</b> This page replays saved runs and calls no model. One run per method cannot measure run-to-run variation.</li>
+        <li><b>Same starting point.</b> The text and screenshot baselines come from v1.3. We kept the original text and recorded new traces. All screenshots matched. Two shop histories had different final network events or ordering on replay.</li>
+        <li><b>Tool budget.</b> The agent must ask for evidence in its first round. It can request up to six items per round for three rounds. Requests in one round are chosen together.</li>
+        <li><b>Format recovery.</b> One response needed an extra call to remove two misplaced brackets. With strict parsing alone, six of eight matched cases would have a valid correct answer.</li>
+        <li><b>Stated reasons.</b> The reason beside each request is what the model wrote. It is not proof of how the model reached its answer.</li>
+        <li><b>Grading.</b> Only the cause category and, for the shop suite, the grouping are scored. The explanation and next check are not.</li>
+        <li><b>Time and cost.</b> Time is the sum of model calls, including CLI startup. The calls ran on a subscription, so cost is unavailable.</li>
+      </ol>
+      <p><a href="./vision.html#incidents">See the growing archive of real CI incidents</a> (not scored here) · <a href="https://github.com/Trittton/ai-test-failure-investigator" rel="noopener noreferrer">Read the source ↗</a></p>
+    </section>
+  </main>
+
+  <dialog id="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-bar">
+      <h2 id="lightbox-title">Screenshot</h2>
+      <a id="lightbox-link" target="_blank" rel="noopener">Open image file ↗</a>
+      <form method="dialog"><button data-key="close-shot">Close</button></form>
+    </div>
+    <div class="lightbox-body" tabindex="0" role="region" aria-label="Full-size screenshot"><img id="lightbox-image" alt=""></div>
+  </dialog>
+
+  <script src="trace-data.js"></script>
+  <script src="trace.js"></script>
+</body>
+</html>

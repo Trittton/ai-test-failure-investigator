@@ -13,13 +13,14 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --ignore-scripts --no-audit
+      - run: npx playwright install --with-deps chromium
       - run: npm test
       - run: npm run verify
-      - run: npx playwright install --with-deps chromium
       - run: node tools/check-demo.mjs
       - run: node tools/check-challenge.mjs
       - run: node tools/check-field.mjs
       - run: node tools/check-vision.mjs
+      - run: node tools/check-trace.mjs
       - run: npm ci --prefix field/deps --ignore-scripts --no-audit
       - run: node field/collect.mjs work/field
       - run: git diff --no-index --exit-code records/field/corpus.json work/field/corpus.json
@@ -32,4 +33,5 @@ jobs:
           npm run collect -- dev work/dev
           npm run collect -- eval work/eval
           node challenge/lab.mjs work/challenge
-          node vision/lab.mjs work/pairs
+          node vision/lab.mjs work/pairs --trace
+          node trace/collect.mjs work/pairs
