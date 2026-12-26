@@ -80,7 +80,16 @@ async function prepareOutputDir(workspace, input) {
   const message = 'Input "output-dir" must be a directory inside the workspace';
   if (!inside(workspace, target)) throw new InputError(message);
   try {
-    await mkdir(target, { recursive: true });
+    // Check each parent before creating a child beneath it. Never follow a link out.
+    let parent = workspace;
+    for (const part of relative(workspace, target).split(sep).filter(Boolean)) {
+      parent = join(parent, part);
+      try { await mkdir(parent); } catch (error) {
+        if (error.code !== 'EEXIST') throw error;
+      }
+      const info = await lstat(parent);
+      if (!info.isDirectory() || info.isSymbolicLink()) throw new InputError(message);
+    }
     const real = await realpath(target);
     if (!inside(workspace, real)) throw new InputError(message);
     return real;

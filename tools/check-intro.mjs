@@ -56,7 +56,7 @@ try {
     await page.close();
     console.log(width+'px: diagnosis, records, scores and cart link OK');
   }
-  if(offline)for(const path of ['README.md','EXPERIMENTS.md']){
+  if(offline)for(const path of ['README.md','EXPERIMENTS.md','integration/README.md']){
     for(const [,target] of readFileSync(path,'utf8').matchAll(/\]\(([^)#\s]+)/g)){
       if(!target.startsWith('https:'))assert(existsSync(resolve(dirname(path),target)),target);
     }

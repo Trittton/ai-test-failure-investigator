@@ -23,13 +23,14 @@ const isObject = (value) => value !== null && typeof value === 'object' && !Arra
 const text = (value) => (typeof value === 'string' ? value : '');
 const list = (value) => (Array.isArray(value) ? value.filter(isObject) : []);
 
-// Deterministic for the same report; a repeated identity gets a numbered, still deterministic, id.
+// Deterministic for the same report. Repeated identities get a numeric suffix.
 function stableId(parts, seen) {
   const base = JSON.stringify(parts);
-  for (let n = 0; ; n += 1) {
+  for (let n = seen.get(base) ?? 0; ; n += 1) {
     const id = createHash('sha256').update(n === 0 ? base : `${base}#${n}`).digest('hex').slice(0, 12);
     if (!seen.has(id)) {
-      seen.add(id);
+      seen.set(id, true);
+      seen.set(base, n + 1);
       return id;
     }
   }
@@ -78,7 +79,7 @@ export function fromPlaywright(report, { secrets = [], limits = LIMITS } = {}) {
   if (!isObject(report) || !Array.isArray(report.suites)) throw new TypeError('Not a Playwright JSON report');
   const clean = makeClean(secrets);
   const lines = (values) => values.slice(-limits.lines).map((line) => clean(line, limits.line)).filter((line) => line !== '');
-  const seen = new Set();
+  const seen = new Map();
   const items = [];
   const tests = [];
   const counts = { total: 0, passed: 0, failed: 0, flaky: 0, skipped: 0, timedOut: 0, globalErrors: 0 };

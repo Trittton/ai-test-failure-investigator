@@ -1,6 +1,7 @@
 name: Playwright failure investigation
 on:
   push:
+    branches: ['**']
   pull_request:
   workflow_dispatch:
     inputs:
@@ -32,16 +33,19 @@ jobs:
         id: tests
         env:
           PLAYWRIGHT_JSON_OUTPUT_NAME: results.json
-          INJECT_FAULT: ${{ (inputs.fault || (github.event_name == 'push' && github.ref == 'refs/heads/develop/actions-integration')) && 'yes' || 'no' }}
+          INJECT_FAULT: ${{ inputs.fault && 'yes' || 'no' }}
         run: npx playwright test examples/playwright/checkout.spec.mjs --reporter=json --workers=1 --retries=1
       - name: Start local model on a trusted failure
         id: server
         if: >-
           !cancelled() && steps.tests.outcome == 'failure' &&
-          (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop/actions-integration'))) &&
+          (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')) &&
           inputs.mode != 'rules' && hashFiles('results.json') != ''
         continue-on-error: true
         run: bash examples/playwright/local-model.sh
+      - name: Disclose model startup failure
+        if: ${{ !cancelled() && steps.server.outcome == 'failure' }}
+        run: echo 'The local inference server did not start. Using offline rules.' >> "$GITHUB_STEP_SUMMARY"
       - name: Investigate Playwright results
         if: ${{ !cancelled() && hashFiles('results.json') != '' }}
         uses: ./

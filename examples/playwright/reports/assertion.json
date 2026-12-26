@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "tool": "ai-test-failure-investigator",
+  "action": {
+    "engine": "agent",
+    "requestedMode": "agent",
+    "fallback": null,
+    "model": "local-qwen",
+    "outcome": "failed",
+    "groups": 1,
+    "analysed": 1,
+    "omitted": 0,
+    "truncated": false,
+    "agentReads": 1,
+    "limits": {
+      "modelItems": 25,
+      "modelChars": 120000,
+      "agentRounds": 1,
+      "agentReads": 6
+    }
+  },
+  "counts": {
+    "total": 2,
+    "passed": 1,
+    "failed": 1,
+    "flaky": 0,
+    "skipped": 0,
+    "timedOut": 0,
+    "globalErrors": 0
+  },
+  "groups": [
+    {
+      "ids": [
+        "9b924d4aa92c"
+      ],
+      "cause": "test",
+      "hypothesis": "The test code is wrong",
+      "evidence": [
+        "Error: expect(locator).toHaveText(expected) failed",
+        "Locator:  getByTestId('invoice-total')",
+        "Expected: \"$128.00\""
+      ],
+      "nextCheck": "Check the test code for the locator 'invoice-total' and ensure the expected text matches the actual value."
+    }
+  ],
+  "tests": [
+    {
+      "id": "9b924d4aa92c",
+      "project": "",
+      "file": "examples/playwright/checkout.spec.mjs",
+      "line": 5,
+      "kind": "failed",
+      "timedOut": false,
+      "title": "examples/playwright/checkout.spec.mjs > standard shipping keeps the invoice total equal to the subtotal",
+      "attempts": [
+        "fail",
+        "fail"
+      ]
+    }
+  ],
+  "agentSteps": [
+    {
+      "round": 1,
+      "id": "9b924d4aa92c",
+      "tool": "error",
+      "reason": "Error: expect(locator).toHaveText(expected) failed"
+    }
+  ]
+}

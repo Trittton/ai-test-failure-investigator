@@ -1,6 +1,6 @@
 {
   "name": "ai-test-failure-investigator",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "private": true,
   "description": "Reproduce browser test failures, compare rules and model diagnoses, and inspect the evidence.",
   "type": "module",

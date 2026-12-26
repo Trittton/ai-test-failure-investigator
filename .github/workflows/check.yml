@@ -16,6 +16,28 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm test
       - run: npm run verify
+      - name: Capture one known failure and one pass for the action contract
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_NAME: work/contract.json
+          INJECT_FAULT: 'yes'
+        run: |
+          mkdir -p work
+          status=0
+          npx playwright test examples/playwright/checkout.spec.mjs --reporter=json --workers=1 --retries=1 || status=$?
+          test "$status" = 1
+      - uses: ./
+        id: contract
+        with:
+          report: work/contract.json
+          output-dir: work/contract
+      - name: Verify the controlled failure report
+        env:
+          ENGINE: ${{ steps.contract.outputs.engine }}
+          OUTCOME: ${{ steps.contract.outputs.outcome }}
+        run: |
+          test "$ENGINE" = rules
+          test "$OUTCOME" = failed
+          node tools/check-action.mjs work/contract/report.json
       - run: node tools/check-intro.mjs
       - run: node tools/check-demo.mjs
       - run: node tools/check-challenge.mjs

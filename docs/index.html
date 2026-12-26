@@ -108,7 +108,7 @@
         <details><summary>02 &nbsp; How does the agent choose tools?</summary><p>Sonnet returns a JSON request naming the item, the tool and a reason. The controller checks the request, returns the evidence and asks again. The browser agent can inspect actions, requests, console messages, the final page structure (DOM) and a screenshot. The CI agent can read error lines, surrounding context and environment details. Each gets up to three rounds. Tools read saved data only.</p><a href="https://github.com/Trittton/ai-test-failure-investigator/blob/main/trace/agent.mjs">Read the controller ↗</a></details>
         <details><summary>03 &nbsp; How do we check an answer?</summary><p>The validator requires every ID exactly once. A cause counts as correct only if every symptom of that fault gets the right category. Pairwise F1 measures whether related failures stay together and unrelated ones stay apart. An “unknown” is an abstention. The scorer keeps it separate from a wrong guess.</p><a href="https://github.com/Trittton/ai-test-failure-investigator/blob/main/challenge/protocol.mjs">Read the scoring code ↗</a></details>
       </div>
-      <a class="run" href="https://github.com/Trittton/ai-test-failure-investigator#run-it-locally">Reproduce the experiment ↗</a>
+      <p class="links"><a href="https://github.com/Trittton/ai-test-failure-investigator/tree/main/integration">Use the GitHub Action on your own Playwright report ↗</a><a href="https://github.com/Trittton/ai-test-failure-investigator#run-it-locally">Reproduce the experiment ↗</a></p>
     </section>
   </main>
   <script src="trace-data.js"></script>

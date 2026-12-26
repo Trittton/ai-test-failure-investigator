@@ -2,7 +2,7 @@
 
 When a test fails, should you check the **application**, the **test itself**, or the **environment** it ran in? This project groups failures that may share a cause, shows the evidence behind each diagnosis and suggests one check to run next.
 
-**[Try the interactive demo](https://trittton.github.io/ai-test-failure-investigator/)** · [Follow an agent investigation](https://trittton.github.io/ai-test-failure-investigator/trace.html) · [Inspect the experiments](EXPERIMENTS.md)
+**[Try the interactive demo](https://trittton.github.io/ai-test-failure-investigator/)** · [Use in GitHub Actions](integration/README.md) · [Follow an agent investigation](https://trittton.github.io/ai-test-failure-investigator/trace.html) · [Inspect the experiments](EXPERIMENTS.md)
 
 ### Same error, two different causes
 
@@ -11,6 +11,12 @@ A checkout test expects **$128**. The page shows **$140**. With free shipping, t
 [![The checkout replay shows a $128 subtotal, free shipping and a $140 receipt. The investigator suggests checking the payment record.](docs/checkout-preview.png)](https://trittton.github.io/ai-test-failure-investigator/#express)
 
 [Switch to express shipping →](https://trittton.github.io/ai-test-failure-investigator/#express) The demo replays saved answers. The short diagnosis on screen is an edited summary of a recorded Claude Sonnet answer, and the original JSON sits under the evidence on the same page. No sign-in, API key or uploads.
+
+### Investigate your own Playwright run
+
+The [GitHub Action](integration/README.md) reads a Playwright JSON report, groups failures and writes a suggested next check to the job summary. It works offline with rules or with a model. The test job keeps its exit status.
+
+In two [live runs on GitHub](integration/README.md#two-recorded-runs), a small model initially blamed the test. After the report included the receipt breakdown and we revised the prompt, it identified the shop defect. Both runs used an intentionally broken sample checkout.
 
 ### What would you like to investigate?
 
