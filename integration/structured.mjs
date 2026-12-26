@@ -31,6 +31,6 @@ export async function constrained(bundle, mode, env, timeoutMs) {
       first = false;
       return inspect(text + '\nOnly one investigation round is available. Choose the most informative tool for each item. Prefer error for assertion failures.');
     }
-    return answer(text + '\nThe inspection round is over. Reply now with the final groups. Quote exact observed values in evidence.');
+    return answer(text + '\nThe inspection round is over. Reply now with the final groups. Quote exact observed values in evidence. Distinguish application behaviour from test expectations using any independent observations. If the observations cannot separate them, choose unknown.');
   });
 }
