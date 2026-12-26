@@ -3,181 +3,115 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Recorded demo: grouping Playwright test failures by likely cause and suggesting where to check next.">
-  <title>AI Test Failure Investigator: recorded demo</title>
+  <title>AI Test Failure Investigator · Why did the test fail?</title>
+  <meta name="description" content="Compare two identical checkout failures. See how an AI investigator groups broken tests, checks evidence and suggests what to inspect next.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="intro.css">
 </head>
 <body>
-  <a class="skip" href="#workbench">Skip to the investigation</a>
-
+  <a class="skip" href="#example">Skip to the example</a>
   <header class="mast">
-    <p class="wordmark"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i></span>AI Test Failure Investigator <small>v1</small></p>
+    <p class="wordmark"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i></span>AI Test Failure Investigator</p>
     <nav aria-label="Page">
-      <a href="#workbench">Cases</a>
-      <a href="#benchmarks">Results</a>
-      <a href="challenge.html">Missing evidence</a>
-      <a href="field.html">Open-source bugs</a>
-      <a href="vision.html">Screenshots</a>
-      <a href="trace.html">Trace agent</a>
-      <a href="ci.html">Real CI failures ↗</a>
-      <a href="https://github.com/Trittton/ai-test-failure-investigator" rel="noopener noreferrer">Source ↗</a>
+      <a href="#cases">More cases</a>
+      <a href="#results">Results</a>
+      <a href="#engine">How it works</a>
+      <a href="https://github.com/Trittton/ai-test-failure-investigator">GitHub ↗</a>
     </nav>
   </header>
-
   <main>
-    <section class="hero" aria-labelledby="headline">
-      <h1 id="headline"><span>Seven tests failed.</span> <em>Only one thing broke.</em></h1>
-      <p class="lede">This tool groups failed Playwright tests by likely cause. It shows the evidence behind each diagnosis and suggests what to check next.</p>
+    <section class="opening" aria-labelledby="headline">
+      <h1 id="headline">A test failed. <em>Where do you start?</em></h1>
+      <p>This AI assistant reads automated test reports, groups related failures and suggests what to check first. Try switching the shipping option below.</p>
+    </section>
 
-      <figure class="funnel" aria-labelledby="funnel-caption">
-        <figcaption id="funnel-caption">Recorded demo · 7 failed cart checks, 1 broken request</figcaption>
-        <div class="flow">
-          <ol class="checks" aria-label="Seven failed checks">
-            <li><button type="button" data-open="llm" data-item="028bee8695" disabled>changed quantity survives reload</button></li>
-            <li><button type="button" data-open="llm" data-item="4f249521c4" disabled>removed line leaves the cart</button></li>
-            <li><button type="button" data-open="llm" data-item="5c14f98ba6" disabled>coupon reduces the total</button></li>
-            <li><button type="button" data-open="llm" data-item="7588793571" disabled>large orders ship free</button></li>
-            <li><button type="button" data-open="llm" data-item="878fa2dd66" disabled>empty cart is explained</button></li>
-            <li><button type="button" data-open="llm" data-item="bf3520d692" disabled>cart is emptied after payment</button></li>
-            <li><button type="button" data-open="llm" data-item="f6dab54c16" disabled>cart total includes delivery fee</button></li>
-          </ol>
-          <svg class="fan" viewBox="0 0 100 700" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <path d="M0 50C55 50 45 350 100 350"/>
-            <path d="M0 150C55 150 45 350 100 350"/>
-            <path d="M0 250C55 250 45 350 100 350"/>
-            <path d="M0 350H100"/>
-            <path d="M0 450C55 450 45 350 100 350"/>
-            <path d="M0 550C55 550 45 350 100 350"/>
-            <path d="M0 650C55 650 45 350 100 350"/>
-          </svg>
-          <div class="cause">
-            <div class="request">
-              <span class="tag">One broken request</span>
-              <code><b>GET /cart.js</b> <span>ERR_CONNECTION_RESET</span></code>
-            </div>
-            <p class="check-next"><b>Next check</b> Check the server and proxy logs for the <code>/cart.js</code> request.</p>
+    <section id="example" aria-label="Compare two recorded checkout failures">
+      <div class="failure">
+        <span class="failed"><b aria-hidden="true">×</b> Failed</span>
+        <span class="checkname">Checkout total</span>
+        <p>Test expected <strong>$128</strong> <span aria-hidden="true">→</span> Page showed <strong>$140</strong></p>
+        <span class="record">Recorded demo · Sample shop</span>
+      </div>
+      <div class="experiment">
+        <div class="desk">
+          <div class="switch" role="group" aria-label="Choose a recorded invoice">
+            <button type="button" data-choice="product" aria-pressed="true" disabled>Free shipping</button>
+            <button type="button" data-choice="test" aria-pressed="false" disabled>Express +$12</button>
           </div>
+          <div class="receipt">
+            <div class="seller">
+              <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="currentColor"/><path d="M4 23 13 8l5 8 3-4 7 11Z" fill="#fffdf8"/></svg>
+              Fernway Supply <small>FW-20481</small>
+            </div>
+            <dl>
+              <div><dt>Items</dt><dd>$128.00</dd></div>
+              <div class="shipping"><dt id="shipping">Standard shipping</dt><dd id="fee">Free</dd></div>
+              <div class="paid"><dt>Total paid</dt><dd>$140.00</dd></div>
+            </dl>
+          </div>
+          <a id="screenshot" href="frames/pairs/0bc3cc4a3c.png" target="_blank" rel="noopener">View original screenshot ↗</a>
         </div>
-        <p class="both">AI and simple rules <b>both</b> grouped these seven correctly.</p>
-      </figure>
+        <div class="finding">
+          <p class="kicker">Likely cause <span>/</span> AI summary</p>
+          <div id="diagnosis" aria-live="polite" aria-atomic="true">
+            <h2 id="suspect">Check the shop.</h2>
+            <p id="reason">The items add up to $128 and shipping is free. The receipt leaves $12 unexplained.</p>
+            <h3>What to check next</h3>
+            <p id="next">Compare the receipt with the payment record. Did the customer actually pay $140, or is the displayed total wrong?</p>
+          </div>
+          <button type="button" class="flip" id="flip" disabled>Try the same test with express shipping <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <details class="inspect" id="evidence">
+        <summary>Inspect the agent’s evidence and original answer</summary>
+        <div class="inspect-content">
+          <p>The model could not tell from the error text alone. The agent requested three records in one round. It found the shipping fee in the page structure without requesting an image. The JSON below uses the replay’s case ID.</p>
+          <div id="steps"></div>
+          <details class="raw"><summary>Original test error</summary><pre id="error" tabindex="0"></pre></details>
+          <details class="raw"><summary>Model answer · JSON</summary><pre id="json" tabindex="0"></pre></details>
+          <a href="vision.html">Compare both screenshots and diagnoses →</a>
+        </div>
+      </details>
+      <noscript><p>Turn on JavaScript to switch cases, or <a href="frames/pairs/bc779b5250.png">inspect the express invoice</a>. It includes $12 shipping that the test missed.</p></noscript>
+    </section>
 
-      <div class="pitch">
-        <p class="actions">
-          <button type="button" class="primary" data-open="llm" data-item="028bee8695" disabled>Open the cart incident ↓</button> <a class="challenge-link" href="field.html">Explore 12 real bugs →</a>
-        </p>
-        <p class="built">I built a test shop to reproduce bugs and compare AI diagnoses with a set of rules.</p>
-        <ul class="skills" aria-label="Skills used">
-          <li>JavaScript</li>
-          <li>Playwright</li>
-          <li>LLM evaluation</li>
-          <li>Root cause analysis</li>
-        </ul>
+    <section class="section" id="cases">
+      <h2>Three more investigations</h2>
+      <div class="paths">
+        <a href="shop.html"><span class="kicker">Group failures</span><strong>Seven tests, one broken cart</strong><span>Quantity, coupons and delivery all failed. One missing script connects the seven reports.</span><b>See the shared cause →</b></a>
+        <a href="trace.html"><span class="kicker">Follow the agent</span><strong>Checkout stopped at an address</strong><span>The shop offered two identical addresses. See which browser records the agent opened to find the blocked click.</span><b>Step through the trace →</b></a>
+        <a href="ci.html#django-docs-lint"><span class="kicker">See a wrong answer</span><strong>Was the line really too long?</strong><span>The AI blamed Django’s documentation. The maintainers changed the checker. Compare the log with the fix.</span><b>Read the real incident →</b></a>
       </div>
     </section>
 
-    <aside class="contrast" aria-labelledby="contrast-title">
-      <div>
-        <h2 id="contrast-title">Where AI did better</h2>
-        <p>Three failures of “search narrows the catalog”. The rules grouped them as one product bug. The model found three causes.</p>
-        <button type="button" class="link" data-open="rules" data-item="f39bf32658" disabled>Inspect the merged rules group →</button>
+    <section class="section" id="results">
+      <h2>When did the extra evidence help?</h2>
+      <p class="scope">Each row counts cases where the predicted cause category matched the answer key. A correct category can still come with a flawed explanation.</p>
+      <div class="evidence-row">
+        <div><a href="vision.html">Eight simulated checkout failures ↗</a><p>Four pairs shared identical error text. The text model chose “unknown” every time. Screenshots revealed clues such as shipping fees.</p></div>
+        <div id="visual-score" class="bars"></div>
       </div>
-      <ul>
-        <li><button type="button" class="infrastructure" data-open="llm" data-item="8559f28c2e" disabled><b>Infrastructure</b>Request timed out <span aria-hidden="true">→</span></button></li>
-        <li><button type="button" class="test" data-open="llm" data-item="ba71bf8bb0" disabled><b>Test problem</b>Typed “lamps” <span aria-hidden="true">→</span></button></li>
-        <li><button type="button" class="product" data-open="llm" data-item="f39bf32658" disabled><b>Product bug</b>4 results instead of 1 <span aria-hidden="true">→</span></button></li>
-      </ul>
-    </aside>
-
-    <noscript><p class="notice">This demo needs JavaScript to replay the recorded results.</p></noscript>
-    <p id="notice" class="notice" role="alert" hidden></p>
-
-    <div id="app" hidden>
-      <section id="workbench" class="workbench" aria-labelledby="wb-title">
-        <div class="wb-head">
-          <div class="wb-title">
-            <h2 id="wb-title">Investigation bench</h2>
-            <p class="sub">Saved answers, replayed in your browser. No upload or API key needed.</p>
-          </div>
-          <fieldset class="seg">
-            <legend>Dataset</legend>
-            <button type="button" data-split="eval" aria-pressed="true">Evaluation</button>
-            <button type="button" data-split="dev" aria-pressed="false">Development</button>
-          </fieldset>
-          <fieldset class="seg">
-            <legend>Answers from</legend>
-            <span id="models"></span>
-          </fieldset>
-          <fieldset class="seg">
-            <legend>Arrange failures by</legend>
-            <button type="button" data-view="model" aria-pressed="true">Investigator’s groups</button>
-            <button type="button" data-view="truth" aria-pressed="false">Injected faults</button>
-          </fieldset>
-        </div>
-        <dl id="facts" class="facts"></dl>
-
-        <figure class="map">
-          <figcaption id="map-caption"></figcaption>
-          <div id="map" class="clusters"></div>
-          <ul class="legend" aria-label="Legend">
-            <li><b class="sw product">P</b>Product bug</li>
-            <li><b class="sw test">T</b>Test problem</li>
-            <li><b class="sw infrastructure">I</b>Infrastructure</li>
-            <li><b class="sw unknown">?</b>Not sure</li>
-          </ul>
-        </figure>
-
-        <div class="bench">
-          <div class="rail">
-            <label class="search">Search cases and evidence
-              <input id="search" type="search" placeholder="e.g. timeout, total, 503" autocomplete="off">
-            </label>
-            <div id="filters" class="filters" role="group" aria-label="Filter by cause"></div>
-            <label class="check"><input id="mismatch" type="checkbox"> Only where it differs from the answer key</label>
-            <p id="count" class="count" role="status"></p>
-            <ol id="list" class="cases"></ol>
-          </div>
-          <article id="detail" class="detail" aria-live="polite" tabindex="-1"></article>
-        </div>
-      </section>
-
-      <section id="benchmarks" class="benchmarks" aria-labelledby="bm-title">
-        <h2 id="bm-title">Rules against the model</h2>
-        <p class="sub">Both received exactly the same shuffled evidence. Neither saw the answer key.</p>
-        <div class="caveat">
-          <p><b>Read these as a small experiment.</b> One recorded run per dataset on a synthetic shop, with only 15 injected faults in evaluation and 7 in development.</p>
-          <p>In evaluation, 31 of the 36 true failure pairs come from just two incidents (the cart reset and a price formatting bug), so grouping scores mostly reflect those two. Nothing here measures time saved or productivity on a real team.</p>
-        </div>
-        <div id="scorecards" class="scorecards"></div>
-        <details class="allmetrics">
-          <summary>All metrics, percentages, time and cost</summary>
-          <div class="tablewrap" tabindex="0" role="region" aria-label="Benchmark table">
-            <table id="table"></table>
-          </div>
-          <dl class="defs">
-            <div><dt>Causes correct</dt><dd>Injected faults whose class (product, test, infrastructure) was identified, out of all injected faults, as counted by the project’s scorer.</dd></div>
-            <div><dt>Pairwise precision</dt><dd>Of all failure pairs placed in one group, the share that really came from the same fault. Low means unrelated failures were merged.</dd></div>
-            <div><dt>Pairwise recall</dt><dd>Of all failure pairs that really share a fault, the share placed together. Low means one problem was split up.</dd></div>
-            <div><dt>Pairwise F1</dt><dd>A single figure that balances precision and recall.</dd></div>
-            <div><dt>Time and cost</dt><dd>Elapsed time and cost cover a whole dataset, not one failure. “Subscription” means usage was not metered in dollars.</dd></div>
-          </dl>
-        </details>
-      </section>
-    </div>
-
-    <section id="method" class="method" aria-labelledby="m-title">
-      <h2 id="m-title">What this does and does not show</h2>
-      <ol>
-        <li><b>Faults are injected on purpose.</b> Each shop failure has a known injected cause.</li>
-        <li><b>One entry per affected test per fault.</b> Each was attempted three times. The pass/fail history is an observation, shown apart from the diagnosis.</li>
-        <li><b>The sample is small.</b> One recorded run over 7 development and 15 evaluation faults. A single case moves a score by several points, and the results say little about other codebases.</li>
-        <li><b>It only reads text.</b> No repairs, screenshots, traces or tools. Treat every hypothesis as a lead to verify.</li>
-      </ol>
-      <p><a href="https://github.com/Trittton/ai-test-failure-investigator" rel="noopener noreferrer">Source and instructions for a live run from the command line ↗</a></p>
+      <div class="evidence-row">
+        <div><a href="ci.html">Thirteen real GitHub Actions failures ↗</a><p>On short log excerpts, the agent tied the simpler approach and took longer. Both made two mistakes and left two cases open.</p></div>
+        <div id="ci-score" class="bars"></div>
+      </div>
+      <p class="caution">Small, selected samples. Each pair shared one text-only answer. Each agent and screenshot case ran separately. One checkout answer needed a JSON formatting retry. With strict parsing, the agent got six correct. Times sum model calls, including startup. We did not measure engineering time saved.</p>
+      <p class="links"><a href="trace.html#comparison">Grouping scores and timings</a><a href="field.html">12 open-source bugs vs. 12 faulty tests</a><a href="challenge.html">What happens when evidence is missing?</a></p>
+    </section>
+    <section class="section" id="engine">
+      <h2>How the investigation works</h2>
+      <p class="scope">The site replays saved answers. No uploads, sign-in or API key required. You can inspect the complete experiment offline or run your own model from the command line.</p>
+      <div class="method-list">
+        <details><summary>01 &nbsp; What does the model see?</summary><p>For browser failures, a Playwright collector saves the assertion, test steps, recent requests, console output and three attempt outcomes. Each history has an opaque ID. The answer key stays with the scorer. For real CI incidents we supply selected failed-job log excerpts and withhold the later change and passing job.</p><a href="https://github.com/Trittton/ai-test-failure-investigator/blob/main/records/vision/pairs/evidence.json">Read the browser inputs ↗</a></details>
+        <details><summary>02 &nbsp; How does the agent choose tools?</summary><p>Sonnet returns a JSON request naming the item, the tool and a reason. The controller checks the request, returns the evidence and asks again. The browser agent can inspect actions, requests, console messages, the final page structure (DOM) and a screenshot. The CI agent can read error lines, surrounding context and environment details. Each gets up to three rounds. Tools read saved data only.</p><a href="https://github.com/Trittton/ai-test-failure-investigator/blob/main/trace/agent.mjs">Read the controller ↗</a></details>
+        <details><summary>03 &nbsp; How do we check an answer?</summary><p>The validator requires every ID exactly once. A cause counts as correct only if every symptom of that fault gets the right category. Pairwise F1 measures whether related failures stay together and unrelated ones stay apart. An “unknown” is an abstention. The scorer keeps it separate from a wrong guess.</p><a href="https://github.com/Trittton/ai-test-failure-investigator/blob/main/challenge/protocol.mjs">Read the scoring code ↗</a></details>
+      </div>
+      <a class="run" href="https://github.com/Trittton/ai-test-failure-investigator#run-it-locally">Reproduce the experiment ↗</a>
     </section>
   </main>
-
-  <script src="results.js"></script>
-  <script src="app.js"></script>
+  <script src="trace-data.js"></script>
+  <script src="ci-data.js"></script>
+  <script src="intro.js"></script>
 </body>
 </html>

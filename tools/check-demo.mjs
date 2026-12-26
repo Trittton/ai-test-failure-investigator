@@ -3,7 +3,8 @@ import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
 
 const browser = await chromium.launch();
-const url = process.argv[2] || new URL('../docs/index.html', import.meta.url).href;
+const home = process.argv[2] || new URL('../docs/index.html', import.meta.url).href;
+const url = new URL('shop.html',home).href;
 const offline = url.startsWith('file:');
 const failures = [];
 try {

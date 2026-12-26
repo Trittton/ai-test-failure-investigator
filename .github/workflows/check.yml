@@ -16,6 +16,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm test
       - run: npm run verify
+      - run: node tools/check-intro.mjs
       - run: node tools/check-demo.mjs
       - run: node tools/check-challenge.mjs
       - run: node tools/check-field.mjs
