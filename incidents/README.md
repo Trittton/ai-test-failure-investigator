@@ -6,7 +6,7 @@ Each entry links a failed job to a later successful job in the same workflow and
 
 The next three document [flaky redirect tests in Got](https://github.com/sindresorhus/got/commit/264ef3c6c7753e03ce0e60c34f1ffe82b610e2af), [a JSX lint failure](https://github.com/typescript-eslint/typescript-eslint/commit/082052355f575eeb117757153e68776d40162b6a) and [an optional realpath function](https://github.com/typescript-eslint/typescript-eslint/commit/bb19facaf4bac858fd8f3533dfeb3755c2bb26f4) in typescript-eslint.
 
-The archive is historical. No workflow is monitored and no model score includes these incidents. A passing job supports the interpretation of a fix, but other inputs can also change between runs.
+The archive is historical. The six v1.5 additions are from Execa, Django, Svelte, Playwright Python, jQuery and Playwright Java. The [CI-only comparison](../ci/README.md) scores all 13 separately from the synthetic experiments. No workflow is monitored. A passing job supports the interpretation of a fix, but other inputs can also change between runs.
 
 ~~~sh
 node incidents/check.mjs

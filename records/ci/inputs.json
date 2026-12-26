@@ -1,0 +1,217 @@
+[
+ {
+  "id": "1af693854a",
+  "step": "Run npx playwright install --with-deps chromium",
+  "diagnostic": [
+   "Cannot install dependencies for ubuntu26.04-x64 with Playwright 1.57.0!",
+   "Error: ERROR: Playwright does not support chromium on ubuntu26.04-x64"
+  ],
+  "context": [
+   "npx playwright install --with-deps chromium",
+   "Failed to install browsers"
+  ],
+  "environment": [
+   "Image: ubuntu-26.04",
+   "node: v24.24.0"
+  ]
+ },
+ {
+  "id": "fbdd1a4abc",
+  "step": "Lint Files",
+  "diagnostic": [
+   "##[error]  18:21  error  '../../../linter/code-path-analysis/code-path' module is restricted from being used  n/no-restricted-require"
+  ],
+  "context": [
+   "node Makefile lint",
+   "Validating JavaScript files",
+   "✖ 1 problem (1 error, 0 warnings)"
+  ],
+  "environment": [
+   "Image: ubuntu-26.04",
+   "node: v26.15.0"
+  ]
+ },
+ {
+  "id": "fcc5e8910d",
+  "step": "Run uv run --locked --no-default-groups --group dev tox run -e typing",
+  "diagnostic": [
+   "src/flask/app.py:206: error: Incompatible types in assignment (expression has",
+   "type \"Mapping[str, Any]\", base class \"App\" defined the type as \"dict[str, Any]\")",
+   "[assignment]",
+   "default_config: cabc.Mapping[str, t.Any] = {"
+  ],
+  "context": [
+   "typing: commands[0]> mypy",
+   "Found 1 error in 1 file (checked 27 source files)"
+  ],
+  "environment": [
+   "Image: ubuntu-24.04"
+  ]
+ },
+ {
+  "id": "06e1431a4e",
+  "step": "Run ./.github/actions/run-test",
+  "diagnostic": [
+   "Error: expect(locator).toHaveText(expected) failed",
+   "-   /TypeError: Assignment to constant variable.|This assignment will throw because \"a\" is a constant/,",
+   "+   \"TypeError: Attempted to assign to readonly property.\","
+  ],
+  "context": [
+   "Locator: locator('iframe[name=trace-viewer]').contentFrame().locator('.CodeMirror-linewidget')",
+   "Timeout: 75000ms",
+   "153 × locator resolved to 1 element",
+   "Retry #1 ───────────────────────────────────────────────────────────────────────────────────────",
+   "Error: expect(locator).toHaveText(expected) failed"
+  ],
+  "environment": [
+   "Image: ubuntu-26.04",
+   "node: v22.24.0"
+  ]
+ },
+ {
+  "id": "8d291ee043",
+  "step": "Run npm run test",
+  "diagnostic": [
+   "not ok 1141 - http2 follows a redirect to an HTTP/1.1 origin",
+   "error:0A000460:SSL routines:ssl3_read_bytes:tlsv1 alert no application protocol:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL alert number 120"
+  ],
+  "context": [
+   "failureType: 'testCodeFailure'",
+   "code: 'ERR_TEST_FAILURE'"
+  ],
+  "environment": [
+   "Image: ubuntu-24.04",
+   "node: v22.23.3"
+  ]
+ },
+ {
+  "id": "9c9c0b1e01",
+  "step": "Run pnpm lint --projects=eslint-plugin --concurrency=auto",
+  "diagnostic": [
+   "1147:29  error  Unsafe use of a `never`-typed value where type `Expression` is expected  @typescript-eslint/no-unsafe-never"
+  ],
+  "context": [
+   "> eslint --config=eslint.config.mjs packages/eslint-plugin --concurrency=auto",
+   "✖ 1 problem (1 error, 0 warnings)"
+  ],
+  "environment": [
+   "Image: ubuntu-26.04",
+   "node: v24.24.0"
+  ]
+ },
+ {
+  "id": "3ac5bb59c5",
+  "step": "Typecheck",
+  "diagnostic": [
+   "Types of property 'realpath' are incompatible.",
+   "Type '((path: string) => string) | undefined' is not assignable to type '(path: string) => string'.",
+   "Type 'undefined' is not assignable to type '(path: string) => string'."
+  ],
+  "context": [
+   "##[group]❌ > nx run tsconfig-utils:\"typecheck:tsrs\"",
+   "> tsrs --build --emitDeclarationOnly",
+   "30       fileExists: fs.existsSync,",
+   "42       useCaseSensitiveFileNames: tsserver.sys.useCaseSensitiveFileNames,"
+  ],
+  "environment": [
+   "Image: ubuntu-26.04",
+   "node: v24.24.0"
+  ]
+ },
+ {
+  "id": "7d422e4130",
+  "step": "Run npm run unit",
+  "diagnostic": [
+   "not ok 3405 - stdin can share a ReadableStream with stdio[*]",
+   "Command failed with ECONNRESET: stdin-fd.js 0",
+   "read ECONNRESET"
+  ],
+  "context": [
+   "ok 3404 - ReadableStream with stdin is canceled on subprocess exit",
+   "not ok 3406 - stdio[*] can share a ReadableStream with another stdio[*]",
+   "Command failed with ECONNRESET: stdin-fd.js 3"
+  ],
+  "environment": [
+   "Image: ubuntu-24.04",
+   "node: v22.23.3"
+  ]
+ },
+ {
+  "id": "76d6873deb",
+  "step": "Lint",
+  "diagnostic": [
+   "[...] Line too long (82/79) (line-too-long-django)",
+   "make: *** [Makefile:179: lint] Error 1"
+  ],
+  "context": [
+   "python lint.py",
+   "Running sphinx-lint on 682 source files...",
+   "##[error]Process completed with exit code 2."
+  ],
+  "environment": [
+   "Image: ubuntu-24.04"
+  ]
+ },
+ {
+  "id": "72ba23335f",
+  "step": "type check",
+  "diagnostic": [
+   "##[error]packages/svelte check: src/compiler/phases/1-parse/index.js(134,48): error TS2345: Argument of type 'string' is not assignable to parameter of type '{ limit: string; }'."
+  ],
+  "context": [
+   "pnpm -r check",
+   "Scope: 2 of 3 workspace projects",
+   "packages/svelte check: Failed",
+   "Exit status 2"
+  ],
+  "environment": [
+   "Image: ubuntu-26.04",
+   "node: v24.24.0"
+  ]
+ },
+ {
+  "id": "14282544ed",
+  "step": "Build Docker image",
+  "diagnostic": [
+   "node: error while loading shared libraries: libatomic.so.1: cannot open shared object file: No such file or directory"
+  ],
+  "context": [
+   "#9 2.760 Installing collected packages: typing-extensions, greenlet, pyee, playwright"
+  ],
+  "environment": [
+   "Image: ubuntu-24.04"
+  ]
+ },
+ {
+  "id": "aee6076b0b",
+  "step": "Run tests",
+  "diagnostic": [
+   "jQuery.support['reliableTrDimensions']: false, expected['reliableTrDimensions']: true;"
+  ],
+  "context": [
+   "support: Verify that support tests resolve as expected per browser",
+   "expected: true",
+   "actual: false"
+  ],
+  "environment": [
+   "Image: ubuntu-26.04",
+   "node: v24.22.1",
+   "User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36"
+  ]
+ },
+ {
+  "id": "25a285189b",
+  "step": "Build the driver",
+  "diagnostic": [
+   "scripts/build_driver.sh: line 156: unzip: command not found",
+   "##[error]Process completed with exit code 127."
+  ],
+  "context": [
+   "Assembling Node.js for win32_x64"
+  ],
+  "environment": [
+   "Image: windows-2025-vs2026",
+   "node: v24.23.0"
+  ]
+ }
+]

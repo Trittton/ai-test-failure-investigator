@@ -173,5 +173,155 @@
     "evidence": "The tsconfig-utils package failed with TS2379. The host object included realpath even when the underlying system provided no implementation.",
     "fix": "The host includes realpath only when available. The patch also tests the missing-function case. The type check passed.",
     "source": "https://github.com/typescript-eslint/typescript-eslint/commit/bb19facaf4bac858fd8f3533dfeb3755c2bb26f4"
+  },
+  {
+    "id": "execa-shared-input",
+    "repo": "sindresorhus/execa",
+    "workflow": "CI",
+    "job": "Node.js 22 on ubuntu",
+    "failed": {
+      "run": 37473444309,
+      "job": 112302604284,
+      "sha": "1cee524b9cbd726becb17c665a4e2e0ff0129623",
+      "step": "Run npm run unit",
+      "at": "2026-10-06T13:46:20Z"
+    },
+    "passed": {
+      "run": 37488644576,
+      "job": 112355217720,
+      "sha": "a9b97f05f4c6898db2284c4465e2f082d6d91eb5",
+      "step": "Run npm run unit",
+      "at": "2026-10-06T15:34:28Z"
+    },
+    "cause": "test",
+    "summary": "Two stream tests failed with a connection reset",
+    "evidence": "Two tests sharing one readable stream across file descriptors failed on Linux. Both reported ECONNRESET from a child process.",
+    "fix": "The replacement test fixture drains all shared descriptors before exiting. The Linux unit job passed.",
+    "source": "https://github.com/sindresorhus/execa/commit/a9b97f05f4c6898db2284c4465e2f082d6d91eb5"
+  },
+  {
+    "id": "django-docs-lint",
+    "repo": "django/django",
+    "workflow": "Docs",
+    "job": "docs",
+    "failed": {
+      "run": 48575760731,
+      "job": 149255703043,
+      "sha": "ef0196228539ed15c84f3d84c0ce902839c83d33",
+      "step": "Lint",
+      "at": "2026-12-10T15:05:06Z"
+    },
+    "passed": {
+      "run": 48577019546,
+      "job": 149260169669,
+      "sha": "27c5302811c4141416842c28ab675a35681187b4",
+      "step": "Lint",
+      "at": "2026-12-10T15:11:00Z"
+    },
+    "cause": "test",
+    "summary": "The documentation checker flagged an exempt block",
+    "evidence": "The docs job reported an 82-character line against a limit of 79. The project changed the checker itself.",
+    "fix": "Django adapted its block exclusions to sphinx-lint 1.1 and bypassed a cache during the custom check. The lint step passed.",
+    "source": "https://github.com/django/django/commit/27c5302811c4141416842c28ab675a35681187b4"
+  },
+  {
+    "id": "svelte-depth-argument",
+    "repo": "sveltejs/svelte",
+    "workflow": "CI",
+    "job": "Lint",
+    "failed": {
+      "run": 51203629008,
+      "job": 158152556721,
+      "sha": "5ae39a115ce180510df17634fde17629ab562b10",
+      "step": "type check",
+      "at": "2026-12-23T00:01:17Z"
+    },
+    "passed": {
+      "run": 51227744801,
+      "job": 158233264370,
+      "sha": "3e173bdc374539095e6d3ef5660f5680bd77ab01",
+      "step": "type check",
+      "at": "2026-12-23T02:24:42Z"
+    },
+    "cause": "product",
+    "summary": "The compiler passed a string where an object was required",
+    "evidence": "A TypeScript check rejected a parser call at the template nesting limit.",
+    "fix": "The passing revision included a change to pass the limit in an object. The revision also changed other files.",
+    "source": "https://github.com/sveltejs/svelte/commit/3e173bdc374539095e6d3ef5660f5680bd77ab01"
+  },
+  {
+    "id": "python-driver-library",
+    "repo": "microsoft/playwright-python",
+    "workflow": "Test Docker",
+    "job": "build (resolute, amd64)",
+    "failed": {
+      "run": 40936096649,
+      "job": 123666925897,
+      "sha": "e7834df1d5036e42d2d4508b99dd84449f256262",
+      "step": "Build Docker image",
+      "at": "2026-10-29T19:00:35Z"
+    },
+    "passed": {
+      "run": 42847843475,
+      "job": 129940053390,
+      "sha": "02e247e3fe492566110e94cbb972f09b69b0952e",
+      "step": "Build Docker image",
+      "at": "2026-11-10T15:46:29Z"
+    },
+    "cause": "infrastructure",
+    "summary": "A browser driver could not start during a Docker build",
+    "evidence": "Loading the Node executable bundled with the Python driver failed because the container lacked libatomic.so.1.",
+    "fix": "The upstream Dockerfiles install libatomic1. The same image build passed.",
+    "source": "https://github.com/microsoft/playwright-python/commit/02e247e3fe492566110e94cbb972f09b69b0952e"
+  },
+  {
+    "id": "jquery-chrome-table",
+    "repo": "jquery/jquery",
+    "workflow": "Browser Tests",
+    "job": "test:no-deprecated - Chrome",
+    "failed": {
+      "run": 41471533904,
+      "job": 125366059596,
+      "sha": "e5e1590c5f538b0c9548f79e7ab871a808c0bea3",
+      "step": "Run tests",
+      "at": "2026-11-02T15:26:08Z"
+    },
+    "passed": {
+      "run": 41496622793,
+      "job": 125453152645,
+      "sha": "feaa9fcdb68cdeadf013d97d8fd40848d4618578",
+      "step": "Run tests",
+      "at": "2026-11-02T18:01:36Z"
+    },
+    "cause": "test",
+    "summary": "Chrome returned a different table feature flag",
+    "evidence": "The support check compared a browser feature probe with an expected value of true. Chrome reported false.",
+    "fix": "The passing change updates the expected flag for Chrome in the browser test. The probe implementation did not change.",
+    "source": "https://github.com/jquery/jquery/commit/feaa9fcdb68cdeadf013d97d8fd40848d4618578"
+  },
+  {
+    "id": "java-driver-unzip",
+    "repo": "microsoft/playwright-java",
+    "workflow": "Build & Test",
+    "job": "dev (playwright-x64-server2025-64-core, chromium)",
+    "failed": {
+      "run": 49265418043,
+      "job": 151569776547,
+      "sha": "d28a3379578d314bd92fa4f843bce78c3b65a237",
+      "step": "Build the driver",
+      "at": "2026-12-14T10:29:22Z"
+    },
+    "passed": {
+      "run": 49604797284,
+      "job": 152757646064,
+      "sha": "bfc48d2612e4160775da05621904d07a93026f13",
+      "step": "Build the driver",
+      "at": "2026-12-15T17:38:05Z"
+    },
+    "cause": "infrastructure",
+    "summary": "The Windows driver build lacked a ZIP utility",
+    "evidence": "The build downloaded its archive but could not invoke unzip. The shell returned exit code 127.",
+    "fix": "The driver script uses a platform-aware extraction helper. The Windows build passed.",
+    "source": "https://github.com/microsoft/playwright-java/commit/bfc48d2612e4160775da05621904d07a93026f13"
   }
 ]

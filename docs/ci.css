@@ -1,0 +1,70 @@
+/* Real CI incident viewer. Builds on style.css. */
+
+main { padding-bottom: 48px; }
+h1 em { display: inline; }
+.intro { padding-block: clamp(14px, 2.4vw, 28px) 14px; }
+.intro h1 { font-size: clamp(1.7rem, 3.4vw, 2.7rem); }
+.lede { margin: 10px 0 6px; max-width: 46em; font-size: 1.08rem; }
+.rules { margin: 0; color: var(--soft); font-size: .85rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+
+.picker { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; grid-template-areas: "prev label select next"; gap: 8px 12px; align-items: center; padding-block: 10px; border-block: 1px solid var(--ink); }
+.picker #prev { grid-area: prev; }
+.picker #next { grid-area: next; }
+.picker label { grid-area: label; font-weight: 600; }
+.picker select { grid-area: select; width: 100%; min-width: 0; font: inherit; color: inherit; background: var(--sheet); border: 1px solid var(--ink); padding: 8px; }
+.step-button { background: transparent; border: 1px solid var(--ink); padding: 8px 12px; }
+.step-button:disabled { opacity: .4; }
+
+#case { margin-top: 18px; overflow-wrap: anywhere; }
+#case h2 { font-size: clamp(1.35rem, 2.6vw, 1.9rem); }
+#case h3, .scores h3 { font-size: 1.25rem; margin: 28px 0 8px; }
+.eyebrow { margin-bottom: 6px; }
+.failed-step { margin: 8px 0; }
+.failed-step code { font-family: var(--mono); font-size: .85rem; }
+.red { display: inline-block; background: var(--coral); color: #fff; font: 700 .72rem var(--mono); padding: 2px 7px; margin-right: 6px; }
+pre { max-height: 240px; }
+
+.glance { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0; margin: 14px 0 0; }
+.glance li { background: var(--sheet); border: 1px solid var(--line); border-top: 4px solid var(--c); padding: 8px 12px; min-width: 0; }
+.glance span { display: block; font-size: .78rem; color: var(--soft); }
+.glance b { display: block; font: 600 1.12rem/1.3 var(--serif); }
+
+.trail { list-style: none; margin: 0; padding: 0; }
+.trail li { border-left: 3px solid var(--navy); padding: 0 0 16px 14px; min-width: 0; }
+.trail p { margin: 0 0 6px; }
+.round { font: .75rem var(--mono); color: var(--soft); margin-right: 8px; }
+summary { cursor: pointer; color: var(--teal); }
+details pre { margin-top: 6px; }
+
+.answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.answer { background: var(--sheet); border: 1px solid var(--line); border-left: 5px solid var(--c); padding: 14px 16px; min-width: 0; }
+.answer h4, .reference h4 { margin-bottom: 4px; }
+.answer p, .reference p { margin: 4px 0 10px; }
+.big { margin-bottom: 4px; }
+.verdict-line { display: inline-block; margin: 0; padding: 2px 9px; font-weight: 700; font-size: .8rem; background: #dcebe5; }
+.verdict-line.wrong { background: #f8dfd8; }
+.verdict-line.unknown-verdict { background: #e5e4e1; }
+.answer ul { margin: 0 0 10px; padding-left: 20px; }
+.time { font: .78rem var(--mono); color: var(--soft); }
+
+.reference { background: #edf1ee; border: 1px solid var(--line); border-left: 5px solid var(--c); padding: 14px 16px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 0; margin: 0; list-style: none; }
+.note { margin-top: 12px; border: 1px dashed var(--teal); padding: 12px 16px; }
+.note p { margin: 0; }
+
+.scores, .method { margin-top: 48px; border-top: 3px double var(--ink); padding-top: 22px; }
+.method { padding-bottom: 0; }
+.scoregrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.scorecard { background: var(--sheet); border: 1px solid var(--ink); padding: 14px 16px; min-width: 0; }
+.scorecard h3 { margin-top: 0 !important; }
+.tally { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 8px; }
+.tally div { display: flex; flex-direction: column-reverse; }
+.tally dt { font-size: .8rem; color: var(--soft); }
+.tally dd { margin: 0; font: 600 1.8rem/1.2 var(--serif); }
+.scorecard p { margin: 0; }
+
+@media (max-width: 700px) {
+  .picker { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "label label" "select select" "prev next"; }
+  .answers, .scoregrid, .glance { grid-template-columns: minmax(0, 1fr); }
+}

@@ -21,6 +21,7 @@ jobs:
       - run: node tools/check-field.mjs
       - run: node tools/check-vision.mjs
       - run: node tools/check-trace.mjs
+      - run: node tools/check-ci.mjs
       - run: npm ci --prefix field/deps --ignore-scripts --no-audit
       - run: node field/collect.mjs work/field
       - run: git diff --no-index --exit-code records/field/corpus.json work/field/corpus.json

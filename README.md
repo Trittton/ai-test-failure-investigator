@@ -6,6 +6,21 @@ Seven Playwright checks failed when the browser lost the connection while loadin
 
 The demo opens on this incident. Pick a square to see one failing test, its last actions, network activity and three attempts. Switch between the model and the rule set to see how each grouped the failures. Select **Injected faults** to compare with the answer key.
 
+## Does asking for logs in steps help?
+
+[Try 13 real CI failures](https://trittton.github.io/ai-test-failure-investigator/ci.html) · [Check the method](ci/README.md)
+
+A connection reset looked like a bug in an HTTP client. Both model runs blamed the client. The maintainers changed how their tests shared ports. You can compare the failed check, each model answer and the upstream fix.
+
+We used the same Sonnet model twice per incident. In one run it chose which parts of the failed job log to open. In the other it read all selected excerpts in one request.
+
+| Method | Correct category | Wrong | Unresolved | Total model time |
+| --- | ---: | ---: | ---: | ---: |
+| Agent | 9 | 2 | 2 | 126 s |
+| All excerpts at once | 9 | 2 | 2 | 59 s |
+
+The agent took longer and did not improve the total score on these short excerpts. The two methods disagreed on which cases to leave open. This comparison uses logs from 13 separate jobs, including one from this project, with no browser trace attached.
+
 ## Can an agent choose which evidence to inspect?
 
 [Step through the trace investigation](https://trittton.github.io/ai-test-failure-investigator/trace.html) · [Compare all four methods](https://trittton.github.io/ai-test-failure-investigator/trace.html#comparison) · [Run the agent](trace/README.md)
@@ -21,7 +36,7 @@ The agent left one case unresolved. One correct answer required a JSON formattin
 
 ## When does a screenshot help?
 
-[Compare the screenshots](https://trittton.github.io/ai-test-failure-investigator/vision.html) · [Browse seven real CI incidents](https://trittton.github.io/ai-test-failure-investigator/vision.html#incidents) · [Reproduce v1.3](vision/README.md)
+[Compare the screenshots](https://trittton.github.io/ai-test-failure-investigator/vision.html) · [Browse 13 real CI incidents](https://trittton.github.io/ai-test-failure-investigator/vision.html#incidents) · [Reproduce v1.3](vision/README.md)
 
 A test expects $128 and sees $140. One invoice shows free shipping and a bad total. The other shows a $12 delivery charge the test missed. Both produce the same error.
 
@@ -47,7 +62,7 @@ The revised rules labelled every symptom as a product defect. They matched all 1
 
 [Does seeing other incidents help?](https://trittton.github.io/ai-test-failure-investigator/field.html#isolation) The booking experiment yielded 24, 23 and 24 correct classifications out of 24 known cases in pooled runs. With a fresh session per fault pair, the results were 19, 20 and 21. Every miss in the isolated runs was an abstention. The inputs and responses are available for inspection.
 
-There are **76 distinct cases** across releases. Fifty controlled faults, fourteen upstream reproductions and twelve intentionally incorrect tests are counted separately. Repeats and additional examples do not increase that count.
+The text experiments through v1.2 cover **76 distinct cases**. Fifty controlled faults, fourteen upstream reproductions and twelve intentionally incorrect tests are counted separately. Repeats and additional examples do not increase that count.
 
 ## What changes when evidence goes missing?
 

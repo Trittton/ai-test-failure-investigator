@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Recorded experiment: an AI reads pieces of real failed GitHub Actions logs and suggests where to look.">
+  <title>AI Test Failure Investigator: real CI failures</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ci.css">
+</head>
+<body>
+  <a class="skip" href="#case">Skip to the example</a>
+
+  <header class="mast">
+    <p class="wordmark"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i></span>AI Test Failure Investigator <small>real CI failures</small></p>
+    <nav aria-label="Page">
+      <a href="./index.html" data-key="home-link">← Demo</a>
+      <a href="./trace.html" data-key="trace-link">Agent trace</a>
+      <a href="https://github.com/Trittton/ai-test-failure-investigator" rel="noopener noreferrer" data-key="source-link">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="headline">
+      <h1 id="headline">An automated check went red. <em>Where should you look?</em></h1>
+      <p class="lede">Projects on GitHub run checks on their code automatically. When one fails, it leaves a long text log. Here an AI asked for pieces of that log and suggested a cause. Then we compared its answer with how the project later fixed it.</p>
+      <p class="rules">Both methods got 9 of 13 categories right. The agent took 126 seconds in total. Reading all excerpts at once took 59. <a href="#scores">See the breakdown</a></p>
+    </section>
+
+    <noscript><p class="notice">This page needs JavaScript to show the recorded cases.</p></noscript>
+    <p id="notice" class="notice" role="alert" data-key="notice" hidden></p>
+
+    <div id="app" hidden>
+      <div class="picker">
+        <button type="button" class="step-button" id="prev" data-key="prev">← Previous</button>
+        <label for="case-select">Real failure <span id="position" data-key="case-position"></span></label>
+        <select id="case-select" data-key="case-select"></select>
+        <button type="button" class="step-button" id="next" data-key="next">Next →</button>
+      </div>
+      <p id="announce" class="sr-only" role="status"></p>
+
+      <article id="case" data-key="case"></article>
+
+      <section class="scores" aria-labelledby="s-title">
+        <h2 id="s-title">All cases together</h2>
+        <p class="sub">We score the category only. An explanation can still be wrong. “Unknown” means the model chose to leave the case open.</p>
+        <div id="scores"></div>
+      </section>
+    </div>
+
+    <section class="method" aria-labelledby="m-title">
+      <h2 id="m-title">Keep in mind</h2>
+      <ol>
+        <li><b>Small sample.</b> A handful of public failures. It does not show how often the AI would be right on yours.</li>
+        <li><b>The AI may know these projects.</b> They are public, so its training may have included them or their fixes.</li>
+        <li><b>Logs only.</b> We selected short excerpts from failed jobs. Neither method received a browser trace, screenshot, later fix or passing run. <a href="https://github.com/Trittton/ai-test-failure-investigator/tree/main/ci">Read the protocol</a>.</li>
+        <li><b>Recorded.</b> Saved runs are replayed. No live model runs on this page.</li>
+        <li><b>Reference labels require judgment.</b> A later passing job supports it but does not prove it.</li>
+        <li><b>Stated reasons.</b> The reason beside a request is what the AI wrote, not proof of how it decided.</li>
+      </ol>
+    </section>
+  </main>
+
+  <script src="ci-data.js"></script>
+  <script src="ci.js"></script>
+</body>
+</html>

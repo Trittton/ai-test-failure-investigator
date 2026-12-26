@@ -1,0 +1,15 @@
+{
+ "chromium-runner": "The installation failed before Chromium launched. The unsupported OS message is more useful here than the generic installation failure.",
+ "eslint-import": "The restricted import explains the red check. The maintainers allowed the exception. A lint failure alone cannot tell you whether the rule or the import should change.",
+ "flask-types": "Both answers found the conflict between Mapping and dict. The fix widened the base type. Simply changing the subclass might have hidden the design issue.",
+ "bun-diagnostic": "The locator found an element. It was the wording that differed, and the change expanded the accepted diagnostics.",
+ "got-redirect-reuse": "Both answers suspected the HTTP client. The maintainers instead isolated the test servers. The excerpt shows a protocol error but gives no history of port reuse.",
+ "typescript-eslint-expression": "The location and rule are visible in the log. The handler type became explicit in the patch. The excerpt alone does not identify the handler.",
+ "typescript-eslint-realpath": "The check objected to passing a possibly undefined function. The patch omitted the property in that case.",
+ "execa-shared-input": "Both answers left the cause open. A reset on a pipe does not establish a network outage. The fixture change shows why reading every input stream mattered.",
+ "django-docs-lint": "Both blamed the document. The maintainers changed which blocks the checker ignores. We classify a defect in that checking script as a test issue.",
+ "svelte-depth-argument": "The type mismatch was explicit. This passing revision changed several files, including the exact call named by the compiler.",
+ "python-driver-library": "Both explanations mention the missing library. Only the agent committed to a category. The score therefore differs even though both next steps may help.",
+ "jquery-chrome-table": "The single answer picked the test. The agent also considered an outdated expectation but left the cause open. The passing patch changed only the expectation.",
+ "java-driver-unzip": "The shell named the missing command. The project made its script work on that machine. We classify the unavailable build tool as a setup issue."
+}
