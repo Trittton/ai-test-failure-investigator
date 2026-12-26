@@ -1,0 +1,88 @@
+name: AI Test Failure Investigator
+description: Groups the failures of a Playwright JSON report by likely cause and writes a triage summary. Offline rules by default; a model only when you ask for one.
+author: Trittton
+
+inputs:
+  report:
+    description: Path to a Playwright JSON reporter file, inside the workspace.
+    required: true
+  mode:
+    description: >-
+      rules (default: offline, no token, nothing leaves the runner),
+      model (one request to the model) or
+      agent (the model reads report text through bounded read-only tools).
+      model and agent send redacted failure text to base-url.
+    required: false
+    default: rules
+  model:
+    description: Model name for the model and agent modes.
+    required: false
+    default: local-qwen
+  api-key:
+    description: Key for the model endpoint. Pass a dedicated secret only to a trusted endpoint.
+    required: false
+    default: ''
+  base-url:
+    description: OpenAI-compatible endpoint. Must be https, or http on loopback.
+    required: false
+    default: http://127.0.0.1:8080/v1
+  output-dir:
+    description: Directory inside the workspace for report.md and report.json.
+    required: false
+    default: investigator-report
+
+outputs:
+  engine:
+    description: What produced the diagnosis (rules, model, agent, or none when nothing failed).
+    value: ${{ steps.investigate.outputs.engine }}
+  requested-mode:
+    description: The mode that was asked for.
+    value: ${{ steps.investigate.outputs.requested-mode }}
+  fallback:
+    description: Empty, or a fixed label saying why the rules replaced the requested mode (for example provider-http-401, timeout, missing-api-key).
+    value: ${{ steps.investigate.outputs.fallback }}
+  outcome:
+    description: The run's own result as recorded in the report (passed or failed). The action never changes it.
+    value: ${{ steps.investigate.outputs.outcome }}
+  failed:
+    description: Number of failed tests.
+    value: ${{ steps.investigate.outputs.failed }}
+  flaky:
+    description: Number of flaky tests (failed, then passed on retry).
+    value: ${{ steps.investigate.outputs.flaky }}
+  passed:
+    description: Number of passed tests.
+    value: ${{ steps.investigate.outputs.passed }}
+  skipped:
+    description: Number of skipped tests.
+    value: ${{ steps.investigate.outputs.skipped }}
+  global-errors:
+    description: Number of errors raised outside any test.
+    value: ${{ steps.investigate.outputs.global-errors }}
+  groups:
+    description: Number of cause groups in the diagnosis.
+    value: ${{ steps.investigate.outputs.groups }}
+  output-dir:
+    description: Absolute path of the directory holding report.md and report.json.
+    value: ${{ steps.investigate.outputs.output-dir }}
+  report-md:
+    description: Absolute path of report.md.
+    value: ${{ steps.investigate.outputs.report-md }}
+  report-json:
+    description: Absolute path of report.json.
+    value: ${{ steps.investigate.outputs.report-json }}
+
+runs:
+  using: composite
+  steps:
+    - id: investigate
+      shell: bash
+      # Inputs reach the script only as environment variables; none is written into the command line.
+      env:
+        INVESTIGATOR_ACTION_REPORT: ${{ inputs.report }}
+        INVESTIGATOR_ACTION_MODE: ${{ inputs.mode }}
+        INVESTIGATOR_ACTION_MODEL: ${{ inputs.model }}
+        INVESTIGATOR_ACTION_API_KEY: ${{ inputs.api-key }}
+        INVESTIGATOR_ACTION_BASE_URL: ${{ inputs.base-url }}
+        INVESTIGATOR_ACTION_OUTPUT_DIR: ${{ inputs.output-dir }}
+      run: node "$GITHUB_ACTION_PATH/integration/action.mjs"

@@ -1,0 +1,62 @@
+name: Playwright failure investigation
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      fault:
+        description: Inject a checkout regression (the test job should fail)
+        type: boolean
+        default: true
+      mode:
+        description: How to diagnose this run
+        type: choice
+        options: [agent, model, rules]
+        default: agent
+permissions:
+  contents: read
+jobs:
+  checkout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --no-audit
+      - run: npx playwright install --with-deps chromium
+      - name: Run checkout tests
+        id: tests
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_NAME: results.json
+          INJECT_FAULT: ${{ (inputs.fault || (github.event_name == 'push' && github.ref == 'refs/heads/develop/actions-integration')) && 'yes' || 'no' }}
+        run: npx playwright test examples/playwright/checkout.spec.mjs --reporter=json --workers=1 --retries=1
+      - name: Start local model on a trusted failure
+        id: server
+        if: >-
+          !cancelled() && steps.tests.outcome == 'failure' &&
+          (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop/actions-integration'))) &&
+          inputs.mode != 'rules' && hashFiles('results.json') != ''
+        continue-on-error: true
+        run: bash examples/playwright/local-model.sh
+      - name: Investigate Playwright results
+        if: ${{ !cancelled() && hashFiles('results.json') != '' }}
+        uses: ./
+        with:
+          report: results.json
+          mode: ${{ steps.server.outcome == 'success' && (inputs.mode || 'agent') || 'rules' }}
+          model: local-qwen
+          base-url: http://127.0.0.1:8080/v1
+      - name: Upload the diagnosis
+        if: ${{ !cancelled() && hashFiles('investigator-report/report.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: investigation-${{ github.run_attempt }}
+          path: |
+            investigator-report/report.md
+            investigator-report/report.json
+          retention-days: 7
+          if-no-files-found: error
