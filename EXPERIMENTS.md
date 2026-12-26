@@ -4,7 +4,7 @@
 
 ## Does asking for logs in steps help?
 
-[Try 13 real CI failures](https://trittton.github.io/ai-test-failure-investigator/ci.html) · [Check the method](ci/README.md)
+[Try 20 real CI failures](https://trittton.github.io/ai-test-failure-investigator/ci.html) · [Check the method](ci/README.md)
 
 A connection reset looked like a bug in an HTTP client. Both model runs blamed the client. The maintainers changed how their tests shared ports. You can compare the failed check, each model answer and the upstream fix.
 
@@ -12,10 +12,10 @@ We used the same Sonnet model twice per incident. In one run it chose which part
 
 | Method | Correct category | Wrong | Unresolved | Total model time |
 | --- | ---: | ---: | ---: | ---: |
-| Agent | 9 | 2 | 2 | 126 s |
-| All excerpts at once | 9 | 2 | 2 | 59 s |
+| Agent | 14 | 4 | 2 | 199 s |
+| All excerpts at once | 12 | 6 | 2 | 96 s |
 
-The agent took longer and did not improve the total score on these short excerpts. The two methods disagreed on which cases to leave open. This comparison uses logs from 13 separate jobs, including one from this project, with no browser trace attached.
+The original 13 incidents produced a tie at 9 each. The new seven added five correct agent classifications and three correct direct classifications. Two judgment calls in the [reference labels](ci/README.md#label-sensitivity) can reverse the ranking. The jobs include one from this project. None of the 20 model inputs contained a browser trace.
 
 ## Can an agent choose which evidence to inspect?
 
@@ -32,7 +32,7 @@ The agent left one case unresolved. One correct answer required a JSON formattin
 
 ## When does a screenshot help?
 
-[Compare the screenshots](https://trittton.github.io/ai-test-failure-investigator/vision.html) · [Browse 13 real CI incidents](https://trittton.github.io/ai-test-failure-investigator/vision.html#incidents) · [Reproduce v1.3](vision/README.md)
+[Compare the screenshots](https://trittton.github.io/ai-test-failure-investigator/vision.html) · [Browse 20 real CI incidents](https://trittton.github.io/ai-test-failure-investigator/vision.html#incidents) · [Reproduce v1.3](vision/README.md)
 
 A test expects $128 and sees $140. One invoice shows free shipping and a bad total. The other shows a $12 delivery charge the test missed. Both produce the same error.
 

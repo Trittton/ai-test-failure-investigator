@@ -213,5 +213,125 @@
    "Image: windows-2025-vs2026",
    "node: v24.23.0"
   ]
+ },
+ {
+  "id": "603dddd03e",
+  "step": "Test",
+  "diagnostic": [
+   "E: {\"file\": \"tmp/pkg/a.py\", \"line\": 1, \"column\": 9, \"end_line\": 1, \"end_col...",
+   "A: {\"file\": \"tmp//pkg//a.py\", \"line\": 1, \"column\": 9, \"end_line\": 1, \"end_c..."
+  ],
+  "context": [
+   "______________ testIncrementalMovedPackageUpdatesJsonOutputPath _______________",
+   "Expected:",
+   "Actual:",
+   "==== 1 failed, 14650 passed, 658 skipped, 10 xfailed in 2391.66s (0:39:51) ===="
+  ],
+  "environment": [
+   "Microsoft Windows Server 2025",
+   "Complete job name: Test suite with py314-windows-64"
+  ]
+ },
+ {
+  "id": "655995068b",
+  "step": "Run linting checks",
+  "diagnostic": [
+   "tests/models/test_headers.py:226: error: Non-overlapping equality check (left operand type: \"Literal[123]\", right operand type: \"Literal[False]\")  [comparison-overlap]",
+   "tests/models/test_headers.py:227: error: Non-overlapping equality check (left operand type: \"Literal['hello']\", right operand type: \"Literal[False]\")  [comparison-overlap]"
+  ],
+  "context": [
+   "+ mypy httpx tests",
+   "Found 2 errors in 1 file (checked 60 source files)"
+  ],
+  "environment": [
+   "Ubuntu",
+   "26.04.1",
+   "Complete job name: Python 3.14"
+  ]
+ },
+ {
+  "id": "44910ce99d",
+  "step": "type check",
+  "diagnostic": [
+   "packages/svelte check: src/compiler/phases/2-analyze/index.js(441,7): error TS2741: Property 'name' is missing in type 'MemberExpression' but required in type 'Identifier'."
+  ],
+  "context": [
+   "packages/svelte check$ tsc --project tsconfig.runtime.json && tsc && cd ./tests/types && tsc && tsc -p tsconfig.non-strict.json",
+   "packages/svelte check: Failed"
+  ],
+  "environment": [
+   "Ubuntu",
+   "26.04.1",
+   "node-version: 24"
+  ]
+ },
+ {
+  "id": "ca3fe60585",
+  "step": "Run poetry run pytest --integration -v",
+  "diagnostic": [
+   "ModuleNotFoundError: No module named '_sysconfigdata__darwin_x86_64-linux-gnu'",
+   "AttributeError: 'installed_base'"
+  ],
+  "context": [
+   "[gw2] [  1%] FAILED tests/installation/test_installer.py::test_installer_required_extras_should_not_be_removed_when_updating_single_dependency_pypi_repository[True]",
+   "===== 16 failed, 3390 passed, 34 skipped, 2 xfailed, 76 warnings in 47.96s ====="
+  ],
+  "environment": [
+   "Complete job name: Ubuntu (Python 3.14) / pytest",
+   "Ubuntu",
+   "24.04.5"
+  ]
+ },
+ {
+  "id": "15281af457",
+  "step": "type check",
+  "diagnostic": [
+   "packages/svelte check: tests/runtime-runes/samples/transition-params-subscription-teardown/_config.js(14,19): error TS18047: 'button' is possibly 'null'.",
+   "packages/svelte check: tests/runtime-runes/samples/transition-params-subscription-teardown/store.js(8,12): error TS7006: Parameter 'fn' implicitly has an 'any' type."
+  ],
+  "context": [
+   "packages/svelte check$ tsc --project tsconfig.runtime.json && tsc && cd ./tests/types && tsc && tsc -p tsconfig.non-strict.json",
+   "packages/svelte check: Failed"
+  ],
+  "environment": [
+   "Ubuntu",
+   "26.04.1",
+   "node-version: 24"
+  ]
+ },
+ {
+  "id": "7d67ce632b",
+  "step": "Run check for type",
+  "diagnostic": [
+   "ERROR TypedDict key `backend-path` may be absent [not-required-key-access]",
+   "--> tests/test_projectbuilder.py:473:26",
+   "473 |     builder.build_system['backend-path'].append('mutated')"
+  ],
+  "context": [
+   "type: commands[0]> pyrefly check",
+   "Hint: guard this access with `'backend-path' in obj` or `obj.get('backend-path')`",
+   "INFO 1 error (4 suppressed)"
+  ],
+  "environment": [
+   "Ubuntu",
+   "26.04.1",
+   "Complete job name: type / Type check"
+  ]
+ },
+ {
+  "id": "ecd3106166",
+  "step": "Set up Python pypy-3.11\"",
+  "diagnostic": [
+   "Invalid 'version' property for PyPy. Both Python version and PyPy versions should satisfy SemVer notation. See README for examples and documentation.",
+   "python-version: pypy-3.11\""
+  ],
+  "context": [
+   "Run actions/setup-python@v6",
+   "allow-prereleases: true"
+  ],
+  "environment": [
+   "Ubuntu",
+   "24.04.5"
+  ]
  }
 ]

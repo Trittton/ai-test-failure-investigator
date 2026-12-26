@@ -14,6 +14,14 @@
   ];
   const VERDICTS = { correct: '✓ Correct type', wrong: '✗ Wrong type', unknown: '? Answered “unknown”' };
   const TOOLS = { diagnostic: 'Error lines', context: 'Surrounding log lines', environment: 'Machine and tool details' };
+  const KINDS = ['correct', 'wrong', 'unknown'];
+  // "original" and "new" (the v1.5 additions) form the fixed baseline. Any other case is an extension.
+  const COHORTS = [
+    { key: 'original', name: 'Original', tag: 'original case', baseline: true },
+    { key: 'new', name: 'v1.5 additions', tag: 'v1.5 case', baseline: true },
+    { key: 'extension', name: 'v1.7 additions', tag: 'v1.7 case', baseline: false }
+  ];
+  const cohortOf = (entry) => COHORTS.find((c) => c.baseline && c.key === entry.cohort) || COHORTS[2];
 
   const $ = (selector) => document.querySelector(selector);
 
@@ -82,7 +90,8 @@
       el('p', {}, group.hypothesis || 'No explanation recorded.'),
       evidence.length > 0 && [el('h4', {}, 'Evidence it cited'), el('ul', {}, evidence.map((e) => el('li', {}, e)))],
       group.nextCheck && [el('h4', {}, 'Suggested next check'), el('p', {}, group.nextCheck)],
-      el('p', { class: 'time' }, `Model time: ${duration(entry[method.key]?.ms)}`));
+      el('p', { class: 'time', 'data-key': `time-${method.key}`, 'data-ms': String(entry[method.key]?.ms) },
+        `Model time: ${duration(entry[method.key]?.ms)}`));
   }
 
   function reference(entry) {
@@ -108,7 +117,7 @@
     node.setAttribute('data-case', record.id);
     node.replaceChildren(
       el('p', { class: 'eyebrow' }, `${record.repo} · ${record.workflow} / ${record.job} · `,
-        el('span', { 'data-key': 'cohort' }, entry.cohort === 'new' ? 'new case' : 'original case')),
+        el('span', { 'data-key': 'cohort', 'data-cohort': cohortOf(entry).key }, cohortOf(entry).tag)),
       el('h2', { 'data-key': 'case-title' }, record.summary),
       el('p', { class: 'failed-step' }, el('span', { class: 'red' }, 'FAILED STEP'),
         el('code', { 'data-key': 'failed-step' }, input.step || record.failed.step)),
@@ -135,26 +144,66 @@
     return counts;
   }
 
-  function renderScores(cases) {
-    const cohorts = [['original', 'Original cases'], ['new', 'New cases']]
-      .map(([key, name]) => [name, cases.filter((c) => c.cohort === key)])
-      .filter(([, members]) => members.length);
+  // Summed model time, or NaN when any case has no recorded time.
+  function modelTime(cases, method) {
+    const times = cases.map((c) => c[method]?.ms);
+    return times.every(Number.isFinite) ? times.reduce((a, b) => a + b, 0) : NaN;
+  }
 
+  const plural = (count) => `${count} ${count === 1 ? 'case' : 'cases'}`;
+
+  // One row per cohort that has cases. The baseline subtotal appears once extension cases exist.
+  function cohortRows(cases) {
+    const members = (test) => cases.filter((c) => test(cohortOf(c)));
+    const rows = COHORTS.map((cohort) => ({ ...cohort, cases: members((c) => c === cohort) }));
+    const [extension] = rows.splice(2);
+    if (extension.cases.length) {
+      rows.push({ key: 'baseline', name: 'Baseline subtotal', subtotal: true, cases: members((c) => c.baseline) }, extension);
+    }
+    return rows.filter((row) => row.cases.length);
+  }
+
+  function cohortTable(cases, method) {
+    const key = (row, part) => `cohort-${method.key}-${row.key}${part ? `-${part}` : ''}`;
+    return el('table', { class: 'cohorts', 'data-key': `cohorts-${method.key}` },
+      el('caption', {}, 'By cohort'),
+      el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Cohort'), KINDS.map((kind) => el('th', { scope: 'col' }, kind)))),
+      el('tbody', {}, cohortRows(cases).map((row) => {
+        const counts = tally(row.cases, method.key);
+        const ms = modelTime(row.cases, method.key);
+        return el('tr', { class: row.subtotal && 'subtotal', 'data-key': key(row) },
+          el('th', { scope: 'row' }, row.name,
+            el('span', { class: 'time', 'data-key': key(row, 'time'), 'data-cases': String(row.cases.length), 'data-ms': String(ms) },
+              `${plural(row.cases.length)} · ${duration(ms)}`)),
+          KINDS.map((kind) => el('td', { 'data-key': key(row, kind) }, String(counts[kind]))));
+      })));
+  }
+
+  function renderScores(cases) {
     $('#scores').replaceChildren(el('div', { class: 'scoregrid' }, METHODS.map((m) => {
       const counts = tally(cases, m.key);
-      const times = cases.map((c) => c[m.key]?.ms);
-      const total = times.every(Number.isFinite) ? times.reduce((a, b) => a + b, 0) : NaN;
+      const total = modelTime(cases, m.key);
       return el('section', { class: 'scorecard', 'data-key': `score-${m.key}` },
         el('h3', {}, m.name),
-        el('dl', { class: 'tally' }, [['correct', 'correct'], ['wrong', 'wrong'], ['unknown', 'unknown']].map(([key, label]) =>
-          el('div', {}, el('dt', {}, label), el('dd', { 'data-key': `score-${m.key}-${key}` }, String(counts[key]))))),
-        el('p', { class: 'time', 'data-key': `score-${m.key}-time` },
-          `${cases.length} cases · ${duration(total)} total model time · ${duration(total / cases.length)} per case`),
-        cohorts.map(([name, members]) => {
-          const part = tally(members, m.key);
-          return el('p', { class: 'time' }, `${name}: ${part.correct} correct, ${part.wrong} wrong, ${part.unknown} unknown`);
-        }));
+        el('dl', { class: 'tally' }, KINDS.map((kind) =>
+          el('div', {}, el('dt', {}, kind), el('dd', { 'data-key': `score-${m.key}-${kind}` }, String(counts[kind]))))),
+        el('p', { class: 'time', 'data-key': `score-${m.key}-time`, 'data-cases': String(cases.length), 'data-ms': String(total) },
+          `${plural(cases.length)} · ${duration(total)} total model time · ${duration(total / cases.length)} per case`),
+        cohortTable(cases, m));
     })));
+  }
+
+  // The headline numbers under the introduction, computed from the same cases as the scores.
+  function renderSummary(cases) {
+    const node = $('#summary');
+    if (!node) return;
+    const [agent, direct] = METHODS.map((m) => ({ correct: tally(cases, m.key).correct, ms: modelTime(cases, m.key) }));
+    const score = agent.correct === direct.correct
+      ? `Both methods got ${agent.correct} of ${cases.length} categories right.`
+      : `The agent got ${agent.correct} of ${cases.length} categories right. Reading all excerpts at once got ${direct.correct}.`;
+    node.textContent = `${score} The agent took ${duration(agent.ms)} of model time in total. Reading all excerpts at once took ${duration(direct.ms)}.`;
+    for (const [name, value] of [['cases', cases.length], ['agent-correct', agent.correct], ['direct-correct', direct.correct],
+      ['agent-ms', agent.ms], ['direct-ms', direct.ms]]) node.setAttribute(`data-${name}`, String(value));
   }
 
   function start() {
@@ -181,6 +230,7 @@
     $('#next').addEventListener('click', () => show(index + 1));
 
     renderScores(cases);
+    renderSummary(cases);
     const selected = cases.findIndex(entry => entry.record.id === location.hash.slice(1));
     show(selected < 0 ? 0 : selected, false);
     $('#app').hidden = false;

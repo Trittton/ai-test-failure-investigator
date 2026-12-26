@@ -18,6 +18,8 @@ The [GitHub Action](integration/README.md) reads a Playwright JSON report, group
 
 In two [live runs on GitHub](integration/README.md#two-recorded-runs), a small model initially blamed the test. After the report included the receipt breakdown and we revised the prompt, it identified the shop defect. Both runs used an intentionally broken sample checkout.
 
+The action also runs in a [separate Playwright project](https://github.com/Trittton/web-e2e-playwright-ts#failure-triage-in-ci) against OWASP Juice Shop. All 39 ordinary checks passed. In a separate controlled failure, the local agent blamed the test twice. [Compare the two diagnoses with the actual fault](integration/README.md#an-external-playwright-suite).
+
 ### What would you like to investigate?
 
 | Example | What to look for |
@@ -26,7 +28,7 @@ In two [live runs on GitHub](integration/README.md#two-recorded-runs), a small m
 | [A blocked checkout](https://trittton.github.io/ai-test-failure-investigator/trace.html) | Follow the agent as it inspects a page asking the customer to choose between identical addresses. |
 | [A wrong answer on Django](https://trittton.github.io/ai-test-failure-investigator/ci.html#django-docs-lint) | Both model runs blamed the document. The maintainers changed the checker. Compare the failed job with the patch. |
 
-## Screenshots helped on the simulated cases. The agent tied on 13 selected CI incidents.
+## The agent matched two more CI labels in twice the time
 
 I compared rules, a language model reading text, the same model with screenshots and an agent that chooses which evidence to inspect. The numbers count **correct cause categories**. Each experiment asks a different question.
 
@@ -34,7 +36,7 @@ I compared rules, a language model reading text, the same model with screenshots
 | --- | --- | --- | --- |
 | [8 simulated failures](https://trittton.github.io/ai-test-failure-investigator/vision.html) with deliberately identical error text within each pair | Text only 0/8 (abstained on all eight inputs: four shared answers, one per pair, no incorrect guesses), with screenshots 6/8 | 7/8 | The pairs were built so that text alone could not separate them. The agent got one more case right than the screenshot run and took about twice as long. |
 | [15 simulated shop faults](https://trittton.github.io/ai-test-failure-investigator/trace.html#comparison) behind 29 failures | Text only 15/15 | 15/15 | Both grouped all failures correctly. The agent requested just one screenshot. |
-| [13 real GitHub Actions failures](https://trittton.github.io/ai-test-failure-investigator/ci.html) | All selected log excerpts at once 9/13 | 9/13 | Both missed two cases and left two open. The single-request approach took 59 seconds in total versus 126 for the agent. |
+| [20 real GitHub Actions failures](https://trittton.github.io/ai-test-failure-investigator/ci.html) | All excerpts at once 12/20 | 14/20 | Both scored 9/13 on the first set. The two extra matches depend on [how we label ambiguous failures](ci/README.md#label-sensitivity). Total model time was 96 seconds for direct answers and 199 for the agent. |
 
 These are small, selected samples with one recording per method in each comparison. One agent answer needed a JSON formatting retry, included in the time. Strict first-pass scoring gives 6/8 on the paired cases. Category scores do not grade explanations or measure time saved by a team.
 

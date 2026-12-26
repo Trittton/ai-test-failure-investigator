@@ -50,5 +50,33 @@
  {
   "id": "25a285189b",
   "incident": "java-driver-unzip"
+ },
+ {
+  "id": "603dddd03e",
+  "incident": "mypy-json-path"
+ },
+ {
+  "id": "655995068b",
+  "incident": "httpx-headers-comparison"
+ },
+ {
+  "id": "44910ce99d",
+  "incident": "svelte-callee-expression"
+ },
+ {
+  "id": "ca3fe60585",
+  "incident": "poetry-platform-marker"
+ },
+ {
+  "id": "15281af457",
+  "incident": "svelte-transition-sample"
+ },
+ {
+  "id": "7d67ce632b",
+  "incident": "build-optional-key"
+ },
+ {
+  "id": "ecd3106166",
+  "incident": "wheel-pypy-matrix"
  }
 ]

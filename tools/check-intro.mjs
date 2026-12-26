@@ -5,6 +5,33 @@ import {resolve,dirname} from 'node:path';
 
 const home = process.argv[2] || new URL('../docs/index.html',import.meta.url).href;
 const offline = home.startsWith('file:');
+
+// CI scores counted from the raw files, not from the generated docs/ci-data.js.
+const load = path => JSON.parse(readFileSync(new URL(path,import.meta.url)));
+const ci = {records:load('../incidents/records.json'),links:load('../records/ci/links.json'),runs:load('../records/ci/runs.json')};
+const baseline = new Set(['chromium-runner','eslint-import','flask-types','bun-diagnostic','got-redirect-reuse',
+  'typescript-eslint-expression','typescript-eslint-realpath','execa-shared-input','django-docs-lint',
+  'svelte-depth-argument','python-driver-library','jquery-chrome-table','java-driver-unzip']);
+assert.equal(ci.links.length,ci.records.length);
+assert.equal(ci.runs.length,ci.links.length*2);
+// The homepage lists "All at once" first, then "Agent".
+const ciScores = ['direct','agent'].map(mode => {
+  const score = {correct:0,baselineCorrect:0,ms:0};
+  for(const link of ci.links) {
+    const record = ci.records.find(r=>r.id===link.incident);
+    const found = ci.runs.filter(r=>r.id===link.id && r.mode===mode);
+    assert(record && found.length===1,'Expected one record and one '+mode+' run for each link');
+    const hit = JSON.parse(found[0].calls.at(-1).reply).groups[0].cause===record.cause;
+    score.correct+=Number(hit);
+    if(baseline.has(record.id))score.baselineCorrect+=Number(hit);
+    score.ms+=found[0].calls.reduce((sum,call)=>sum+call.ms,0);
+  }
+  // The published baseline result: 9 of the first 13, for both methods.
+  assert.equal(score.baselineCorrect,9,'Baseline CI result changed for '+mode);
+  return score;
+});
+assert.equal(ci.records.filter(r=>baseline.has(r.id)).length,13);
+
 const browser=await chromium.launch();
 const errors=[];
 try {
@@ -24,7 +51,8 @@ try {
     assert(await page.locator('#disclosure').isVisible(),'Disclosure hidden at '+width);
     assert.match(await page.locator('#disclosure').textContent(),/edited summary of a recorded Claude Sonnet answer/);
     assert.deepEqual(await page.locator('#visual-score b').allTextContents(),['3 / 8','0 / 8','6 / 8','7 / 8']);
-    assert.deepEqual(await page.locator('#ci-score b').allTextContents(),['9 / 13','9 / 13']);
+    assert.deepEqual(await page.locator('#ci-score b').allTextContents(),ciScores.map(s=>s.correct+' / '+ci.links.length));
+    assert.deepEqual(await page.locator('#ci-score small').allTextContents(),ciScores.map(s=>(s.ms/1000).toFixed(1)+' s'));
     await page.locator('#evidence > summary').click();
     for(const [cause,id,fee,subject] of [['product','0bc3cc4a3c','Free','shop'],['test','bc779b5250','$12.00','test']]){
       await page.locator('[data-choice='+cause+']').click();

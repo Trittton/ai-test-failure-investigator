@@ -11,5 +11,12 @@
  "svelte-depth-argument": "The type mismatch was explicit. This passing revision changed several files, including the exact call named by the compiler.",
  "python-driver-library": "Both explanations mention the missing library. Only the agent committed to a category. The score therefore differs even though both next steps may help.",
  "jquery-chrome-table": "The single answer picked the test. The agent also considered an outdated expectation but left the cause open. The passing patch changed only the expectation.",
- "java-driver-unzip": "The shell named the missing command. The project made its script work on that machine. We classify the unavailable build tool as a setup issue."
+ "java-driver-unzip": "The shell named the missing command. The project made its script work on that machine. We classify the unavailable build tool as a setup issue.",
+ "mypy-json-path": "The mismatch is visible in the two paths. The change concerns the expected representation on each platform.",
+ "httpx-headers-comparison": "A chained equality checks both adjacent pairs. Parentheses make the assertion check the result of the header comparison.",
+ "svelte-callee-expression": "The developer changed a static annotation inside the compiler. This failure does not establish a runtime regression.",
+ "poetry-platform-marker": "The mixed platform name is the clue. A missing module can also arise from the way a test imitates another operating system.",
+ "svelte-transition-sample": "Both diagnostics are in the test fixture. We count this as a test fault even though it failed at compile time.",
+ "build-optional-key": "The failure concerns a static guarantee. The log does not say that the key was actually absent at runtime.",
+ "wheel-pypy-matrix": "The version string changes both the step label and the job label. The extra quote is visible in the failed input."
 }

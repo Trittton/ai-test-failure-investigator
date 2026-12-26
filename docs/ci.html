@@ -25,7 +25,7 @@
     <section class="intro" aria-labelledby="headline">
       <h1 id="headline">An automated check went red. <em>Where should you look?</em></h1>
       <p class="lede">Projects on GitHub run checks on their code automatically. When one fails, it leaves a long text log. Here an AI asked for pieces of that log and suggested a cause. Then we compared its answer with how the project later fixed it.</p>
-      <p class="rules">Both methods got 9 of 13 categories right. The agent took 126 seconds in total. Reading all excerpts at once took 59. <a href="#scores">See the breakdown</a></p>
+      <p class="rules"><span id="summary" data-key="summary">Scores and model time are counted from the recorded runs.</span> <a href="#scores">See the breakdown</a></p>
     </section>
 
     <noscript><p class="notice">This page needs JavaScript to show the recorded cases.</p></noscript>
@@ -44,7 +44,7 @@
 
       <section class="scores" aria-labelledby="s-title">
         <h2 id="s-title">All cases together</h2>
-        <p class="sub">We score the category only. An explanation can still be wrong. “Unknown” means the model chose to leave the case open.</p>
+        <p class="sub">We score the category only. An explanation can still be wrong. “Unknown” means the model chose to leave the case open. The original and v1.5 cases form a fixed baseline. Cases added later are counted as an extension.</p>
         <div id="scores"></div>
       </section>
     </div>
@@ -56,7 +56,7 @@
         <li><b>The AI may know these projects.</b> They are public, so its training may have included them or their fixes.</li>
         <li><b>Logs only.</b> We selected short excerpts from failed jobs. Neither method received a browser trace, screenshot, later fix or passing run. <a href="https://github.com/Trittton/ai-test-failure-investigator/tree/main/ci">Read the protocol</a>.</li>
         <li><b>Recorded.</b> Saved runs are replayed. No live model runs on this page.</li>
-        <li><b>Reference labels require judgment.</b> A later passing job supports it but does not prove it.</li>
+        <li><b>Reference labels require judgment.</b> Two plausible label changes would reverse the ranking. <a href="https://github.com/Trittton/ai-test-failure-investigator/blob/main/ci/README.md#label-sensitivity">See the two cases</a>.</li>
         <li><b>Stated reasons.</b> The reason beside a request is what the AI wrote, not proof of how it decided.</li>
       </ol>
     </section>

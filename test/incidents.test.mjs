@@ -205,3 +205,14 @@ test('command line is offline by default and returns useful exit codes', async t
   assert.equal(await main([file], io), 1);
   assert.equal(output.at(-1), 'Records file is not valid JSON.');
 });
+test('a matrix edit can rename the passing job without weakening the name check', () => {
+  const r = fixture();
+  r.passed.jobName = 'test (ubuntu-latest, 24)';
+  assert.deepEqual(validateRecord(r), []);
+  const after = apiJob(r, 'passed');
+  assert(compareJob(r, 'passed', after).length > 0);
+  assert.deepEqual(compareJob(r,'passed',{...after,name:r.passed.jobName}), []);
+  assert.deepEqual(compareJob(r,'failed',apiJob(r,'failed')), []);
+  r.failed.jobName = r.passed.jobName;
+  assert(validateRecord(r).length > 0);
+});

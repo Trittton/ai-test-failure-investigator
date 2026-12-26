@@ -87,18 +87,18 @@
     </section>
 
     <section class="section" id="results">
-      <h2>Screenshots helped on the simulated cases. The agent tied on 13 selected CI incidents.</h2>
+      <h2>The agent matched two more CI labels in twice the time.</h2>
       <p class="scope">Each row counts cases where the predicted cause category matched the answer key. A correct category can still come with a flawed explanation.</p>
       <div class="evidence-row">
         <div><a href="vision.html">Eight simulated checkout failures ↗</a><p>Each pair shared the same error text by design. The text model gave four “unknown” answers, one per pair. Its 0 / 8 reflects eight abstentions and zero wrong guesses. Screenshots revealed clues such as shipping fees.</p></div>
         <div id="visual-score" class="bars"></div>
       </div>
       <div class="evidence-row">
-        <div><a href="ci.html">Thirteen real GitHub Actions failures ↗</a><p>On short log excerpts, the agent tied the simpler approach and took longer. Both made two mistakes and left two cases open.</p></div>
+        <div><a href="ci.html">Twenty real GitHub Actions failures ↗</a><p>Both methods scored 9/13 on the first set. The agent matched five of seven new cases, the direct model three. Two disputed labels can reverse that lead.</p></div>
         <div id="ci-score" class="bars"></div>
       </div>
       <p class="caution">Small, selected samples. Each pair shared one text-only answer. Each agent and screenshot case ran separately. One checkout answer needed a JSON formatting retry. With strict parsing, the agent got six correct. Times sum model calls, including startup. We did not measure engineering time saved.</p>
-      <p class="links"><a href="trace.html#comparison">Grouping scores and timings</a><a href="field.html">12 open-source bugs vs. 12 faulty tests</a><a href="challenge.html">What happens when evidence is missing?</a></p>
+      <p class="links"><a href="https://github.com/Trittton/ai-test-failure-investigator/blob/main/ci/README.md#label-sensitivity">Why labels matter</a><a href="trace.html#comparison">Grouping scores and timings</a><a href="field.html">12 open-source bugs vs. 12 faulty tests</a><a href="challenge.html">What happens when evidence is missing?</a></p>
     </section>
     <section class="section" id="engine">
       <h2>How the investigation works</h2>
@@ -108,7 +108,7 @@
         <details><summary>02 &nbsp; How does the agent choose tools?</summary><p>Sonnet returns a JSON request naming the item, the tool and a reason. The controller checks the request, returns the evidence and asks again. The browser agent can inspect actions, requests, console messages, the final page structure (DOM) and a screenshot. The CI agent can read error lines, surrounding context and environment details. Each gets up to three rounds. Tools read saved data only.</p><a href="https://github.com/Trittton/ai-test-failure-investigator/blob/main/trace/agent.mjs">Read the controller ↗</a></details>
         <details><summary>03 &nbsp; How do we check an answer?</summary><p>The validator requires every ID exactly once. A cause counts as correct only if every symptom of that fault gets the right category. Pairwise F1 measures whether related failures stay together and unrelated ones stay apart. An “unknown” is an abstention. The scorer keeps it separate from a wrong guess.</p><a href="https://github.com/Trittton/ai-test-failure-investigator/blob/main/challenge/protocol.mjs">Read the scoring code ↗</a></details>
       </div>
-      <p class="links"><a href="https://github.com/Trittton/ai-test-failure-investigator/tree/main/integration">Use the GitHub Action on your own Playwright report ↗</a><a href="https://github.com/Trittton/ai-test-failure-investigator#run-it-locally">Reproduce the experiment ↗</a></p>
+      <p class="links"><a href="https://github.com/Trittton/ai-test-failure-investigator/blob/main/integration/README.md#an-external-playwright-suite">Two live diagnoses on Juice Shop ↗</a><a href="https://github.com/Trittton/ai-test-failure-investigator/tree/main/integration">Use the GitHub Action on your own Playwright report ↗</a><a href="https://github.com/Trittton/ai-test-failure-investigator#run-it-locally">Reproduce the experiment ↗</a></p>
     </section>
   </main>
   <script src="trace-data.js"></script>

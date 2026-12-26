@@ -77,7 +77,20 @@ Both runs used Chromium, one passing control and one checkout test that failed t
 | [Assertion only](https://github.com/Trittton/ai-test-failure-investigator/actions/runs/51986489540) | **Test**, incorrect. The agent quoted the expected total and locator. | [Saved JSON](../examples/playwright/reports/assertion.json) |
 | [Visible receipt rows added to the assertion](https://github.com/Trittton/ai-test-failure-investigator/actions/runs/51986777102) | **Product**, correct. The agent quoted the $128 subtotal, free shipping and $140 total. | [Saved JSON](../examples/playwright/reports/receipt.json) |
 
-We also revised the final instruction to ask for independent observations and allow uncertainty. These two examples demonstrate the integration. They cannot establish which change helped or measure model accuracy. The suggested next check in the second run remains generic. These runs are separate from the [13 public CI incidents](../ci/README.md) and the [Sonnet browser experiments](../trace/README.md).
+We also revised the final instruction to ask for independent observations and allow uncertainty. These two examples demonstrate the integration. They cannot establish which change helped or measure model accuracy. The suggested next check in the second run remains generic. These runs are separate from the [20 public CI incidents](../ci/README.md) and the [Sonnet browser experiments](../trace/README.md).
+
+## An external Playwright suite
+
+[web-e2e-playwright-ts](https://github.com/Trittton/web-e2e-playwright-ts#failure-triage-in-ci) uses the released v1.6.0 action pinned by commit. The regular job runs API tests and browser checks against OWASP Juice Shop. It keeps its HTML report separate from the investigation artifact. A clean run with 39 passing tests used no model.
+
+In a separate job, a [network fixture](https://github.com/Trittton/web-e2e-playwright-ts/blob/7f527e5/src/faults.ts) changed the returned delivery price to zero. The customer selected a shipping option priced at 0.99¤. The review displayed 0.00¤. The selector resolved, and the same mismatch occurred on retry.
+
+| Run | Evidence in the failure | Result |
+| --- | --- | --- |
+| [First](https://github.com/Trittton/web-e2e-playwright-ts/actions/runs/51989614779/job/160744561752) | Expected 0.99¤, received 0.00¤ | [Qwen blamed the test](../examples/juice-shop/assertion.json) |
+| [Second](https://github.com/Trittton/web-e2e-playwright-ts/actions/runs/51990155065/job/160746300905) | Also included the 0.99¤ visible on the previous screen | [Qwen blamed the test or selector](../examples/juice-shop/selection.json) |
+
+Both investigations read the error text. Neither proposed comparing the selected fee with the response used by the review page. That would be our next check. A successful demonstration job confirms the intended mismatch and a live agent response. It does not grade the diagnosis. We exclude these two controlled runs from the 20 historical failures.
 
 ## What the action can see
 

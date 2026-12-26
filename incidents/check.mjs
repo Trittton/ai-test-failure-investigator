@@ -110,7 +110,10 @@ export function validateRecord(record) {
       errors.push(`${side}: must be an object`);
       continue;
     }
-    checkKeys(value, sideKeys, `${side}.`, errors);
+    // A CI matrix fix can also change the rendered job name on the passing run.
+    const renamed = side === 'passed' && Object.hasOwn(value, 'jobName');
+    checkKeys(value, renamed ? [...sideKeys, 'jobName'] : sideKeys, `${side}.`, errors);
+    if (renamed) checkText(value.jobName, 'passed.jobName', nameLimit, errors);
     if (!isId(value.run)) errors.push(`${side}.run: must be a positive integer`);
     if (!isId(value.job)) errors.push(`${side}.job: must be a positive integer`);
     if (typeof value.sha !== 'string' || !/^[0-9a-f]{40}$/.test(value.sha)) {
@@ -186,7 +189,7 @@ export function compareJob(record, side, job) {
   same('id', job.id, expected.job);
   same('run_id', job.run_id, expected.run);
   same('head_sha', job.head_sha, expected.sha);
-  same('name', job.name, record.job);
+  same('name', job.name, expected.jobName ?? record.job);
   same('workflow_name', job.workflow_name, record.workflow);
   same('conclusion', job.conclusion, conclusion);
   same('started_at', parseTime(job.started_at), parseTime(expected.at));

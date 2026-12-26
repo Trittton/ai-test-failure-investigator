@@ -323,5 +323,181 @@
     "evidence": "The build downloaded its archive but could not invoke unzip. The shell returned exit code 127.",
     "fix": "The driver script uses a platform-aware extraction helper. The Windows build passed.",
     "source": "https://github.com/microsoft/playwright-java/commit/bfc48d2612e4160775da05621904d07a93026f13"
+  },
+  {
+    "id": "mypy-json-path",
+    "repo": "python/mypy",
+    "workflow": "Tests",
+    "job": "Test suite with py314-windows-64",
+    "failed": {
+      "run": 51748935472,
+      "job": 159977079217,
+      "sha": "a25ded220f5d5d7ec00c70243d16a687b4523ddc",
+      "step": "Test",
+      "at": "2026-12-25T07:39:14Z"
+    },
+    "passed": {
+      "run": 51762170237,
+      "job": 160019702193,
+      "sha": "8b9f6ef8b20cb03cfd9f4660768848815a32edd6",
+      "step": "Test",
+      "at": "2026-12-25T09:21:40Z"
+    },
+    "cause": "test",
+    "summary": "Windows JSON paths differ after moving a package",
+    "evidence": "A Windows incremental checker test compared tmp/pkg/a.py with tmp//pkg//a.py in the JSON file field.",
+    "fix": "The test now uses separate POSIX and Windows expectations for the emitted paths.",
+    "source": "https://github.com/python/mypy/commit/8b9f6ef8b20cb03cfd9f4660768848815a32edd6"
+  },
+  {
+    "id": "httpx-headers-comparison",
+    "repo": "encode/httpx",
+    "workflow": "Test Suite",
+    "job": "Python 3.14",
+    "failed": {
+      "run": 49750478781,
+      "job": 153260410002,
+      "sha": "ee5416367241c0b3cc32ff9a82eca0bb176a5729",
+      "step": "Run linting checks",
+      "at": "2026-12-16T08:09:47Z"
+    },
+    "passed": {
+      "run": 49770177311,
+      "job": 153326646727,
+      "sha": "09aa8b939aba3aa38c1f27cd5a53bc33858185ea",
+      "step": "Run linting checks",
+      "at": "2026-12-16T10:01:15Z"
+    },
+    "cause": "test",
+    "summary": "Chained comparisons in a headers regression test",
+    "evidence": "The type checker rejected two comparisons between literal values and False in the new headers test.",
+    "fix": "The patch checks the boolean result of each comparison independently and retains the non-iterable operands.",
+    "source": "https://github.com/encode/httpx/commit/09aa8b939aba3aa38c1f27cd5a53bc33858185ea"
+  },
+  {
+    "id": "svelte-callee-expression",
+    "repo": "sveltejs/svelte",
+    "workflow": "CI",
+    "job": "Lint",
+    "failed": {
+      "run": 51369345212,
+      "job": 158709868467,
+      "sha": "b0309e03c9d40b3dbb4237daf28f33252afcedee",
+      "step": "type check",
+      "at": "2026-12-23T15:30:17Z"
+    },
+    "passed": {
+      "run": 51373489022,
+      "job": 158724233821,
+      "sha": "982591b0b4cf2950a7d52f36a377a767fba1d5b2",
+      "step": "type check",
+      "at": "2026-12-23T15:49:21Z"
+    },
+    "cause": "product",
+    "summary": "A compiler variable was inferred too narrowly",
+    "evidence": "The compiler check rejected a member expression in a slot inferred as an identifier.",
+    "fix": "The change annotates the callee variable with the broader expression type.",
+    "source": "https://github.com/sveltejs/svelte/commit/982591b0b4cf2950a7d52f36a377a767fba1d5b2"
+  },
+  {
+    "id": "poetry-platform-marker",
+    "repo": "python-poetry/poetry",
+    "workflow": "Tests",
+    "job": "Ubuntu (Python 3.14) / pytest",
+    "failed": {
+      "run": 51035162687,
+      "job": 157569283453,
+      "sha": "c3c819fb9e707f2c72961819b1d78d329666bfc2",
+      "step": "Run poetry run pytest --integration -v",
+      "at": "2026-12-22T10:33:45Z"
+    },
+    "passed": {
+      "run": 51046965393,
+      "job": 157609198896,
+      "sha": "a03c6306c924a92d4771c60cc826f4f322a6268a",
+      "step": "Run poetry run pytest --integration -v",
+      "at": "2026-12-22T11:34:05Z"
+    },
+    "cause": "test",
+    "summary": "A simulated platform affected unrelated installer tests",
+    "evidence": "The Ubuntu job requested a Darwin sysconfig module. Multiple installer and environment checks also failed.",
+    "fix": "The test now sets the platform on an isolated environment marker instead of replacing the process platform.",
+    "source": "https://github.com/python-poetry/poetry/commit/a03c6306c924a92d4771c60cc826f4f322a6268a"
+  },
+  {
+    "id": "svelte-transition-sample",
+    "repo": "sveltejs/svelte",
+    "workflow": "CI",
+    "job": "Lint",
+    "failed": {
+      "run": 51925785453,
+      "job": 160543328878,
+      "sha": "147dd6d664c3a91c85f79f5e857263465926e22d",
+      "step": "type check",
+      "at": "2026-12-26T09:05:55Z"
+    },
+    "passed": {
+      "run": 51930815385,
+      "job": 160559168781,
+      "sha": "2011fb7538eea7e49eb93edb4bd5f6f30b8d626e",
+      "step": "type check",
+      "at": "2026-12-26T09:52:28Z"
+    },
+    "cause": "test",
+    "summary": "The transition test fixture failed static checks",
+    "evidence": "A sample test accessed a nullable button and omitted a type on its subscriber callback.",
+    "fix": "The sample now checks for the button and declares the subscriber parameter type.",
+    "source": "https://github.com/sveltejs/svelte/commit/2011fb7538eea7e49eb93edb4bd5f6f30b8d626e"
+  },
+  {
+    "id": "build-optional-key",
+    "repo": "pypa/build",
+    "workflow": "test",
+    "job": "type / Type check",
+    "failed": {
+      "run": 49509997350,
+      "job": 152422056988,
+      "sha": "b21fbfe9b217ed3084fc3aeec3b9d60c1794aa4a",
+      "step": "Run check for type",
+      "at": "2026-12-15T09:39:39Z"
+    },
+    "passed": {
+      "run": 49516677169,
+      "job": 152445125399,
+      "sha": "dc25a14b0d028245fa4f7d34280eceb06b25a382",
+      "step": "Run check for type",
+      "at": "2026-12-15T10:16:31Z"
+    },
+    "cause": "test",
+    "summary": "A test read an optional build-system entry directly",
+    "evidence": "The static checker rejected indexing into an optional backend-path entry inside a test.",
+    "fix": "The test now gets the entry, checks that it exists and then mutates it.",
+    "source": "https://github.com/pypa/build/commit/dc25a14b0d028245fa4f7d34280eceb06b25a382"
+  },
+  {
+    "id": "wheel-pypy-matrix",
+    "repo": "pypa/wheel",
+    "workflow": "Run the test suite",
+    "job": "test (ubuntu-latest, pypy-3.11\")",
+    "failed": {
+      "run": 37201369976,
+      "job": 111433575928,
+      "sha": "145304957ab0f0cb73238c7b7c79290f703d7980",
+      "step": "Set up Python pypy-3.11\"",
+      "at": "2026-10-04T12:13:34Z"
+    },
+    "passed": {
+      "run": 37301168329,
+      "job": 111733967634,
+      "sha": "8a1bdc16e0f0431565b6354ca166f98eb2aead51",
+      "step": "Set up Python pypy-3.11",
+      "at": "2026-10-05T11:10:00Z",
+      "jobName": "test (ubuntu-latest, pypy-3.11)"
+    },
+    "cause": "infrastructure",
+    "summary": "A stray quote in the PyPy version stopped setup",
+    "evidence": "A Linux matrix job reached Python setup with a trailing double quote in the PyPy version and stopped before running tests.",
+    "fix": "The workflow change quotes the entire matrix value. Setup and the test job then succeeded.",
+    "source": "https://github.com/pypa/wheel/commit/8a1bdc16e0f0431565b6354ca166f98eb2aead51"
   }
 ]
