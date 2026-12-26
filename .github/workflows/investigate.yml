@@ -48,6 +48,7 @@ jobs:
         with:
           report: results.json
           mode: ${{ steps.server.outcome == 'success' && (inputs.mode || 'agent') || 'rules' }}
+          structured: 'true'
           model: local-qwen
           base-url: http://127.0.0.1:8080/v1
       - name: Upload the diagnosis

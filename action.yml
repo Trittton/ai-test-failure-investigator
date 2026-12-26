@@ -14,6 +14,10 @@ inputs:
       model and agent send redacted failure text to base-url.
     required: false
     default: rules
+  structured:
+    description: Request schema-constrained JSON on a compatible server. Limits agent mode to one tool round.
+    required: false
+    default: 'false'
   model:
     description: Model name for the model and agent modes.
     required: false
@@ -81,6 +85,7 @@ runs:
       env:
         INVESTIGATOR_ACTION_REPORT: ${{ inputs.report }}
         INVESTIGATOR_ACTION_MODE: ${{ inputs.mode }}
+        INVESTIGATOR_ACTION_STRUCTURED: ${{ inputs.structured }}
         INVESTIGATOR_ACTION_MODEL: ${{ inputs.model }}
         INVESTIGATOR_ACTION_API_KEY: ${{ inputs.api-key }}
         INVESTIGATOR_ACTION_BASE_URL: ${{ inputs.base-url }}

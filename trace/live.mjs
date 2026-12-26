@@ -78,7 +78,7 @@ function imageParts(images) {
 }
 
 // Returns ask(text, images): one request per call. The engine validates the parsed answer and limits the calls.
-export function createAsk({ env = process.env, timeoutMs = DEFAULT_TIMEOUT_MS, recover = false } = {}) {
+export function createAsk({ env = process.env, timeoutMs = DEFAULT_TIMEOUT_MS, recover = false, responseFormat } = {}) {
   const { url, model, apiKey } = config(env);
   const headers = { 'content-type': 'application/json' };
   if (apiKey) headers.authorization = `Bearer ${apiKey}`;
@@ -93,7 +93,8 @@ export function createAsk({ env = process.env, timeoutMs = DEFAULT_TIMEOUT_MS, r
       const reply = await fetch(url, {
         method: 'POST',
         headers,
-        body: JSON.stringify({ model, messages: [{ role: 'user', content }], temperature: 0, stream: false }),
+        body: JSON.stringify({ model, messages: [{ role: 'user', content }], temperature: 0, stream: false,
+          ...(responseFormat ? { response_format: responseFormat } : {}) }),
         redirect: 'manual',
         signal,
       });

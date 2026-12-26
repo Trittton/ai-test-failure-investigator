@@ -7,7 +7,7 @@ import { appendFile, lstat, mkdir, readFile, realpath, stat, writeFile } from 'n
 import { realpathSync } from 'node:fs';
 import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { rules } from '../core/investigate.mjs';
+import { reportRules } from './report-rules.mjs';
 import { fromPlaywright } from './playwright.mjs';
 import { renderMarkdown } from './render.mjs';
 import { makeClean } from './text.mjs';
@@ -45,6 +45,7 @@ function readInputs(env) {
   if (!MODES.includes(mode)) throw new InputError('Input "mode" must be rules, model or agent');
   return {
     mode,
+    structured: read('INVESTIGATOR_ACTION_STRUCTURED') === 'true',
     report: path('INVESTIGATOR_ACTION_REPORT', 'report', ''),
     outputDir: path('INVESTIGATOR_ACTION_OUTPUT_DIR', 'output-dir', DEFAULT_OUTPUT_DIR),
     model: read('INVESTIGATOR_ACTION_MODEL') || DEFAULT_MODEL,
@@ -92,7 +93,7 @@ async function prepareOutputDir(workspace, input) {
 async function writeOutput(dir, name, content) {
   const target = join(dir, name);
   const info = await lstat(target).catch(() => null);
-  if (info && !info.isFile()) throw new InputError('An output file path is not a regular file');
+  if (info && (!info.isFile() || info.nlink > 1)) throw new InputError('An output file path is not a regular file');
   try {
     await writeFile(target, content, 'utf8');
   } catch {
@@ -148,7 +149,7 @@ async function withDeadline(promise, ms) {
 // Returns { engine, response, fallback, steps }. Any model problem ends in the rules diagnosis, labelled.
 async function diagnose(bundle, inputs, { requestTimeoutMs, totalTimeoutMs }) {
   if (bundle.items.length === 0) return { engine: 'none', response: { groups: [] }, fallback: null, steps: [] };
-  const byRules = (fallback) => ({ engine: 'rules', response: rules(bundle), fallback, steps: [] });
+  const byRules = (fallback) => ({ engine: 'rules', response: reportRules(bundle), fallback, steps: [] });
   if (inputs.mode === 'rules') return byRules(null);
   if (bundle.items.length > MAX_MODEL_ITEMS || JSON.stringify(bundle).length > MAX_MODEL_CHARS) return byRules('input-over-limit');
   const target = provider(inputs);
@@ -156,6 +157,10 @@ async function diagnose(bundle, inputs, { requestTimeoutMs, totalTimeoutMs }) {
 
   try {
     const run = async () => {
+      if (inputs.structured) {
+        const { constrained } = await import('./structured.mjs');
+        return constrained(bundle, inputs.mode, target.env, requestTimeoutMs);
+      }
       if (inputs.mode === 'model') {
         const { generate } = await import('../core/live.mjs');
         return { response: await generate(bundle, { env: target.env, timeoutMs: requestTimeoutMs }), steps: [] };
@@ -190,14 +195,14 @@ function buildReport({ inputs, parsed, result, clean }) {
       engine: result.engine,
       requestedMode: inputs.mode,
       fallback: result.fallback,
-      model: used ? inputs.model : null,
+      model: used ? clean(inputs.model, 120) : null,
       outcome,
       groups: groups.length,
       analysed: bundle.items.length,
       omitted,
       truncated,
       agentReads: result.steps.length,
-      limits: { modelItems: MAX_MODEL_ITEMS, modelChars: MAX_MODEL_CHARS, agentRounds: 3, agentReads: 18 },
+      limits: { modelItems: MAX_MODEL_ITEMS, modelChars: MAX_MODEL_CHARS, agentRounds: inputs.structured ? 1 : 3, agentReads: inputs.structured ? 6 : 18 },
     },
     counts,
     groups,
