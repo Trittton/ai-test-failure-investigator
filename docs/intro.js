@@ -13,6 +13,8 @@
   const invoices = pairs.key.cases.filter(c => c.pair === 'invoice-total');
   const agent = pairs.runs.find(r => r.method === 'agent');
   const tools = {dom:'Page structure (DOM)',network:'Network requests',actions:'Browser actions'};
+  // Edited summaries of the recorded Claude Sonnet answers. The page says so in #disclosure
+  // and shows the original answer unchanged in #json.
   const interpretations = {
     product: {
       headline:'Check the shop.',

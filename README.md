@@ -10,7 +10,7 @@ A checkout test expects **$128**. The page shows **$140**. With free shipping, t
 
 [![The checkout replay shows a $128 subtotal, free shipping and a $140 receipt. The investigator suggests checking the payment record.](docs/checkout-preview.png)](https://trittton.github.io/ai-test-failure-investigator/#express)
 
-[Switch to express shipping →](https://trittton.github.io/ai-test-failure-investigator/#express) The demo replays saved answers. No sign-in, API key or uploads.
+[Switch to express shipping →](https://trittton.github.io/ai-test-failure-investigator/#express) The demo replays saved answers. The short diagnosis on screen is an edited summary of a recorded Claude Sonnet answer, and the original JSON sits under the evidence on the same page. No sign-in, API key or uploads.
 
 ### What would you like to investigate?
 
@@ -20,13 +20,13 @@ A checkout test expects **$128**. The page shows **$140**. With free shipping, t
 | [A blocked checkout](https://trittton.github.io/ai-test-failure-investigator/trace.html) | Follow the agent as it inspects a page asking the customer to choose between identical addresses. |
 | [A wrong answer on Django](https://trittton.github.io/ai-test-failure-investigator/ci.html#django-docs-lint) | Both model runs blamed the document. The maintainers changed the checker. Compare the failed job with the patch. |
 
-## Did the agent help?
+## Screenshots helped on the simulated cases. The agent tied on 13 selected CI incidents.
 
 I compared rules, a language model reading text, the same model with screenshots and an agent that chooses which evidence to inspect. The numbers count **correct cause categories**. Each experiment asks a different question.
 
 | Experiment | Simpler approach | Agent | Takeaway |
 | --- | --- | --- | --- |
-| [8 simulated failures](https://trittton.github.io/ai-test-failure-investigator/vision.html) with deliberately identical error text within each pair | Text only 0/8, with screenshots 6/8 | 7/8 | Text alone produced four shared abstentions. The agent got one more case right than the screenshot run and took about twice as long. |
+| [8 simulated failures](https://trittton.github.io/ai-test-failure-investigator/vision.html) with deliberately identical error text within each pair | Text only 0/8 (abstained on all eight inputs: four shared answers, one per pair, no incorrect guesses), with screenshots 6/8 | 7/8 | The pairs were built so that text alone could not separate them. The agent got one more case right than the screenshot run and took about twice as long. |
 | [15 simulated shop faults](https://trittton.github.io/ai-test-failure-investigator/trace.html#comparison) behind 29 failures | Text only 15/15 | 15/15 | Both grouped all failures correctly. The agent requested just one screenshot. |
 | [13 real GitHub Actions failures](https://trittton.github.io/ai-test-failure-investigator/ci.html) | All selected log excerpts at once 9/13 | 9/13 | Both missed two cases and left two open. The single-request approach took 59 seconds in total versus 126 for the agent. |
 

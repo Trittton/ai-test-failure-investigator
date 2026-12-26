@@ -53,13 +53,14 @@
           <a id="screenshot" href="frames/pairs/0bc3cc4a3c.png" target="_blank" rel="noopener">View original screenshot ↗</a>
         </div>
         <div class="finding">
-          <p class="kicker">Likely cause <span>/</span> AI summary</p>
+          <p class="kicker">Likely cause <span>/</span> Claude Sonnet</p>
           <div id="diagnosis" aria-live="polite" aria-atomic="true">
             <h2 id="suspect">Check the shop.</h2>
             <p id="reason">The items add up to $128 and shipping is free. The receipt leaves $12 unexplained.</p>
             <h3>What to check next</h3>
             <p id="next">Compare the receipt with the payment record. Did the customer actually pay $140, or is the displayed total wrong?</p>
           </div>
+          <p id="disclosure">An edited summary of a recorded Claude Sonnet answer.</p>
           <button type="button" class="flip" id="flip" disabled>Try the same test with express shipping <span aria-hidden="true">→</span></button>
         </div>
       </div>
@@ -86,10 +87,10 @@
     </section>
 
     <section class="section" id="results">
-      <h2>When did the extra evidence help?</h2>
+      <h2>Screenshots helped on the simulated cases. The agent tied on 13 selected CI incidents.</h2>
       <p class="scope">Each row counts cases where the predicted cause category matched the answer key. A correct category can still come with a flawed explanation.</p>
       <div class="evidence-row">
-        <div><a href="vision.html">Eight simulated checkout failures ↗</a><p>Four pairs shared identical error text. The text model chose “unknown” every time. Screenshots revealed clues such as shipping fees.</p></div>
+        <div><a href="vision.html">Eight simulated checkout failures ↗</a><p>Each pair shared the same error text by design. The text model gave four “unknown” answers, one per pair. Its 0 / 8 reflects eight abstentions and zero wrong guesses. Screenshots revealed clues such as shipping fees.</p></div>
         <div id="visual-score" class="bars"></div>
       </div>
       <div class="evidence-row">

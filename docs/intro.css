@@ -35,6 +35,7 @@ body { --paper:#f8f6ef; --sheet:#fffefa; --line:#d6d5ca; --navy:#172e42; color:v
 .desk a {color:#27594f;font-size:.84rem;text-underline-offset:3px}
 .finding {padding:clamp(24px,2.4vw,36px) clamp(24px,4.1vw,56px);display:flex;flex-direction:column;justify-content:center}
 .kicker {color:var(--teal);margin:0 0 12px}
+#disclosure {font-size:.84rem;line-height:1.45;color:var(--soft);margin:14px 0 0}
 .kicker span {opacity:.55;padding:0 4px}
 .finding h2 {font-size:clamp(2rem,3.2vw,2.8rem);letter-spacing:-.03em}
 .finding h3 {font:700 .96rem var(--sans);margin-top:20px;letter-spacing:0}

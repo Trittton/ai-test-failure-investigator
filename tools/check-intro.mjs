@@ -21,6 +21,8 @@ try {
     if(width===1440 && offline && process.env.CAPTURE_INTRO) {
       await page.locator('#example').screenshot({path:'docs/checkout-preview.png'});
     }
+    assert(await page.locator('#disclosure').isVisible(),'Disclosure hidden at '+width);
+    assert.match(await page.locator('#disclosure').textContent(),/edited summary of a recorded Claude Sonnet answer/);
     assert.deepEqual(await page.locator('#visual-score b').allTextContents(),['3 / 8','0 / 8','6 / 8','7 / 8']);
     assert.deepEqual(await page.locator('#ci-score b').allTextContents(),['9 / 13','9 / 13']);
     await page.locator('#evidence > summary').click();
