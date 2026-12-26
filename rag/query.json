@@ -1,0 +1,19 @@
+{
+  "repo": "python-poetry/poetry",
+  "failedAt": "2026-12-26T16:24:58Z",
+  "input": {
+    "id": "ea67930be8",
+    "step": "Run poetry run pytest --integration -v",
+    "diagnostic": [
+      "E   TypeError: _path_normpath: path should be string, bytes or os.PathLike, not NoneType"
+    ],
+    "context": [
+      "_______________ test_debug_info_without_python_executable[None] _______________",
+      "mocker.patch.object(MockEnv, \"python\", venv_python)",
+      "mocker.patch(\"sys.executable\", executable)"
+    ],
+    "environment": [
+      "Complete job name: Windows (Python 3.12) / pytest"
+    ]
+  }
+}

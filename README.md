@@ -28,6 +28,8 @@ The action also runs in a [separate Playwright project](https://github.com/Tritt
 | [A blocked checkout](https://trittton.github.io/ai-test-failure-investigator/trace.html) | Follow the agent as it inspects a page asking the customer to choose between identical addresses. |
 | [A wrong answer on Django](https://trittton.github.io/ai-test-failure-investigator/ci.html#django-docs-lint) | Both model runs blamed the document. The maintainers changed the checker. Compare the failed job with the patch. |
 
+**[Does past incident history help?](https://trittton.github.io/ai-test-failure-investigator/rag.html)** In a separate experiment on 28 public failures, keyword search found examples for 14. Both models matched their RAG score on a second try without history. [Method and recordings](rag/README.md)
+
 ## The agent matched two more CI labels in twice the time
 
 I compared rules, a language model reading text, the same model with screenshots and an agent that chooses which evidence to inspect. The numbers count **correct cause categories**. Each experiment asks a different question.

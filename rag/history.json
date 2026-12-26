@@ -1,0 +1,50 @@
+[
+  {
+    "repo": "pypa/build",
+    "resolvedAt": "2026-12-15T10:16:44Z",
+    "input": {
+      "id": "7d67ce632b",
+      "step": "Run check for type",
+      "diagnostic": [
+        "ERROR TypedDict key `backend-path` may be absent [not-required-key-access]",
+        "--> tests/test_projectbuilder.py:473:26",
+        "473 |     builder.build_system['backend-path'].append('mutated')"
+      ],
+      "context": [
+        "type: commands[0]> pyrefly check",
+        "Hint: guard this access with `'backend-path' in obj` or `obj.get('backend-path')`",
+        "INFO 1 error (4 suppressed)"
+      ],
+      "environment": [
+        "Ubuntu",
+        "26.04.1",
+        "Complete job name: type / Type check"
+      ]
+    },
+    "fix": "The test now gets the entry, checks that it exists and then mutates it."
+  },
+  {
+    "repo": "typescript-eslint/typescript-eslint",
+    "resolvedAt": "2026-12-19T00:26:21Z",
+    "input": {
+      "id": "3ac5bb59c5",
+      "step": "Typecheck",
+      "diagnostic": [
+        "Types of property 'realpath' are incompatible.",
+        "Type '((path: string) => string) | undefined' is not assignable to type '(path: string) => string'.",
+        "Type 'undefined' is not assignable to type '(path: string) => string'."
+      ],
+      "context": [
+        "##[group]❌ > nx run tsconfig-utils:\"typecheck:tsrs\"",
+        "> tsrs --build --emitDeclarationOnly",
+        "30       fileExists: fs.existsSync,",
+        "42       useCaseSensitiveFileNames: tsserver.sys.useCaseSensitiveFileNames,"
+      ],
+      "environment": [
+        "Image: ubuntu-26.04",
+        "node: v24.24.0"
+      ]
+    },
+    "fix": "The host includes realpath only when available. The patch also tests the missing-function case. The type check passed."
+  }
+]

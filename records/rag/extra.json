@@ -1,0 +1,343 @@
+[
+  {
+    "record": {
+      "id": "mypy-daemon-lock",
+      "repo": "python/mypy",
+      "workflow": "Tests",
+      "job": "Test suite with py314-windows-64",
+      "failed": {
+        "run": 51529765780,
+        "job": 159253053874,
+        "sha": "e94e071fd566bb9714472eee512a0388889fb747",
+        "step": "Test",
+        "at": "2026-12-24T06:47:32Z"
+      },
+      "passed": {
+        "run": 51741181620,
+        "job": 159952239015,
+        "sha": "979144aab471545aea2ee6c87e9f94e16dcc20a2",
+        "step": "Test",
+        "at": "2026-12-25T06:39:52Z"
+      },
+      "cause": "test",
+      "summary": "Windows could not remove a test directory",
+      "evidence": "A daemon test hit a sharing violation during directory cleanup.",
+      "fix": "The harness waited for the daemon process to exit before cleaning up.",
+      "source": "https://github.com/python/mypy/commit/979144aab471545aea2ee6c87e9f94e16dcc20a2"
+    },
+    "input": {
+      "id": "c7f88e5af1",
+      "step": "Test",
+      "diagnostic": [
+        "E           PermissionError: [WinError 32] The process cannot access the file because it is being used by another "
+      ],
+      "context": [
+        ">           os.rmdir(path)",
+        "FAILED mypy/test/testpep561.py::IncrementalUntypedPackageSuite::test_installing_untyped_package_updates_daemon - PermissionError: [WinError 32] The process cannot access the file because i..."
+      ],
+      "environment": [
+        "Complete job name: Test suite with py314-windows-64"
+      ]
+    },
+    "resolvedAt": "2026-12-25T07:24:07Z"
+  },
+  {
+    "record": {
+      "id": "httpx-regex",
+      "repo": "encode/httpx",
+      "workflow": "Test Suite",
+      "job": "Python 3.12",
+      "failed": {
+        "run": 50466965675,
+        "job": 155719161036,
+        "sha": "0f0d12bd2c95b22e49fa451e40dd382dcc5bf471",
+        "step": "Run linting checks",
+        "at": "2026-12-19T08:46:04Z"
+      },
+      "passed": {
+        "run": 50482153277,
+        "job": 155766348748,
+        "sha": "2be11492d843bc5cd20d60ef69ed144f55824aec",
+        "step": "Run linting checks",
+        "at": "2026-12-19T11:32:17Z"
+      },
+      "cause": "product",
+      "summary": "A second type declaration for host_regex",
+      "evidence": "The type checker reported two declarations of one attribute.",
+      "fix": "The second branch kept the assignment and dropped its repeated annotation.",
+      "source": "https://github.com/encode/httpx/commit/2be11492d843bc5cd20d60ef69ed144f55824aec"
+    },
+    "input": {
+      "id": "9fe6bd72c6",
+      "step": "Run linting checks",
+      "diagnostic": [
+        "httpx/_utils.py:191: error: Attribute \"host_regex\" already defined on line 189  [no-redef]"
+      ],
+      "context": [
+        "+ mypy httpx tests",
+        "Found 1 error in 1 file (checked 60 source files)"
+      ],
+      "environment": [
+        "Complete job name: Python 3.12"
+      ]
+    },
+    "resolvedAt": "2026-12-19T11:33:13Z"
+  },
+  {
+    "record": {
+      "id": "poetry-debug-path",
+      "repo": "python-poetry/poetry",
+      "workflow": "Tests",
+      "job": "Windows (Python 3.12) / pytest",
+      "failed": {
+        "run": 51974954936,
+        "job": 160698182382,
+        "sha": "40e91938d4c9fb921d3241f8aabacbc2579e9186",
+        "step": "Run poetry run pytest --integration -v",
+        "at": "2026-12-26T16:24:58Z"
+      },
+      "passed": {
+        "run": 51976125953,
+        "job": 160701921264,
+        "sha": "2e93494ad70562b26bb822dc6d48e6227f42a625",
+        "step": "Run poetry run pytest --integration -v",
+        "at": "2026-12-26T16:34:51Z"
+      },
+      "cause": "test",
+      "summary": "A missing executable broke a Windows test",
+      "evidence": "Path handling received None while the debug command test replaced the process executable.",
+      "fix": "The test scoped its mock to the debug module so other code could still read the real interpreter path.",
+      "source": "https://github.com/python-poetry/poetry/commit/2e93494ad70562b26bb822dc6d48e6227f42a625"
+    },
+    "input": {
+      "id": "ea67930be8",
+      "step": "Run poetry run pytest --integration -v",
+      "diagnostic": [
+        "E   TypeError: _path_normpath: path should be string, bytes or os.PathLike, not NoneType"
+      ],
+      "context": [
+        "_______________ test_debug_info_without_python_executable[None] _______________",
+        "mocker.patch.object(MockEnv, \"python\", venv_python)",
+        "mocker.patch(\"sys.executable\", executable)"
+      ],
+      "environment": [
+        "Complete job name: Windows (Python 3.12) / pytest"
+      ]
+    },
+    "resolvedAt": "2026-12-26T16:38:07Z"
+  },
+  {
+    "record": {
+      "id": "redux-vitest-import",
+      "repo": "reduxjs/redux-toolkit",
+      "workflow": "CI",
+      "job": "Run local tests against build artifact (React ^19)",
+      "failed": {
+        "run": 51669956921,
+        "job": 159720187402,
+        "sha": "61ce8ad8acc40397accf29589712efb83d004fdb",
+        "step": "Run type tests with `moduleResolution Bundler`",
+        "at": "2026-12-24T21:28:34Z"
+      },
+      "passed": {
+        "run": 51671858925,
+        "job": 159726456627,
+        "sha": "6102b07735035bec7cb14f3104051aa6398f5938",
+        "step": "Run type tests with `moduleResolution Bundler`",
+        "at": "2026-12-24T21:42:06Z"
+      },
+      "cause": "test",
+      "summary": "Two Vitest configs failed TypeScript compilation",
+      "evidence": "Both mutation test configs imported a TypeScript file using an extension the compiler rejected.",
+      "fix": "The test configs switched their base import to .mjs. The same commit also updated unrelated code generation tests.",
+      "source": "https://github.com/reduxjs/redux-toolkit/commit/6102b07735035bec7cb14f3104051aa6398f5938"
+    },
+    "input": {
+      "id": "73ec2acd10",
+      "step": "Run type tests with `moduleResolution Bundler`",
+      "diagnostic": [
+        "vitest.mutant.config.mts(3,18): error TS5097: An import path can only end with a '.mts' extension when 'allowImportingTsExtensions' is enabled.",
+        "vitest.stryker.config.mts(2,18): error TS5097: An import path can only end with a '.mts' extension when 'allowImportingTsExtensions' is enabled."
+      ],
+      "context": [
+        "rm -rf dist && pnpm exec tsc -p . --moduleResolution Bundler --module ESNext --noEmit false --declaration --emitDeclarationOnly --outDir dist --target ESNext && rm -rf dist"
+      ],
+      "environment": [
+        "Complete job name: Run local tests against build artifact (React ^19)",
+        "node-version: 24.x"
+      ]
+    },
+    "resolvedAt": "2026-12-24T21:43:30Z"
+  },
+  {
+    "record": {
+      "id": "settings-case",
+      "repo": "pydantic/pydantic-settings",
+      "workflow": "CI",
+      "job": "test py3.11 on windows-latest",
+      "failed": {
+        "run": 51039531961,
+        "job": 157583867057,
+        "sha": "ac3cfb0bf4058cb2cebb26ac124eedf114af47e0",
+        "step": "test",
+        "at": "2026-12-22T10:55:50Z"
+      },
+      "passed": {
+        "run": 51041376166,
+        "job": 157590126924,
+        "sha": "bf2f48a5e0521cda113ca70721ffc666c405b0b3",
+        "step": "test",
+        "at": "2026-12-22T11:05:20Z"
+      },
+      "cause": "test",
+      "summary": "A Windows assertion depended on environment key casing",
+      "evidence": "A test requested mixed case and observed upper-case keys on Windows.",
+      "fix": "The test mocked environment case detection to exercise case-sensitive behavior consistently.",
+      "source": "https://github.com/pydantic/pydantic-settings/commit/bf2f48a5e0521cda113ca70721ffc666c405b0b3"
+    },
+    "input": {
+      "id": "0b77cacfbf",
+      "step": "test",
+      "diagnostic": [
+        "E       AssertionError: assert [(('sub_Model...MODEL__V1',))] == [(('sub_Model...Model__V1',))]",
+        "E         At index 0 diff: (('sub_Model',), ('APP_SUB_MODEL',)) != (('sub_Model',), ('App_sub_Model',))"
+      ],
+      "context": [
+        "def test_get_env_var_names_case_sensitive():",
+        "model_config = SettingsConfigDict(env_prefix='App_', env_nested_delimiter='__', case_sensitive=True)"
+      ],
+      "environment": [
+        "platform win32 -- Python 3.11.18, pytest-9.2.0, pluggy-1.6.0"
+      ]
+    },
+    "resolvedAt": "2026-12-22T11:06:36Z"
+  },
+  {
+    "record": {
+      "id": "networkx-protocol",
+      "repo": "python/typeshed",
+      "workflow": "Stubtest: third-party",
+      "job": "stubtest: third party (ubuntu-latest)",
+      "failed": {
+        "run": 51960869123,
+        "job": 160653598273,
+        "sha": "bcfde54e293af84b05095d24628610aba46df2ef",
+        "step": "Run stubtest",
+        "at": "2026-12-26T14:25:15Z"
+      },
+      "passed": {
+        "run": 51961281536,
+        "job": 160654913506,
+        "sha": "a1af4d607af3485d64054f70a39142780befd4ea",
+        "step": "Run stubtest",
+        "at": "2026-12-26T14:28:58Z"
+      },
+      "cause": "product",
+      "summary": "A stub exposed a protocol missing at runtime",
+      "evidence": "Stubtest could not find a declared protocol in the installed library.",
+      "fix": "The NetworkX stub marked the helper protocol as type-check-only.",
+      "source": "https://github.com/python/typeshed/commit/a1af4d607af3485d64054f70a39142780befd4ea"
+    },
+    "input": {
+      "id": "e9f331dad3",
+      "step": "Run stubtest",
+      "diagnostic": [
+        "error: networkx.algorithms.approximation.density._DensityAlgorithm is not present at runtime. Maybe mark it as \"@type_check_only\"?"
+      ],
+      "context": [
+        "<TypeInfo networkx.algorithms.approximation.density._DensityAlgorithm>",
+        "Runtime:",
+        "MISSING"
+      ],
+      "environment": [
+        "Complete job name: stubtest: third party (ubuntu-latest)"
+      ]
+    },
+    "resolvedAt": "2026-12-26T14:30:00Z"
+  },
+  {
+    "record": {
+      "id": "wheel-encoding",
+      "repo": "pypa/wheel",
+      "workflow": "Run the test suite",
+      "job": "test (ubuntu-latest, pypy-3.11)",
+      "failed": {
+        "run": 42291530106,
+        "job": 128145903309,
+        "sha": "1563acd282549c97ba0a4b37fd02ea63cbe39ff3",
+        "step": "Test with pytest",
+        "at": "2026-11-06T20:49:06Z"
+      },
+      "passed": {
+        "run": 42291942067,
+        "job": 128147306112,
+        "sha": "8d708d357db68926448f0c36565adc75e49069f1",
+        "step": "Test with pytest",
+        "at": "2026-11-06T20:52:03Z"
+      },
+      "cause": "test",
+      "summary": "A test fixture triggered an encoding warning",
+      "evidence": "Writing a dummy file without choosing an encoding stopped a packaging test.",
+      "fix": "The test created its dummy file with a byte write instead.",
+      "source": "https://github.com/pypa/wheel/commit/8d708d357db68926448f0c36565adc75e49069f1"
+    },
+    "input": {
+      "id": "769b08f5d1",
+      "step": "Test with pytest",
+      "diagnostic": [
+        "E   EncodingWarning: 'encoding' argument not specified."
+      ],
+      "context": [
+        "tests/commands/test_pack.py::test_pack_local_version_pack_failure_leaves_directory FAILED [ 44%]",
+        "dest_file.write_text(\"not a directory\")"
+      ],
+      "environment": [
+        "Complete job name: test (ubuntu-latest, pypy-3.11)"
+      ]
+    },
+    "resolvedAt": "2026-11-06T20:52:27Z"
+  },
+  {
+    "record": {
+      "id": "typeshed-proxy",
+      "repo": "python/typeshed",
+      "workflow": "Stubtest: stdlib",
+      "job": "stubtest: stdlib (ubuntu-latest, 3.14)",
+      "failed": {
+        "run": 51954059458,
+        "job": 160632267561,
+        "sha": "cc985083fc88f2927580032518f5264c053604ed",
+        "step": "Run stubtest",
+        "at": "2026-12-26T13:25:19Z"
+      },
+      "passed": {
+        "run": 51954648489,
+        "job": 160634131529,
+        "sha": "358331d7a2c621f0a42b287c7488b544e0533324",
+        "step": "Run stubtest",
+        "at": "2026-12-26T13:30:31Z"
+      },
+      "cause": "test",
+      "summary": "Three stale proxy exceptions in stubtest",
+      "evidence": "The standard library check reported three unused proxy handler exceptions.",
+      "fix": "The test allowlist dropped the three obsolete entries.",
+      "source": "https://github.com/python/typeshed/commit/358331d7a2c621f0a42b287c7488b544e0533324"
+    },
+    "input": {
+      "id": "9a320d8978",
+      "step": "Run stubtest",
+      "diagnostic": [
+        "note: unused allowlist entry urllib.request.ProxyHandler.http_open",
+        "note: unused allowlist entry urllib.request.ProxyHandler.https_open",
+        "note: unused allowlist entry urllib.request.ProxyHandler.ftp_open"
+      ],
+      "context": [
+        "Found 3 errors (checked 700 modules)"
+      ],
+      "environment": [
+        "Complete job name: stubtest: stdlib (ubuntu-latest, 3.14)"
+      ]
+    },
+    "resolvedAt": "2026-12-26T13:31:01Z"
+  }
+]

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Recorded experiment: the same model diagnoses a failed CI job with and without a similar past failure and its fix as extra context.">
+  <title>AI Test Failure Investigator: past failures as context</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="rag.css">
+</head>
+<body>
+  <a class="skip" href="#case">Skip to the example</a>
+
+  <header class="mast">
+    <p class="wordmark"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i></span>AI Test Failure Investigator <small>past failures as context</small></p>
+    <nav aria-label="Page">
+      <a href="./index.html" data-key="home-link">← Demo</a>
+      <a href="./ci.html" data-key="ci-link">Real CI failures</a>
+      <a href="https://github.com/Trittton/ai-test-failure-investigator/tree/main/rag" rel="noopener noreferrer" data-key="method-link">Methodology ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="headline">
+      <h1 id="headline">Does a similar past failure <em>help diagnose a new one?</em></h1>
+      <p class="lede">Imagine a build just failed. Would seeing how another team fixed a similar error help you decide where to look? We tested two models on the same CI logs with and without examples found by keyword search. This is retrieval-augmented generation (RAG).</p>
+      <ul class="rules">
+        <li><b>Earlier and elsewhere.</b> Only failures resolved before this one, from other repositories.</li>
+        <li><b>Keyword search.</b> BM25 search ranks past failures by the rare words they share with the log.</li>
+        <li><b>No match, no change.</b> The baseline answer is reused and labelled.</li>
+        <li><b>Offline replay.</b> Saved answers are replayed here.</li>
+      </ul>
+    </section>
+
+    <noscript><p class="notice">This page needs JavaScript to show the recorded cases.</p></noscript>
+    <p id="notice" class="notice" role="alert" data-key="notice" hidden></p>
+
+    <div id="app" hidden>
+      <section class="totals" aria-labelledby="t-title">
+        <h2 id="t-title">Both models matched their RAG score on a second try without history</h2>
+        <div id="scores" data-key="scores"></div>
+        <p class="fine">A match means the model picked the reference category (code, test or CI setup). “Unknown” earns no point. We repeated the original prompt once on matched cases to see how much answers vary on their own.</p>
+      </section>
+
+      <div class="picker">
+        <button type="button" class="step-button" id="prev" data-key="prev">← Previous</button>
+        <label for="case-select">Recorded failure <span id="position" data-key="case-position"></span></label>
+        <select id="case-select" data-key="case-select"></select>
+        <button type="button" class="step-button" id="next" data-key="next">Next →</button>
+      </div>
+      <p id="announce" class="sr-only" role="status"></p>
+
+      <article id="case" data-key="case">
+        <p class="eyebrow" id="case-meta" data-key="case-meta"></p>
+        <h2 id="case-title" data-key="case-title"></h2>
+        <p class="failed-step"><span class="red">FAILED STEP</span> <code id="failed-step" data-key="failed-step"></code></p>
+        <div id="diagnostic" data-key="diagnostic"></div>
+
+        <h3>1. What the keyword search found</h3>
+        <div id="history" data-key="history"></div>
+
+        <h3>2. The same model, without and with that history</h3>
+        <div id="comparison" data-key="comparison"></div>
+
+        <h3>3. Check the reference and patch</h3>
+        <button type="button" class="primary" id="reveal" data-key="reveal" aria-expanded="false" aria-controls="reference">Reveal the reference and fix</button>
+        <section id="reference" class="reference" data-key="reference" tabindex="-1" hidden></section>
+      </article>
+    </div>
+
+    <section class="method" aria-labelledby="m-title">
+      <h2 id="m-title">Keep in mind</h2>
+      <ol>
+        <li><b>Small sample.</b> A handful of public failures. The totals do not predict results on your project.</li>
+        <li><b>Category only.</b> The score checks the cause category. An answer with the right category can still explain it wrongly.</li>
+        <li><b>Weak matches.</b> A keyword match shows shared vocabulary. The past fix may not apply.</li>
+        <li><b>Recorded.</b> No model runs on this page. <a href="https://github.com/Trittton/ai-test-failure-investigator/tree/main/rag" rel="noopener noreferrer">Read the methodology</a>.</li>
+      </ol>
+    </section>
+  </main>
+
+  <script src="rag-data.js"></script>
+  <script src="rag.js"></script>
+</body>
+</html>
